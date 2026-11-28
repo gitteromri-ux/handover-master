@@ -2231,3 +2231,6 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Not sent: private Messenger reply to one Page 2 commenter. The dialog was open with an empty box when the owner's browser disconnected; nothing was typed.
 - Pixel at 00:05 IL Nov 29: Purchase pairs on Nov 28 at 10:00 and 14:00 only; no AddToCart or InitiateCheckout after the 16:00 hour.
 - Undo: delete the 23 Page replies from the comment threads.
+
+## 2026-11-29 ~02:1x IL — A2 budget $443 -> $369 (Omri order: "Make the daily budget 369")
+- A2 52668268711228 daily_budget 44300 -> 36900, ACTIVE. Nothing else touched. Rollback: daily_budget 44300.
