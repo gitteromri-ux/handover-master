@@ -2183,3 +2183,9 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 
 ## 2026-11-28 18:21 IL: French Atelier lead push, batch 79
 - 22 new lead IDs; 22 HTTP 200 responses and 22 distinct queue message IDs. Campaign 116981: 16; 117510: 6. CRM arrival not independently verified. A pre-send ledger snapshot was kept; accepted queue messages cannot be recalled through the submission endpoint. Do not replay.
+
+## 2026-11-28 ~21:xx IL — buyer lookup for today's 10:00 IL Longevity Purchase (read-only)
+- Result: buyer NOT identified. Nothing changed anywhere.
+- Checkout worker `eteacher-leads-proxy`: 0 log events in the last 7 days with all 3 read tokens (2 vault + Drive "GrokBot logs read"); same account shows 96 events for `gita-live-dashboard` (Nov 22), so the tokens read fine and the checkout worker is not recording logs. Worker settings read = 403. Live site still calls this worker (checkout.html, index.html at fe7338b).
+- Vault Vercel token: invalid (403 invalidToken). Vercel connector: relay project not visible. ActiveCampaign connector: broken. Airwallex / PayPal: no login.
+- GAP unchanged: no order-level read (name, product, amount, source) from this workspace.
