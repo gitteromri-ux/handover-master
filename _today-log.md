@@ -2180,3 +2180,6 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Checked for new comments/tags on the 5 active ads: Facebook posts show no comments (one old comment, 2 weeks), Instagram media comment counts all 0; Page 2 comment inbox has nothing newer than Friday.
 - Pixel 18:20 Israel: Purchase pairs today at 10:00 and 14:00 (unchanged); no new purchase event since the follow-ups. No inbound replies yet.
 - No ads, site, checkout or CRM changes.
+
+## 2026-11-28 18:21 IL: French Atelier lead push, batch 79
+- 22 new lead IDs; 22 HTTP 200 responses and 22 distinct queue message IDs. Campaign 116981: 16; 117510: 6. CRM arrival not independently verified. A pre-send ledger snapshot was kept; accepted queue messages cannot be recalled through the submission endpoint. Do not replay.
