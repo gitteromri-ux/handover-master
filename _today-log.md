@@ -2173,3 +2173,10 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Buyer name / state / country NOT VERIFIED: Meta hides match-key values; no eTeacher CRM or Airwallex access from this thread; ActiveCampaign connector returns "Invalid URL"; Gmail has no order email.
 - GAP for whoever owns attribution next: there is no order-level source read (CRM order -> cid/UTM/state/country). Needs CRM or Airwallex read access, or a working ActiveCampaign connector.
 - Left live by this thread (all ordered by Omri): ad set 52684175918828 "HOT_1dClick" $190/day, found PAUSED at 18:15 IL Nov 28 (paused by someone else, not this thread), holding Piano FIXED BF 52684176008028 + Glucose BF 52684176017028; Fasting BF 52684177770628 PAUSED (staged). Hot Fasting 52682438314828 PAUSED. No automations left from this thread.
+
+## 2026-11-28 18:11–18:23 Israel — LLA Facebook follow-ups (Page inboxes, no PII)
+- Page 1 (1036363559571443): 1 follow-up to the active certificate/price prospect (18:11) + 7 follow-ups to Friday non-responders (18:17–18:19). Official Page voice; $79 first month still available through Sunday night (homepage countdown ends Nov 30 08:00 UTC, verified); Dec 9 / Dec 10 start dates; BFRIDAY link with utm_source=messenger.
+- Page 2 (1179505785236150): certificate answer to an open Nov 18 question (18:16, user-supplied certificate wording), checkout-discount follow-up (18:16), 3 follow-ups to Friday non-responders (18:19–18:23).
+- Checked for new comments/tags on the 5 active ads: Facebook posts show no comments (one old comment, 2 weeks), Instagram media comment counts all 0; Page 2 comment inbox has nothing newer than Friday.
+- Pixel 18:20 Israel: Purchase pairs today at 10:00 and 14:00 (unchanged); no new purchase event since the follow-ups. No inbound replies yet.
+- No ads, site, checkout or CRM changes.
