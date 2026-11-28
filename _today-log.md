@@ -2220,3 +2220,14 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Automation 1c48a174: scheduled runs cannot reach the owner's browser at all, so they cannot read Facebook. Prompt changed to a pixel purchase watch only (quiet unless a new Purchase pair). Name unchanged (user-only field).
 - Pixel 22:05 IL: Purchase pairs 10:00 and 14:00 only; no AddToCart after the 16:00 hour; PageView 80 in the 20:00 hour (email 5 went out 20:57; cause not proven).
 - Undo: delete the 9 Page replies from the comment threads; pause/delete the automation.
+
+## 2026-11-28 22:10–22:40 IL — LLA Black Friday: second round of public Page replies (Omri order: bring organic sales, follow through on started conversations)
+- Messenger re-read on both Pages at ~22:10 IL: all 13 outreach threads still end with our own message; no replies.
+- Email 5 click list read in Resend: 19 "clickers", 18 of them business-domain addresses with 3+ clicks each and the privacy link clicked 22 times; this pattern matches mail-security scanners, so real human clicks are near zero (assumed from the pattern, not proven).
+- Page 1 (main Page), Aug 14 Julie post: 20 second replies posted in Page voice inside existing reply threads (18 "me please"/"yes" commenters, 2 price objectors). Their previous Page reply was ~2 weeks old with the November offer. Four wordings rotated: $79 first month instead of $179 through Sunday night, 14-day refund, Dec 9/10, 2 seats left (Omri's figure), link code=BFRIDAY&utm_source=fb_comment. Each reply confirmed in the thread after posting.
+- Page 1, Nov 4 biomarkers post: 1 first reply to an 8-week-old "Send me info" comment.
+- Page 2 (ads Page): certificate answer posted publicly under the Nov 14 certificate question (Omri's wording: Graduate Certificate from Longevity Life Academy by eTeacher Group, not teacher training, Julie VIP recording with Black Friday enrollment); 1 thank-you reply to a commenter who praised the course (assumed to be a student).
+- Business Suite showed an "Automatically reply to comments" promo dialog after posts; dismissed each time with "Don't show again". No automation was created or saved.
+- Not sent: private Messenger reply to one Page 2 commenter. The dialog was open with an empty box when the owner's browser disconnected; nothing was typed.
+- Pixel at 00:05 IL Nov 29: Purchase pairs on Nov 28 at 10:00 and 14:00 only; no AddToCart or InitiateCheckout after the 16:00 hour.
+- Undo: delete the 23 Page replies from the comment threads.
