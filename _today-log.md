@@ -2200,3 +2200,7 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Source = the Fasting version with purchases since Nov 16 (A5 ad 52680290476828, creative 4222795971184384: 1 purchase; same copy in old set ad 52680296777028: 1 purchase; "HOT clear copy" version: 0). Same banners and copy; two lines changed: "Join this month and you get:" -> "Black Friday offer, extended. Ends Sunday night at 11:59 PM PT. Join now and you get:" and "Online sign-ups in November only." -> "Classes start Dec 9 or Dec 10." URL tags = Hot's (cid=118149, adGroupID=108814).
 - OPEN: running ad `52684098516228` (New set, Piano FIXED BF price line) still says "Ends tonight at 11:59 PM ET" and lists Nov 23 / Nov 25 start dates. Not changed.
 - Undo: pause ad 52684326704228.
+
+## 2026-11-28 ~21:4x IL — French Atelier Meta lead push, batch 80 (Omri: "Push French")
+- 5 new instant-form leads (form 1008080345425102, created 16:26–18:07 UTC Nov 28) -> eTeacher Leads API: 5 HTTP 200, 0 failed. Campaign 116981: 4, 117510: 1. Queue acceptance only, not CRM arrival.
+- Files /tmp/push/*batch80*, ledger.before80.json. Do not replay. Next = batch 81.
