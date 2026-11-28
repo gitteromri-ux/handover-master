@@ -2166,3 +2166,10 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 ## 11:41 IL — Black Friday extended to Sunday night (Omri order)
 - Site commit fe7338b: end = Mon Nov 30 00:00 PT = 10:00 IL (4 date lines). Live files identical; iPhone countdown 1d 22h 18m, BFRIDAY applied (test had Meta blocked).
 - Rollback: branch backup/20261128-before-bf-sunday (a878c19).
+
+## 2026-11-28 ~18:15 IL — Non-Meta purchase 10:00–11:00 IL: source NOT identified (Media Manager dismissed by Omri)
+- Pixel 1440305917310328, Nov 28: Purchase 10:00–11:00 IL (1 browser + 1 server) and 14:00–15:00 IL (1 + 1). 14:00 = Meta, Ad17 Piano in A5 52669048300628, iPhone.
+- 10:00 purchase: no Meta ad attribution (7d click / 1d view). Pixel stats: device_os Linux, device_type desktop, host www.longevitylifeacademy.com, url = homepage (no UTM/cid visible). Same hour: Pay_Click 2, PayErr_issuer_declined 2, PayErr_authentication_declined 1. Could be an Android tablet in desktop mode or a cloud-browser test; NOT VERIFIED which.
+- Buyer name / state / country NOT VERIFIED: Meta hides match-key values; no eTeacher CRM or Airwallex access from this thread; ActiveCampaign connector returns "Invalid URL"; Gmail has no order email.
+- GAP for whoever owns attribution next: there is no order-level source read (CRM order -> cid/UTM/state/country). Needs CRM or Airwallex read access, or a working ActiveCampaign connector.
+- Left live by this thread (all ordered by Omri): ad set 52684175918828 "HOT_1dClick" $190/day ACTIVE with Piano FIXED BF 52684176008028 + Glucose BF 52684176017028; Fasting BF 52684177770628 PAUSED (staged). Hot Fasting 52682438314828 PAUSED. No automations left from this thread.
