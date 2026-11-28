@@ -2189,3 +2189,8 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Checkout worker `eteacher-leads-proxy`: 0 log events in the last 7 days with all 3 read tokens (2 vault + Drive "GrokBot logs read"); same account shows 96 events for `gita-live-dashboard` (Nov 22), so the tokens read fine and the checkout worker is not recording logs. Worker settings read = 403. Live site still calls this worker (checkout.html, index.html at fe7338b).
 - Vault Vercel token: invalid (403 invalidToken). Vercel connector: relay project not visible. ActiveCampaign connector: broken. Airwallex / PayPal: no login.
 - GAP unchanged: no order-level read (name, product, amount, source) from this workspace.
+
+## 2026-11-28 ~21:16 IL — A2 change ordered by Omri in chat ("A2 turn off glucose and add44")
+- Ad set A2 `52668268711228`: ad `52684126860828` (Banner | Glucose 70-140 | Black Friday | 27.11.26) ACTIVE -> PAUSED. Daily budget $399 -> $443 (+$44, read as dollars added to the daily budget).
+- Done by API, no Review and publish. Only Piano FIXED `52683020443228` stays active in A2. Backup: /tmp/an/backup_A2_*.json.
+- Undo: set ad status ACTIVE; set daily_budget 39900.
