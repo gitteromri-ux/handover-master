@@ -2194,3 +2194,9 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Ad set A2 `52668268711228`: ad `52684126860828` (Banner | Glucose 70-140 | Black Friday | 27.11.26) ACTIVE -> PAUSED. Daily budget $399 -> $443 (+$44, read as dollars added to the daily budget).
 - Done by API, no Review and publish. Only Piano FIXED `52683020443228` stays active in A2. Backup: /tmp/an/backup_A2_*.json.
 - Undo: set ad status ACTIVE; set daily_budget 39900.
+
+## 2026-11-28 ~21:25 IL — New Fasting ad in Hot (Omri order: "Hot put in best fasting with correct bf and best version of purchases")
+- Hot `52673824399628`: new ad `52684326704228` "Banner | Fasting 14:10 | 9x16 Reels + 1x1 Feed | Black Friday Sunday | 28.11.26", creative `1837800527786187`, ACTIVE (in Meta review at creation). Budget unchanged ($256.95). Piano FIXED untouched.
+- Source = the Fasting version with purchases since Nov 16 (A5 ad 52680290476828, creative 4222795971184384: 1 purchase; same copy in old set ad 52680296777028: 1 purchase; "HOT clear copy" version: 0). Same banners and copy; two lines changed: "Join this month and you get:" -> "Black Friday offer, extended. Ends Sunday night at 11:59 PM PT. Join now and you get:" and "Online sign-ups in November only." -> "Classes start Dec 9 or Dec 10." URL tags = Hot's (cid=118149, adGroupID=108814).
+- OPEN: running ad `52684098516228` (New set, Piano FIXED BF price line) still says "Ends tonight at 11:59 PM ET" and lists Nov 23 / Nov 25 start dates. Not changed.
+- Undo: pause ad 52684326704228.
