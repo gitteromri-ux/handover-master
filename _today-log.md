@@ -2204,3 +2204,11 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 ## 2026-11-28 ~21:4x IL — French Atelier Meta lead push, batch 80 (Omri: "Push French")
 - 5 new instant-form leads (form 1008080345425102, created 16:26–18:07 UTC Nov 28) -> eTeacher Leads API: 5 HTTP 200, 0 failed. Campaign 116981: 4, 117510: 1. Queue acceptance only, not CRM arrival.
 - Files /tmp/push/*batch80*, ledger.before80.json. Do not replay. Next = batch 81.
+
+## 2026-11-28 20:56–21:05 IL — LLA Black Friday email 5 sent + 30-min Facebook follow-through (Omri order: "send another email ... 2 seats left in 2026 semester and the discount time left. In our style" / "check every 30 min Facebook")
+- Email 5 = approved email-4 design, copy only changed. Source `lla-black-friday-emails/lla-bf-05.html` (commit 70292a4), utm_content=lla-bf-05. Subject "2 seats left for 2026: longevity course for $79, not $179, until Sunday". "2 seats left" is Omri's figure.
+- Resend broadcast `5e4cd90d-5965-4b84-aa77-688a83e353ee` (duplicate of 0ca414a7), sent 20:57 IL to segment General = 1,000 contacts (Friday batch 1 minus all known bounces, plus the 25 batch-2 openers). At 21:00 IL: 1,000 delivered, 0 bounced, 40 opened, 18 clicked, 0 unsubscribed. Early clicks may be mail scanners; no human click confirmed.
+- Resend contacts: the 558 batch-2 contacts were deleted to fit the 1,000 cap (lists remain in local CSVs, not in GitHub). The 3 plain Resend automations stay paused.
+- Facebook 21:00 IL: no Messenger replies on either Page to the 18:11–18:21 follow-ups; only new comment = GIF from David B Arruda 19:31 on the Friday BF ad post, not answered. Pixel today: Purchase pairs 10:00 and 14:00 IL only; nothing new since the 16:00 hour.
+- Automation `1c48a174-b8ef-4605-9c3d-633e47ee126f`: every 30 min from 21:30 IL Nov 28 to 10:00 IL Nov 30, this thread. Reads both Page inboxes + comments, answers only people who replied, reads pixel. Needs the task page open in Omri's browser; otherwise reports that in one line.
+- Undo: pause/delete the automation. A sent broadcast cannot be recalled.
