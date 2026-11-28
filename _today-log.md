@@ -2234,3 +2234,5 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 
 ## 2026-11-29 ~02:1x IL — A2 budget $443 -> $369 (Omri order: "Make the daily budget 369")
 - A2 52668268711228 daily_budget 44300 -> 36900, ACTIVE. Nothing else touched. Rollback: daily_budget 44300.
+
+- 01:51 Israel: Blueprint v21 Particels 19s (4x5 Feed + 9x16 Reels, creative 3649151305263577, value copy, no dates) added ACTIVE to Hot (ad 52684356215828) and New (ad 52684356217028). New ad set: Instagram Reels added to placements (was FB Feed + IG Feed). Undo: pause both ads; set New instagram_positions back to [stream]. Backups /tmp/an/backup_*_reelsad_1795905061.json. Ordered by Omri.
