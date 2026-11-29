@@ -2242,3 +2242,4 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - 02:14 Israel: A2 age 45-64 -> 45-65+; placements FB Feed -> FB Feed + IG Feed + IG Reels; Blueprint v21 ad added ACTIVE (creative 1063204416791653, 4:5 FB Feed, 9:16 IG). Undo: age_max 64, publisher_platforms [facebook], drop instagram_positions; pause new ad. Backup /tmp/an/backup_A2_65plus_v21_*.json. Ordered by Omri.
 
 - 02:34 Israel: New ad set: audiences -> 24 warm custom audiences only (both Julie lookalikes and income filter removed); est. 37,500-44,200 people; budget $229 -> $189. A2 untouched. Undo: restore targeting from /tmp/an/backup_New_warm_*.json; daily_budget 22900. Ordered by Omri.
+- 2026-11-29 02:40 Israel: A5 (52669048300628) daily budget $358 -> $399 per Omri. Learning not reset (last_sig_edit unchanged Nov 25 17:04). Backup /tmp/an/backup_A5_budget_*.json
