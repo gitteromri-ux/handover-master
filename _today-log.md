@@ -2238,3 +2238,5 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - 01:51 Israel: Blueprint v21 Particels 19s (4x5 Feed + 9x16 Reels, creative 3649151305263577, value copy, no dates) added ACTIVE to Hot (ad 52684356215828) and New (ad 52684356217028). New ad set: Instagram Reels added to placements (was FB Feed + IG Feed). Undo: pause both ads; set New instagram_positions back to [stream]. Backups /tmp/an/backup_*_reelsad_1795905061.json. Ordered by Omri.
 
 - 01:55 Israel: New ad 52684356217028 creative switched 3649151305263577 -> 1063204416791653 (FB Feed 4:5, IG Feed + Reels 9:16). Hot untouched. Undo: set ad creative back to 3649151305263577. Ordered by Omri.
+
+- 02:14 Israel: A2 age 45-64 -> 45-65+; placements FB Feed -> FB Feed + IG Feed + IG Reels; Blueprint v21 ad added ACTIVE (creative 1063204416791653, 4:5 FB Feed, 9:16 IG). Undo: age_max 64, publisher_platforms [facebook], drop instagram_positions; pause new ad. Backup /tmp/an/backup_A2_65plus_v21_*.json. Ordered by Omri.
