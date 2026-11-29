@@ -2249,3 +2249,4 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - 2026-11-29 03:46 Israel: rule added per Omri: +$50 to any ad set (A2/A5/Hot/New) per new Meta purchase today, until midnight. Same watch c7c92854.
 - 2026-11-29 07:09 Israel: rule fired: A5 (52669048300628) spent $210.21, 0 ATC -> budget $399 -> $359 verified, learning not reset. Backup /tmp/an/backup_A5_cut_*.json
 - 2026-11-29 10:29 Israel: A5 52669048300628 — Fasting banner ad 52680290476828 PAUSED on Omri's order. Ad17 Piano only active ad. last_sig_edit_ts unchanged (1795619099), budget $359. Backup /tmp/an/backup_A5_fasting_pause_*.json
+- 2026-11-29 10:29 Israel: Hot 52673824399628 — v21 ad 52684356215828 PAUSED on Omri's order. Active: Fasting BF 52684326704228, Piano FIXED 52683018696028. last_sig_edit_ts unchanged (1795391155), budget $299. Backup /tmp/an/backup_Hot_v21_pause_*.json
