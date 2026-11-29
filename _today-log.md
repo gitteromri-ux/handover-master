@@ -2246,3 +2246,4 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - 2026-11-29 02:47 Israel: Hot (52673824399628) daily budget $256.95 -> $299 per Omri. Learning not reset (last_sig_edit Nov 23 01:45). Backup /tmp/an/backup_Hot_budget_*.json. Watch c7c92854 set: A2 -$49 (369->320) if today spend >= $200 and 0 ATC; checks every 15 min until midnight.
 - 2026-11-29 02:52 Israel: read-only sales alert 66ac698f every 15 min until 08:30 (no Meta changes).
 - 2026-11-29 03:30 Israel: rule added per Omri: A5 -$40 (399->359) if today spend >= $210 and 0 ATC. Same watch c7c92854.
+- 2026-11-29 03:46 Israel: rule added per Omri: +$50 to any ad set (A2/A5/Hot/New) per new Meta purchase today, until midnight. Same watch c7c92854.
