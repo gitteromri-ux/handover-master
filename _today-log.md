@@ -2247,3 +2247,4 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - 2026-11-29 02:52 Israel: read-only sales alert 66ac698f every 15 min until 08:30 (no Meta changes).
 - 2026-11-29 03:30 Israel: rule added per Omri: A5 -$40 (399->359) if today spend >= $210 and 0 ATC. Same watch c7c92854.
 - 2026-11-29 03:46 Israel: rule added per Omri: +$50 to any ad set (A2/A5/Hot/New) per new Meta purchase today, until midnight. Same watch c7c92854.
+- 2026-11-29 07:09 Israel: rule fired: A5 (52669048300628) spent $210.21, 0 ATC -> budget $399 -> $359 verified, learning not reset. Backup /tmp/an/backup_A5_cut_*.json
