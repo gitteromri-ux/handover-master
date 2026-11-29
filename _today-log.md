@@ -2252,3 +2252,9 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - 2026-11-29 10:29 Israel: Hot 52673824399628 — v21 ad 52684356215828 PAUSED on Omri's order. Active: Fasting BF 52684326704228, Piano FIXED 52683018696028. last_sig_edit_ts unchanged (1795391155), budget $299. Backup /tmp/an/backup_Hot_v21_pause_*.json
 - 2026-11-29 10:30 Israel: Hot — Fasting BF 52684326704228 PAUSED on Omri's order (v21 stays paused for rest of day). Only Piano FIXED 52683018696028 active. Lesson: 'same thing' meant same metric comparison, not same action — never act on ambiguous wording.
 - 2026-11-29 11:00 Israel: Omri approved $80 shift. A2 52668268711228 $369->$289; Hot 52673824399628 $299->$379. Verified, last_sig_edit_ts unchanged both. A2 cut rule marked done in budget watch. Backups /tmp/an/backup_*_shift80_*.json
+
+## 2026-11-29 13:05 Israel — Page comment hides (approved by Omri in chat: "Hide those comments")
+- Ads Page 1179505785236150, comment inbox. Hidden (button flipped to "Unhide", gone from list after reload): three hostile comments on ad post item 1483257794860946 ("liars and cheaters", "Scam", "Anti-supplement pivot" critique) and one long funnel critique on item 1514258358427556.
+- Not hidden: one abusive comment on item 1504823192704406 (comment did not load in the inbox pane).
+- Rollback: open the item in the Page comment inbox, press "Unhide" on the comment.
+- Read-only this session: both Page inboxes (no replies as of 11:37), pixel funnel since Nov 16, live ads and copy. Automation 1c48a174 remains paused on Omri's order (Sun 01:10). No Meta ads writes, no sends.
