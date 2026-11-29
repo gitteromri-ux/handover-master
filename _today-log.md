@@ -2258,3 +2258,4 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Not hidden: one abusive comment on item 1504823192704406 (comment did not load in the inbox pane).
 - Rollback: open the item in the Page comment inbox, press "Unhide" on the comment.
 - Read-only this session: both Page inboxes (no replies as of 11:37), pixel funnel since Nov 16, live ads and copy. Automation 1c48a174 remains paused on Omri's order (Sun 01:10). No Meta ads writes, no sends.
+- 2026-11-29 13:39 Israel: Omri ordered +$44 each. New 52684098188828 $189->$233; A5 52669048300628 $359->$403. Verified, last_sig_edit_ts unchanged. Earlier today also: FA batch 81, 31 leads sent to eTeacher, 31x200, 0 failed.
