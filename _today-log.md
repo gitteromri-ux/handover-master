@@ -2240,3 +2240,5 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - 01:55 Israel: New ad 52684356217028 creative switched 3649151305263577 -> 1063204416791653 (FB Feed 4:5, IG Feed + Reels 9:16). Hot untouched. Undo: set ad creative back to 3649151305263577. Ordered by Omri.
 
 - 02:14 Israel: A2 age 45-64 -> 45-65+; placements FB Feed -> FB Feed + IG Feed + IG Reels; Blueprint v21 ad added ACTIVE (creative 1063204416791653, 4:5 FB Feed, 9:16 IG). Undo: age_max 64, publisher_platforms [facebook], drop instagram_positions; pause new ad. Backup /tmp/an/backup_A2_65plus_v21_*.json. Ordered by Omri.
+
+- 02:34 Israel: New ad set: audiences -> 24 warm custom audiences only (both Julie lookalikes and income filter removed); est. 37,500-44,200 people; budget $229 -> $189. A2 untouched. Undo: restore targeting from /tmp/an/backup_New_warm_*.json; daily_budget 22900. Ordered by Omri.
