@@ -2281,3 +2281,5 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - New `52684098188828` untouched at $277. Total daily budget $1,238 -> $1,261.
 - A2 watch rule cancelled: automation `df07659d-bfcc-466f-94d6-579110c5a19a` paused at 08:41 before the budget edits, `/tmp/an/a2watch_state.json` set to cancelled_by_owner. It never fired (A2 was at ~$120 spend, 0 checkouts).
 - Backup: `/tmp/an/backup_budget_0841_20261130_064159.json`. Rollback: set daily_budget 37000 / 33500 / 25600 on the three IDs.
+
+- 2026-11-30 08:48 Israel: French Atelier instant-form push, batch 84. Checked both ledgers, prior batch selections and receipts before dispatch. Sent 29 new Meta lead IDs to the eTeacher Leads API, ProductID 25: 21 for campaign 116981 and 8 for 117510. Verified 29 HTTP 200 responses with distinct queue message IDs and zero failed submissions. Private ledger increased from 1,796 to 1,825; all prior entries unchanged. This confirms queue acceptance, not CRM arrival. Accepted messages cannot be recalled; do not replay.
