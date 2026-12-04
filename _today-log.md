@@ -2331,3 +2331,9 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 ## 2026-12-05 00:35 Israel | Longevity sales budgets, revised owner order
 - Daily budgets only, USD: Original 52668268711228 300.30 -> 369.30; Hot 52673824399628 168 -> 212; A5 52669048300628 350 -> 271; BF 52684098188828 337.25 -> 258.25. Total 1155.55 -> 1110.55.
 - Verified all four ACTIVE, LEARNING and last_sig_edit_ts unchanged on immediate readback. Lead 1 and Lead 2 still PAUSED. Rollback if authorized: restore the four prior daily_budget values in cents, respectively 30030, 16800, 35000 and 33725.
+
+## 2026-12-05 01:20 Israel | FINDING, no change made: relay cart capture has been off since 2 Dec 17:34 IL
+- Vercel records (alias `lla-ac-events.vercel.app`, deployment `aliasAssignedAt`): production was pointed back to `dpl_AuJMhjBCNeMj3ze7BU6E8YsqHSeq` (`client-ipv6-20261201`) at 2026-12-02 15:34:25 UTC. Capture build `dpl_4U8BULdGm8ZBwzAQmbuWKqDBredu` (`cart-capture-20261201`) had served from 1 Dec 20:47 IL. Last row in the cart sheet: 2 Dec 17:19 IL. Live header at 01:12 IL 5 Dec: `client-ipv6-20261201`.
+- UNATTRIBUTED: no log entry, no `lastAliasRequest`/rollback record on the project, Vercel activity log returns 403, no Vercel command found in the searchable sessions of 2 Dec. Do not assign a cause or author without new evidence.
+- Effect: Meta events unaffected; Blueprint cart name/email/phone not stored for Sales since 2 Dec 17:34 IL. 5 Dec 00:00-00:59 IL: Meta shows 3 browser + 3 server AddToCart, all iOS / mobile_iphone, host www.longevitylifeacademy.com, all with email, phone, fn, ln; no stored contact rows.
+- To restore (needs owner's word): promote `dpl_4U8BULdGm8ZBwzAQmbuWKqDBredu`. Rollback: promote `dpl_AuJMhjBCNeMj3ze7BU6E8YsqHSeq`.
