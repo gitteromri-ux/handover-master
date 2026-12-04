@@ -2323,3 +2323,7 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Verified: 36 old-vs-new relay comparisons (identical Meta payloads, statuses, headers); production relay answers 204/400 as before on both origins; a test_mode AddToCart through the production relay reached the store flagged as test with no Meta send; a check cart appeared in Ready to call and left after a check InitiateCheckout; check rows purged (store empty at 21:02 IL).
 - NOT verified: a real visitor cart (none between 20:47 and 21:02 IL). Rep sales and opt-outs are not removed automatically. Carts before 20:47 IL were never stored.
 - Rollback: promote `dpl_AuJMhjBCNeMj3ze7BU6E8YsqHSeq` (client-ipv6-20261201). WARNING: redeploying the relay from any older source copy silently turns capture off.
+
+## 2026-12-05 00:27 Israel | Longevity instant-form weekend pause
+- Owner ordered lead-generation ad sets only. Campaign 52655032034228 (#117186), form 1003934355993051: Lead 1 52655032043628 ($77/day) and Lead 2 52660477770028 ($111/day) ACTIVE -> PAUSED. Both effective statuses re-read PAUSED. Campaign remains ACTIVE. All four delivering e-commerce sets remain ACTIVE; no budgets changed.
+- Rollback only on owner instruction: reactivate those two IDs. No automatic restart scheduled.
