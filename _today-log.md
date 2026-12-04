@@ -2327,3 +2327,7 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 ## 2026-12-05 00:27 Israel | Longevity instant-form weekend pause
 - Owner ordered lead-generation ad sets only. Campaign 52655032034228 (#117186), form 1003934355993051: Lead 1 52655032043628 ($77/day) and Lead 2 52660477770028 ($111/day) ACTIVE -> PAUSED. Both effective statuses re-read PAUSED. Campaign remains ACTIVE. All four delivering e-commerce sets remain ACTIVE; no budgets changed.
 - Rollback only on owner instruction: reactivate those two IDs. No automatic restart scheduled.
+
+## 2026-12-05 00:35 Israel | Longevity sales budgets, revised owner order
+- Daily budgets only, USD: Original 52668268711228 300.30 -> 369.30; Hot 52673824399628 168 -> 212; A5 52669048300628 350 -> 271; BF 52684098188828 337.25 -> 258.25. Total 1155.55 -> 1110.55.
+- Verified all four ACTIVE, LEARNING and last_sig_edit_ts unchanged on immediate readback. Lead 1 and Lead 2 still PAUSED. Rollback if authorized: restore the four prior daily_budget values in cents, respectively 30030, 16800, 35000 and 33725.
