@@ -2348,7 +2348,7 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Verified: live `index.html`, `nov/lla-promo.js`, `nov/eteacher-ecomm.js`, `checkout.html`, `nov/nov-offer.js` byte-identical to `6c1322a` (10:06 IL). Live run 10:13 IL, CRM and relay stubbed, iPhone + Android: bar "Ends in 4d 23h 46m", code BFRIDAY, $79 / 4 / 676 sent, partner popup $158 / $1,310, PageView -> InitiateCheckout fire, no page errors.
 - Backup branch `backup/20261205-1005-pre-bf-extend` (= `a0ea1f3`). Rollback: restore `a0ea1f3` on main.
 
-## 2026-12-05 10:20 Israel | FINDING, no change made: no failed payment on record for real buyers since Dec 2
+## 2026-12-05 10:15 Israel | FINDING, no change made: no failed payment on record for real buyers since Dec 2
 - Checkout sends browser-only `Pay_Click` (Pay button press) and `PayErr_<code>` (any card-form error) to pixel 1440305917310328 since 19 Nov (`85f58f4`). Pixel hourly stats 27 Nov - 5 Dec 09:00 IL: Pay_Click 10, PayErr_issuer_declined 2 + PayErr_authentication_declined 1 (all 28 Nov 10:00, same hour ended in a Purchase), PayErr_authentication_declined 1 (2 Dec 17:00, hour of fake-name orders 8098858/8098877).
 - Since 2 Dec: Pay_Click only 2 Dec 17:00 (fake-name order), 3 Dec 18:00 (paid order 8100405), 4 Dec 22:00 (staging test-card run). Real unpaid buyers with browser + server AddPaymentInfo (card form entered): 2 Dec 09:00 (8098449), 2 Dec 21:00 (8099278), 3 Dec 20:00 (8100531), 5 Dec 00:00 (8101522); server copy only 2 Dec 15:00 (8098729). None has a Pay_Click or PayErr in its hour.
 - ASSUMED, not verified: a wallet (Apple Pay) tap does not raise Pay_Click; 3 of 4 iPhone purchases before 2 Dec have no Pay_Click.
