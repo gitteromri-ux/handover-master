@@ -2337,3 +2337,7 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - UNATTRIBUTED: no log entry, no `lastAliasRequest`/rollback record on the project, Vercel activity log returns 403, no Vercel command found in the searchable sessions of 2 Dec. Do not assign a cause or author without new evidence.
 - Effect: Meta events unaffected; Blueprint cart name/email/phone not stored for Sales since 2 Dec 17:34 IL. 5 Dec 00:00-00:59 IL: Meta shows 3 browser + 3 server AddToCart, all iOS / mobile_iphone, host www.longevitylifeacademy.com, all with email, phone, fn, ln; no stored contact rows.
 - To restore (needs owner's word): promote `dpl_4U8BULdGm8ZBwzAQmbuWKqDBredu`. Rollback: promote `dpl_AuJMhjBCNeMj3ze7BU6E8YsqHSeq`.
+
+## 2026-12-05 09:39 Israel | Longevity sales daily budgets
+- Owner-directed changes (USD/day), verified by ID before and after: Hot 52673824399628 212 -> 146; A5 52669048300628 271 -> 315; A2 Original 52668268711228 369.30 -> 413.30. Sales total 1110.55 -> 1132.55; BF unchanged at 258.25. Both form-lead sets verified PAUSED.
+- All three edited sets ACTIVE and LEARNING on readback. Last significant edit timestamps unchanged (Hot 1796255058, A5 1796252612, Original 1796255063). Rollback only if authorized: restore 21200, 27100 and 36930 cents respectively.
