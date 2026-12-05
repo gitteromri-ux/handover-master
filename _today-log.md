@@ -2369,3 +2369,11 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - So unpaid card-form opens with no Pay press and no error also happened on selling days. Counts are too small to prove a break on Dec 2. Cause of zero phone payments since Dec 2: NOT PROVEN.
 - Apple Pay domain file served (200, 9122 bytes, identical) on www and pages.dev; pages.dev home forwards to www with the query kept.
 - Not done: production card form read for a live order (owner word not given).
+
+## 2026-12-05 10:43 Israel | CHECK, no change made: click ID carried on every Blueprint event (owner question 10:40 IL)
+- Method: marked fbclid on the real ad link form (pages.dev, cid 118149, adGroupID 108814) on iPhone 13, Pixel 7 and desktop Chrome profiles; Meta pixel requests recorded and aborted, relay and CRM worker stubbed, nothing sent to Meta or CRM. Script /tmp/cid/clickid.py.
+- Result, all three devices: redirect to www keeps the fbclid; _fbc cookie holds it byte for byte on homepage and payment page; kept on browser and server copies of PageView (homepage + payment page), ViewContent, Enroll_CTA_Click, Clicked_on_Enroll, AddToCart, AddPaymentInfo, Purchase; server copy of InitiateCheckout; order payload to CRM carries fbclid, cid, adGroupID. AddPaymentInfo and Purchase were fired through the page's live sender, not by a real payment.
+- GAP: browser copy of InitiateCheckout not sent in any of the three runs (cut by the jump to the payment page). Real traffic since Nov 27 (pixel stats): InitiateCheckout SERVER 51, BROWSER 23; AddToCart 69 / 59; Purchase 12 / 10.
+- Relay source labelled client-ipv6-20261201 (same name as live header) keeps the click ID in all three cases (cookie + url, cookie only, url only). Matched by release name, not byte-compared with the deployment.
+- Also found: with nov/lla-promo.js not loaded, popup shows $169.00 x 5 and the order goes to CRM with FirstPayment 169 (production worker stubbed). Unpaid orders 8099340 and 8100531 are at 16900 in the order feed. Not shown to be the cause of the sales stop.
+- NOT verified: a real paid purchase on live; Meta's own match record for real events (data quality read returned empty).
