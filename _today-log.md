@@ -2362,3 +2362,10 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - FALSE LEAD, retracted: with the phone profile's scale factor 3 / 2.625 the headless test browser lays the cross-origin drop-in frame out at 1/3 width (inner 99 px for a 296 px frame), which looked like a squeezed form with no Pay button. Test-browser artifact, not the site. Always run card-form layout checks at scale factor 1 or in a real engine.
 - Airwallex drop-in files on production (checkout.airwallex.com) last released Thu 3 Dec 09:19 GMT = 11:19 IL (previous 27 Nov 02:25 GMT); same build as demo. Paid order 8100405 (3 Dec 18:42 IL, Windows) came after it.
 - Still not seen: the production card form for a live order on a phone.
+
+## 2026-12-05 10:31 Israel | FINDING, no change made: card-form opens by device, pixel 1440305917310328 hourly stats (Nov 27 to Dec 5)
+- Phone card-form opens (AddPaymentInfo, browser + server pair) Nov 27 to Dec 1: 10 (8 iPhone, 2 Android); 6 paid. The 4 unpaid were all iPhone: Nov 28 16:00, Nov 29 07:00, Nov 30 10:00, Nov 30 17:00 IL.
+- Phone card-form opens Dec 2 to Dec 5 10:30 IL, tests excluded: 4 (iPhone Dec 2 09:00, Android Dec 2 21:00, iPhone Dec 3 20:00, iPhone Dec 5 00:00); 0 paid. Only paid order: desktop Windows, Dec 3 18:00.
+- So unpaid card-form opens with no Pay press and no error also happened on selling days. Counts are too small to prove a break on Dec 2. Cause of zero phone payments since Dec 2: NOT PROVEN.
+- Apple Pay domain file served (200, 9122 bytes, identical) on www and pages.dev; pages.dev home forwards to www with the query kept.
+- Not done: production card form read for a live order (owner word not given).
