@@ -2545,3 +2545,8 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - 00:42:46 ad 52685909608628 switched ACTIVE. Rollback: pause ad 52685909608628 (never delete).
 - Still inside the video itself (not changed): end card "Sign up in November. $79 for your first month."
 - A2 / BF / Hot / A5: learning stamps, budgets and updated_time unchanged. Piano ads in Hot and A5 not touched.
+
+## 2026-12-06 00:59 Israel | READ ONLY, no change anywhere (owner word 00:56-00:58 IL: "check pixel I think we got a purchase already today" / "not Meta. website")
+- ActiveCampaign order mirror read (GET /deals, newest 300, all brands; relay production secrets pulled to a private file for the read, file deleted right after, key never printed). Mirror is current: newest order of any brand 00:18:15 IL Dec 6. Longevity orders since Dec 5 12:00 IL: 8101616 (14:56:34, paid, value $1,310), 8101614 (15:00:06, Registration / new), 8101618 (15:27:53, my test, unpaid), 8101651 (17:12:56, opened by ecommerce, value 0, Not Interested / Unreachable Follow Up). None dated Dec 6.
+- Events Manager (read in owner's browser, 00:58 IL): Purchase "last received 9 hours ago"; Add to cart / Initiate checkout / Add payment info "10 hours ago". Ads report Dec 6 at 00:58: 0 purchases, 0 carts, 0 checkouts on all sets (7d click + 1d view, by conversion time and by impression time).
+- Relay request log holds no event names in production (messages empty), so it cannot name a Purchase.
