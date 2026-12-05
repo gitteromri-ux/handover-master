@@ -2419,3 +2419,8 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Active ad 52684356217028 (Blueprint v21) went IN_PROCESS -> PENDING_REVIEW 14:37, ACTIVE again 14:40:01 IL. Other three ads in the set stay PAUSED.
 - Backup /tmp/an/backup_BF_fbreels_off_before.json, readback /tmp/an/backup_BF_fbreels_off_after.json. Rollback (owner's word needed): set `facebook_positions` back to ["feed","facebook_reels"].
 - Value rules in force 14:39 IL on active sales ad sets: A5 52669048300628 set 3316218181910214 (Age 55+ +80%, Men +40%); A2 Original 52668268711228 set 1156932967263871 (Men +50%; rule "Men +70%" is DELETED); BF 52684098188828 set 2315605865939893 (Men +40%; rule "Men (+25%)" is DELETED); Hot 52673824399628 none.
+
+## 2026-12-05 14:46 Israel | FINDING, no change made: value rules on the four active sales ad sets, Dec 1 vs now (Meta activity log Nov 14 to Dec 5, 2,083 rows, /tmp/an/activities_nov14_dec5.json)
+- A5 52669048300628: Age 55+ +80%, Men +40% since Nov 27 16:29 IL; same now. A2 Original 52668268711228: Men +50% since Nov 30 02:25 IL; same now. Hot 52673824399628: none on both dates (no value-rule event in the window).
+- BF 52684098188828: Men +50% (set 1553741499895689) from Nov 30 02:25 until Dec 1 20:14 IL, then switched to set 2315605865939893 Men +40%; Men +40% now. The Dec 1 20:10-20:14 edits (Facebook Reels added, rule switch) are under actor "Gitter Omri" and have no handover-log entry: unattributed.
+- Note: "Ad set value rules updated, old null" rows are re-logs that accompany targeting edits (Dec 1 20:10, Dec 5 14:37), not rule changes.
