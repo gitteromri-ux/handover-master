@@ -2424,3 +2424,7 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - A5 52669048300628: Age 55+ +80%, Men +40% since Nov 27 16:29 IL; same now. A2 Original 52668268711228: Men +50% since Nov 30 02:25 IL; same now. Hot 52673824399628: none on both dates (no value-rule event in the window).
 - BF 52684098188828: Men +50% (set 1553741499895689) from Nov 30 02:25 until Dec 1 20:14 IL, then switched to set 2315605865939893 Men +40%; Men +40% now. The Dec 1 20:10-20:14 edits (Facebook Reels added, rule switch) are under actor "Gitter Omri" and have no handover-log entry: unattributed.
 - Note: "Ad set value rules updated, old null" rows are re-logs that accompany targeting edits (Dec 1 20:10, Dec 5 14:37), not rule changes.
+
+## 2026-12-05 14:48 Israel | FINDING, no change made: estimated audience size, active sales ad sets (Meta reach estimate read 14:47 IL)
+- A5 52669048300628: 1.7M-2.0M. A2 Original 52668268711228: 1.6M-1.8M. Hot 52673824399628: 1,000-1,100. BF 52684098188828: 37K-44K (same with or without Facebook Reels; the ad set's own estimate was not ready right after the 14:36 edit, account-level estimate used).
+- Targeting on A5, A2 Original and Hot has no edit between Dec 1 00:00 and now (activity log); BF only the Facebook Reels placement (on Dec 1 20:10, off Dec 5 14:36). Meta keeps no dated estimate, so Dec 1 figures are the Dec 1 settings sized today. Saved /tmp/an/estimates_1448.json.
