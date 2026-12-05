@@ -2480,3 +2480,9 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Not covered: real Safari (no WebKit in the sandbox, so Apple Pay button not observable), card entry and the charge itself, non-US buyers.
 - Still open from 15:2x entry: returning to an older unpaid order (8101446) shows no card form. Stale note on payment page: "Code JULIE249 applied. 90 min, live Q&A, Nov 14."
 - Files: workspace signoff/fresh_order_read.js, signoff/ppr/fresh_* (recordings, screenshots).
+
+## 2026-12-05 15:55 Israel | FINDING, read only: Meta receipt of real-visitor events + purchase credited to an ad today
+- Pixel 1440305917310328 hourly stats (read 15:50-15:52 IL): Dec 1-5 every funnel event received from both browser and server each day (Pay_Click browser-only by design). Dec 5 14:00-14:59 IL: one full path from an Android phone on www.longevitylifeacademy.com: AddToCart 1/1, InitiateCheckout 1/1, AddPaymentInfo 1/1, Pay_Click 1 (browser), Purchase 1 browser + 1 server.
+- Ads Manager today (read 15:52 IL, account time zone Israel): 1 website purchase credited to ad 52683018699228 "Piano FIXED | 67 Sec" in A5 52669048300628, campaign #118148, shown in the 15:00-15:59 ad hour; account spend today $815.33.
+- Purchase = website event; CRM paid-order record not read. This thread's tests (15:18, 15:20, 15:27, 15:28 and the 14:25 sealed runs) had Meta and relay sends blocked.
+- Raw: workspace signoff/capi/stats_raw.json, ads_today_raw.json, recheck_raw.json.
