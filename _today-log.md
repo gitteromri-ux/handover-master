@@ -2387,3 +2387,9 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Buyer effect: up to 0.7 s longer on the "Opening secure payment" button, only on the press that fires the event.
 - Open: the sender of the desktop server-only bursts (5 copies at 08:00 IL on Nov 27 and 28, 3 on Nov 29, 5 on Nov 30 10:00, 4 on Dec 3 01:00) is unidentified. Real-traffic confirmation comes from the next desktop InitiateCheckout hour in pixel stats.
 - Rig: `/tmp/ic/run3.cjs` (sandbox). No Meta ad set, budget, CRM or relay change.
+
+## 2026-12-05 11:14 Israel | CHECK, no change made: live Enroll-to-payment path after site commit 6c7a4fb, and the change record Nov 28 to Dec 5
+- Independent run from a second thread (script /tmp/cid/ic_after.py; relay and CRM worker stubbed, Meta pixel requests recorded and aborted, no production order): iPhone 13, Pixel 7, Desktop Chrome, 2 runs each. Payment page opened 6 of 6; InitiateCheckout browser copy sent 6 of 6 (0.30 to 0.66 s before the jump), server copy 6 of 6.
+- Site history (git, main): no commit between a0ea1f3 (Dec 1 14:36 IL, dates only) and 6c1322a (Dec 5 10:05 IL). No site change on Dec 2, 3 or 4.
+- Ad account change log (Graph `activities`, Nov 30 19:30 to Dec 5 09:39 IL, 500 rows, saved /tmp/meta_activities.json), non-budget edits before the stop: Dec 1 20:10 set 108814 BF placements + Facebook Reels, value rule Men +50% created, 20:14 changed to +40%; Dec 1 22:43 set 108778 age 40-65+ -> 45-64, placements -> Instagram feed + Facebook feed; Dec 1 22:46 set 108777 placements -> Facebook feed only; Dec 1 22:47 set 108777 budget 144 -> 99. Dec 2 13:21 to 13:41: 21 ad edits + 2 ad targeting edits. Dec 3 01:03 to 01:44: 10 ad edits. All under actor "Gitter Omri".
+- None of the above is shown to be the cause of the sales stop. Cause: NOT PROVEN.
