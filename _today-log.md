@@ -2465,3 +2465,10 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Payment page note still reads "Code JULIE249 applied. 90 min, live Q&A, Nov 14."
 - NOT established: how long after creation an unpaid order stops returning a payment record; whether the real unpaid orders are in that state; whether a new order gets a card form right now (last real card-form open on record Dec 5 00:17 IL). No cause named.
 - Files: workspace signoff/payment_page_read.js, signoff/ppr/ (recordings, screenshots).
+
+## 2026-12-05 15:26 Israel | PROPOSAL (not executed), replaces the 15:24 A2 Original budget proposal (owner rejected it 15:22: "drastic increases wont help us")
+- Proposed single move: turn A5 ad Ad17 Piano 52679619107028 back ON (set 52669048300628). No budget, targeting, rule or other ad change. Piano FIXED stays on.
+- Data (Meta insights by ad/day, Nov 16-Dec 5): A5 Ad17 Piano $6,434, 566 LPV, 23 carts, 5 checkouts, 3 purchase events (Nov 28, Nov 29, Dec 1). Switched off Dec 3 00:11 IL (Meta actor Gitter Omri, unattributed in this log). Since then A5 runs Piano FIXED ($1,105, 63 LPV, 2 carts, 0 checkouts, 0 purchases) and Julie 90s ($198, 0 purchases).
+- Same pattern in A2 Original: Ad17 Piano $5,729 / 4 purchase events; Piano FIXED $1,107 / 1 cart / 0.
+- Evidence against: Dec 2 Ad17 Piano in A5 spent $635, 27 LPV, 1 cart, 0 purchases (ad still on); purchases stopped on all sets Dec 2, before the switch-off; ad copy still says "Online sign-ups in November only"; owner labels Ad17 Piano "bugged" (standing decision names A2 only); A5 has $96 budget remaining today.
+- Rollback: pause 52679619107028.
