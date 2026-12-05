@@ -2393,3 +2393,10 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Site history (git, main): no commit between a0ea1f3 (Dec 1 14:36 IL, dates only) and 6c1322a (Dec 5 10:05 IL). No site change on Dec 2, 3 or 4.
 - Ad account change log (Graph `activities`, Nov 30 19:30 to Dec 5 09:39 IL, 500 rows, saved /tmp/meta_activities.json), non-budget edits before the stop: Dec 1 20:10 set 108814 BF placements + Facebook Reels, value rule Men +50% created, 20:14 changed to +40%; Dec 1 22:43 set 108778 age 40-65+ -> 45-64, placements -> Instagram feed + Facebook feed; Dec 1 22:46 set 108777 placements -> Facebook feed only; Dec 1 22:47 set 108777 budget 144 -> 99. Dec 2 13:21 to 13:41: 21 ad edits + 2 ad targeting edits. Dec 3 01:03 to 01:44: 10 ad edits. All under actor "Gitter Omri".
 - None of the above is shown to be the cause of the sales stop. Cause: NOT PROVEN.
+
+## 2026-12-05 14:14 Israel | FINDING, no change made: ad-attributed carts today by hour (Meta Ads, sales campaigns #118148 + #118149, advertiser time zone Israel)
+- 00:00 hour: spend 45.29, landing-page views 4, carts 2 (ads Piano FIXED 52683018699228 and Banner Particles 52684357909628, 1 each), checkout starts 1.
+- 01:00 through 13:59: spend 592.72, impressions 1,402, landing-page views 45, carts 0, checkout starts 0, purchases 0. Same hours Dec 4: landing-page views 27, carts 2. Saved /tmp/hr_today_1413.json.
+- Pixel 1440305917310328 AddToCart today: 00:00 3 browser + 3 server (iPhone), 09:00 1 browser + 2 server (Windows desktop), 10:00 1 browser + 1 server (Windows desktop). The 09:00 and 10:00 events are not tied to an ad click, a real shopper or a test.
+- Paid order 8100405 (Dec 3 18:42 IL): pixel Purchase 1 browser + 1 server in that hour; Ads Manager credits no purchase to an ad that day. Not shown to be the same buyer.
+- STATUS: end-to-end purchase attribution (ad click -> paid order -> purchase credited to the ad) on the current site release NOT VERIFIED; no sign-off given. Cause of zero attributed carts since 01:00: NOT PROVEN (no carts vs. carts not attributed is unresolved).
