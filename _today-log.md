@@ -2341,3 +2341,17 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 ## 2026-12-05 09:39 Israel | Longevity sales daily budgets
 - Owner-directed changes (USD/day), verified by ID before and after: Hot 52673824399628 212 -> 146; A5 52669048300628 271 -> 315; A2 Original 52668268711228 369.30 -> 413.30. Sales total 1110.55 -> 1132.55; BF unchanged at 258.25. Both form-lead sets verified PAUSED.
 - All three edited sets ACTIVE and LEARNING on readback. Last significant edit timestamps unchanged (Hot 1796255058, A5 1796252612, Original 1796255063). Rollback only if authorized: restore 21200, 27100 and 36930 cents respectively.
+
+## 2026-12-05 10:05 Israel | Blueprint site: Black Friday end extended 5 days (owner order 10:02 IL)
+- Repo `Longevity-Academy/Longevity-Academy.github.io` main `a0ea1f3` -> `6c1322a`. Dates only, 5 lines: `index.html` (two `Date.UTC(2026,11,10,7,59,59)`), `nov/lla-promo.js` (BF_END `2026-12-09T23:59:59-08:00` + comment), `nov/eteacher-ecomm.js` (partner add-on end). New end Wed Dec 9 23:59:59 Pacific = Dec 10 09:59 IL. Nothing else touched.
+- Between 09:59:59 and ~10:05 IL the live bar read "Ends in 0d 00h 00m 00s" (price stayed $79).
+- Verified: live `index.html`, `nov/lla-promo.js`, `nov/eteacher-ecomm.js`, `checkout.html`, `nov/nov-offer.js` byte-identical to `6c1322a` (10:06 IL). Live run 10:13 IL, CRM and relay stubbed, iPhone + Android: bar "Ends in 4d 23h 46m", code BFRIDAY, $79 / 4 / 676 sent, partner popup $158 / $1,310, PageView -> InitiateCheckout fire, no page errors.
+- Backup branch `backup/20261205-1005-pre-bf-extend` (= `a0ea1f3`). Rollback: restore `a0ea1f3` on main.
+
+## 2026-12-05 10:20 Israel | FINDING, no change made: no failed payment on record for real buyers since Dec 2
+- Checkout sends browser-only `Pay_Click` (Pay button press) and `PayErr_<code>` (any card-form error) to pixel 1440305917310328 since 19 Nov (`85f58f4`). Pixel hourly stats 27 Nov - 5 Dec 09:00 IL: Pay_Click 10, PayErr_issuer_declined 2 + PayErr_authentication_declined 1 (all 28 Nov 10:00, same hour ended in a Purchase), PayErr_authentication_declined 1 (2 Dec 17:00, hour of fake-name orders 8098858/8098877).
+- Since 2 Dec: Pay_Click only 2 Dec 17:00 (fake-name order), 3 Dec 18:00 (paid order 8100405), 4 Dec 22:00 (staging test-card run). Real unpaid buyers with browser + server AddPaymentInfo (card form entered): 2 Dec 09:00 (8098449), 2 Dec 21:00 (8099278), 3 Dec 20:00 (8100531), 5 Dec 00:00 (8101522); server copy only 2 Dec 15:00 (8098729). None has a Pay_Click or PayErr in its hour.
+- ASSUMED, not verified: a wallet (Apple Pay) tap does not raise Pay_Click; 3 of 4 iPhone purchases before 2 Dec have no Pay_Click.
+- 4 Dec 22:00 iPhone Purchase = staging test-card run from thread 628adde3 (test order 8093962), not a buyer. Live orders 8101446/447/450/451/453 are unpaid tests.
+- Correction: the 09:41 IL "delivery collapsed" claim compared against 24-29 Nov, the unusually cheap week; cost per landing visit 2-5 Dec matches 20-23 Nov.
+- Not seen: the production card form on a phone for a live order (needs a production CRM read; not run, owner's word required).
