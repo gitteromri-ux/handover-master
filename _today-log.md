@@ -2356,7 +2356,7 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Correction: the 09:41 IL "delivery collapsed" claim compared against 24-29 Nov, the unusually cheap week; cost per landing visit 2-5 Dec matches 20-23 Nov.
 - Not seen: the production card form on a phone for a live order (needs a production CRM read; not run, owner's word required).
 
-## 2026-12-05 08:27 Israel | CHECK, no change made: card form on phone profiles in checkout test mode (staging CRM + Airwallex demo)
+## 2026-12-05 10:27 Israel | CHECK, no change made: card form on phone profiles in checkout test mode (staging CRM + Airwallex demo)
 - Method: live `checkout.html?env=staging`, production worker calls stubbed in the test browser (no production order), relay stubbed, Meta hosts blocked. No card entered, no payment. Six staging test orders created (first 8093963); exclude.
 - Result at true scale (device scale factor 1), iPhone 13 and Pixel 7 profiles: drop-in frame 296 / 318 px wide, Google Pay button, card number, expiry, CVC, name, Proceed button all drawn and clickable; form usable 9.5 s after opening the page (one earlier run 24.7 s, staging order creation alone 14.5 s). Staging CRM options: methods card, applepay, googlepay; mode recurring. No page errors.
 - FALSE LEAD, retracted: with the phone profile's scale factor 3 / 2.625 the headless test browser lays the cross-origin drop-in frame out at 1/3 width (inner 99 px for a 296 px frame), which looked like a squeezed form with no Pay button. Test-browser artifact, not the site. Always run card-form layout checks at scale factor 1 or in a real engine.
