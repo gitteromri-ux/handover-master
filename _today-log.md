@@ -2455,3 +2455,13 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - FINDING: Hot's carts/checkouts on Dec 4 (4 + 4) and 3 + 3 in Nov 23-Dec 1 sit in the 18-24 male cell with $2.56 total spend and 0 landing-page views; not confirmed as shoppers. Without that cell Dec 2-5 has 15 carts and 4 checkouts.
 - FINDING: Hot Piano FIXED 52683018696028 copy read 15:17 IL still says "November offer" and "Classes start Nov 23, Nov 25, Dec 9 or Dec 10". Not changed.
 - Read at 15:09 IL: budgets A2 Original 45730 (remaining 16895), A5 35900 (11798), Hot 14600 (9896), BF 25825 (10739); all LEARNING.
+
+## 2026-12-05 15:22 Israel | Payment page read, existing test order 8101446 (user said GO at 15:08), production CRM read only
+- Thread 543a76a9. No site, Meta, relay or CRM write. No card typed, Pay not pressed, no order created. Meta pixel and relay requests answered locally (2 per run), nothing sent to Meta.
+- MISS: first lookup 15:13:45 IL paired order 8101446 with 7437409 (the feed's contact number, assumed to be the student number). CRM answered 500 "Order and student did not match". Correct student number is 11715959 (creation response in thread 628adde3, Dec 4 21:59:36 IL). Contact number in the order feed is not the checkout student number.
+- Second lookup 15:18:22-15:18:38 IL, iPhone 13 profile, https://www.longevitylifeacademy.com/checkout.html?stid=11715959&orderid=8101446 : the page polled /api/checkout/details 12 times in 16 s (its own retry loop). All 12 answers HTTP 200 with OrderId -1, PaymentID -1, no Airwallex block, HasChanged true, AmountToCharge 79. Page result: no card form; box text "Your existing order is still being confirmed. We have not loaded a payment form or created another order. Please contact advisor@..." ; price rows stay "Confirming". Same order returned PaymentID 64932823 two seconds after creation on Dec 4 21:59:38 IL.
+- Total production CRM calls by this thread: 13 (1 rejected + 12 polls), all to /api/checkout/details. Android (Pixel 7 profile) run 15:20 IL used the recorded answer, no CRM contact: same screen.
+- Same answer lists both sellable classes with IsFull 1: 170773 (Dec 9, 9 of 15 assigned) and 170774 (Dec 10, 6 of 15 assigned), SelectedCourse false on both. Meaning of IsFull not established.
+- Payment page note still reads "Code JULIE249 applied. 90 min, live Q&A, Nov 14."
+- NOT established: how long after creation an unpaid order stops returning a payment record; whether the real unpaid orders are in that state; whether a new order gets a card form right now (last real card-form open on record Dec 5 00:17 IL). No cause named.
+- Files: workspace signoff/payment_page_read.js, signoff/ppr/ (recordings, screenshots).
