@@ -2437,3 +2437,9 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Video file IDs changed: BF v21 Dec 1 20:11 and Dec 3 01:03; A2 Particles Dec 3 01:03. Whether the footage differs was not checked. Text: v21 "Black Friday:" -> "Black Friday Week:" Dec 1 20:11; no other text change on the active ads. Thumbnails changed Dec 3 on Piano FIXED (both) and Julie 90s.
 - Unchanged: link (pages.dev), tracking tags, button, bidding (lowest cost), optimization (Purchase, pixel 1440305917310328), attribution window, country US, mobile only, ages, genders, audiences. Placements changed only on BF (Facebook Reels on Dec 1 20:10, off Dec 5 14:36).
 - No cause named. No recommendation made.
+
+## 2026-12-05 14:56 Israel | Creative enhancements vs outcomes, read only
+- Compared Meta ad and ad set hourly insights, Dec 1 and Dec 5, 00:00-13:59 IL both dates. No live changes. On means features opted in, not proof Meta applied an adjustment on an impression.
+- A5 Ad17 Piano creative 1118407901189006 (last assigned Nov 19, no subsequent creative edit in activity log): four opt-ins including standard enhancements, text optimizations, video filtering and pac_relaxation. BF Piano price and A2 Fasting: no opt-ins. A5 did not switch from unenhanced delivery to enhanced delivery between the two windows; ads changed.
+- Dec 1 on/off: $289.86/$418.21, LPV 28/17, carts 0/3, IC 0/1, Purchase events 0/1. Dec 5 on/off: $336.20/$301.81, LPV 24/25, carts 1/1, IC 0/1, Purchase events 0/0. Distinct audiences/ads and small event counts; no causal isolation.
+- BF v21 is the only ad with spend in both windows whose enhancement setting differs: $42.64 -> $139.99, LPV 2 -> 9, carts 0 -> 0. BF's Dec 1 cart was on the BF Piano ad, with no Dec 5 spend. A2 Particles stayed off in the two windows: LPV 7 -> 24, carts 1 -> 1, checkout 1 -> 1, Purchase event 1 -> 0.
