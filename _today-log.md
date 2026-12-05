@@ -2406,3 +2406,9 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - A5 `52669048300628` (ecomm Adset 5_All_All_CPM_#108811): daily budget $315.00 -> $359.00 (+14.0%). Graph success, read back 35900 at 14:25:59 IL.
 - Learning, read back after the change: both status LEARNING before and after; last significant edit unchanged (A2 Dec 3 01:44 IL, A5 Dec 3 01:03 IL), so this edit did not register as a significant edit at read-back time.
 - Nothing else changed. Rollback: set daily_budget back to 41330 (A2) and 31500 (A5).
+
+## 2026-12-05 14:33 Israel | FINDING, no change made: sales ad sets Dec 1 vs Dec 5 (owner question 14:30 IL)
+- Like hours 00:00-13:59 IL (Meta Ads hourly, campaigns #118148 + #118149): total spend 708.07 -> 638.01, landing-page views 45 -> 49, carts 3 -> 2, checkout starts 1 -> 1, Purchase events 1 -> 0. A5 52669048300628 289.86 -> 196.21; A2 Original 52668268711228 97.48 -> 258.63; Hot 52673824399628 144.16 -> 43.18; BF 52684098188828 176.57 -> 139.99.
+- Ad carrying the spend, same hours: A5 Ad17 Piano 52679619107028 100% -> Piano FIXED 52683018699228 92% + Julie 90s film 8%; A2 Original Banner Particles 85% + Banner Fasting 15% -> Banner Particles 100%; Hot Piano FIXED 52683018696028 100% -> Banner Fasting Dec final seats 52685628145828 84% + Piano FIXED 16%; BF Piano FIXED BF price line 52684098516228 76% + Blueprint v21 24% -> Blueprint v21 52684356217028 100%.
+- Delivery mix (Dec 1 full day vs Dec 5 to 14:30; Meta does not allow hourly with age/gender/placement, so shares only): BF Facebook feed 55% -> 23%, Facebook Reels 7% -> 32%, Instagram Reels 14% -> 23%, age 65+ 45% -> 29%; Hot women 72% -> 48% (Dec 5 spend only $47); A5 Facebook feed 56% -> 63%; A2 Original unchanged within 5 points.
+- No cause assigned. Data /tmp/cmp/*.json, script /tmp/cmp/an.py.
