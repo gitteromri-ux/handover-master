@@ -2472,3 +2472,11 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Same pattern in A2 Original: Ad17 Piano $5,729 / 4 purchase events; Piano FIXED $1,107 / 1 cart / 0.
 - Evidence against: Dec 2 Ad17 Piano in A5 spent $635, 27 LPV, 1 cart, 0 purchases (ad still on); purchases stopped on all sets Dec 2, before the switch-off; ad copy still says "Online sign-ups in November only"; owner labels Ad17 Piano "bugged" (standing decision names A2 only); A5 has $96 budget remaining today.
 - Rollback: pause 52679619107028.
+
+## 2026-12-05 15:30 Israel | Fresh order read on the live site (owner word "fine" 15:24), test order 8101618
+- Touched: ONE unpaid production order created through the live site popup + checkout page. Order 8101618, student 11716414, "Test Donotcall", m.donotcall.1527@proton.me, +12025550127, class 170773 (Wed Dec 9), PaymentID 64934579. EXCLUDE from sales counts. CRM calls: 1 lead/order create (15:27:52 IL, 200) + 1 details read (15:27:54 IL, 200). No card entered, Pay not pressed. Meta pixel and relay sends stubbed (22 blocked), GTM/PayPal blocked.
+- RESULT (iPhone 13 profile, 390x664, Chromium engine, US egress, 15:27:40-15:28:08 IL): card form shown. Details answer on first call carried the Airwallex payment intent, amount 79 USD. Form on screen 6.3 s after the payment page opened. Fields visible: card number, expiry, CVC, name on card (prefilled "Test Donotcall"); buttons "Subscribe with GPay" and "Proceed", both enabled. Tap on card number put focus in the field. Price shown: $79.00 today, then 4 x $169.00 monthly, $755.00 total. No error banner, no "still being confirmed" box. Only failed responses: 2 x recaptcha /pat 401 (private-access-token probe).
+- Android (Pixel 7 profile, 412x839) 15:28:25-15:28:40 IL with the same recorded answer, no extra CRM call: same card form, same fields and buttons, tap focuses card number.
+- Not covered: real Safari (no WebKit in the sandbox, so Apple Pay button not observable), card entry and the charge itself, non-US buyers.
+- Still open from 15:2x entry: returning to an older unpaid order (8101446) shows no card form. Stale note on payment page: "Code JULIE249 applied. 90 min, live Q&A, Nov 14."
+- Files: workspace signoff/fresh_order_read.js, signoff/ppr/fresh_* (recordings, screenshots).
