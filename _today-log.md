@@ -2519,3 +2519,10 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Old automatic budget rules that name Set 4 (6 enabled): every one is locked to a Nov 22 or Nov 23 time window, so none can fire now.
 - Seen in the account activity log, NOT made by this thread: 23:58:36 IL A2 52668268711228 daily budget $457.30 -> $413.30; 23:58:38 IL A5 52669048300628 $403 -> $359 (actor Gitter Omri via Perplexity Computer). Learning stamps on A2, BF, Hot, A5 unchanged at 00:02 IL.
 - Rollback for the ads: leave paused (never delete).
+
+## 2026-12-06 00:08 Israel | LIVE CHANGE (paused ad only): Particles test ad B thumbnail swapped from last frame to zoomed first frame
+- Owner word 00:07 IL: "No need for last frame one. Use the zoom mockup instead for the AB test thumbnail."
+- Ad `52685907543628` (inside PAUSED Set 4 `52666232368428`): creative 2710708159385127 (thumbnail = end card) -> new creative 2030168398387989 (thumbnail = first frame zoomed: feed 4:5 1.5x, reels 9:16 2.05x). Name "... | Thumb last frame | 06.12.26" -> "Banner | Particles | 4:5 Feeds + 9:16 Reels | Thumb first frame zoom | 06.12.26" (same format). Status PAUSED.
+- Read-back 00:08 IL: Set 4 url_tags byte-identical (cid=118148&adGroupID=108810), pixel 1440305917310328, conversion_id 38084873554490071, text identical to live Particles, link and APPLY_NOW unchanged, both new thumbnail hashes attached (561d525ca7f7b4a24e69adf7e20296d4 feed, 244743134eb610fd3eb246507a795672 reels).
+- Ad A `52685907540428` (first frame, uncropped) untouched. Set 4 still PAUSED at $199. Learning stamps A2 / BF / Hot / A5 unchanged at 00:08 IL.
+- Rollback: point ad 52685907543628 back to creative 2710708159385127 (kept, never deleted).
