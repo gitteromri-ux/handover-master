@@ -2400,3 +2400,9 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Pixel 1440305917310328 AddToCart today: 00:00 3 browser + 3 server (iPhone), 09:00 1 browser + 2 server (Windows desktop), 10:00 1 browser + 1 server (Windows desktop). The 09:00 and 10:00 events are not tied to an ad click, a real shopper or a test.
 - Paid order 8100405 (Dec 3 18:42 IL): pixel Purchase 1 browser + 1 server in that hour; Ads Manager credits no purchase to an ad that day. Not shown to be the same buyer.
 - STATUS: end-to-end purchase attribution (ad click -> paid order -> purchase credited to the ad) on the current site release NOT VERIFIED; no sign-off given. Cause of zero attributed carts since 01:00: NOT PROVEN (no carts vs. carts not attributed is unresolved).
+
+## 2026-12-05 14:25 Israel | LIVE CHANGE: +$44 daily budget on A2 and A5 (owner word 14:25 IL: "Add 44 to A2 and to A5")
+- A2 `52668268711228` (ecomm_Adset_02_All_All_CPM_#108814): daily budget $413.30 -> $457.30 (+10.6%). Graph success, read back 45730 at 14:25:58 IL.
+- A5 `52669048300628` (ecomm Adset 5_All_All_CPM_#108811): daily budget $315.00 -> $359.00 (+14.0%). Graph success, read back 35900 at 14:25:59 IL.
+- Learning, read back after the change: both status LEARNING before and after; last significant edit unchanged (A2 Dec 3 01:44 IL, A5 Dec 3 01:03 IL), so this edit did not register as a significant edit at read-back time.
+- Nothing else changed. Rollback: set daily_budget back to 41330 (A2) and 31500 (A5).
