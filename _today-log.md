@@ -2496,3 +2496,7 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 ## 2026-12-05 16:09 Israel | LIVE CHANGE: +$44 daily budget on A5 / Set 5 (owner word 16:09 IL: "Add 44 set5")
 - A5 `52669048300628` (ecomm Adset 5_All_All_CPM_#108811): daily budget $359.00 -> $403.00 (+12.3%). Rollback: set daily_budget 35900.
 - Nothing else changed.
+
+## 2026-12-05 16:10 Israel | LIVE CHANGE: -$44 daily budget on BF (owner word 16:09 IL: "Refuce 44 bf")
+- BF `52684098188828` (ecomm_Adset_02_BF_Nov20-setup_All_All_CPM_#108814): daily budget $258.25 -> $214.25 (-17.0%). Rollback: set daily_budget 25825.
+- Nothing else changed.
