@@ -2716,3 +2716,14 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - VERIFIED from CRM read (contact 7305522, today's 04:00 buyer): Campaign Account Name "Referral", Campaign Media "No Media", landing page /refer-a-friend/. A real visit today with no ad click.
 - Checked and ruled out by code read: checkout page address is built by the site as checkout.html?stid=&orderid= and carries no click ID from the CRM.
 - Per-event click-ID record for real visitors does not exist (Meta API gives none; relay keeps none).
+
+### 2026-12-07 13:02 IL — Click ID: site and relay vs Meta's documented practice (reads only, no live change)
+- Owner 13:00: no made-up click IDs; do Meta best practice; FBC warning to be perfect.
+- MISS: 12:53 answer framed 100% click ID as requiring made-up IDs. Meta documents a real route that is not installed here (Parameter Builder Library).
+- Meta docs read 13:0x IL: developers.facebook.com/documentation/ads-commerce/conversions-api/parameter-builder-library ; .../parameters/fbp-and-fbc ; github.com/meta/capi-param-builder client_js README (client JS 1.3.3, NodeJS 1.3.2).
+- GAPS, VERIFIED by code read (repo 6998dac, relay source /tmp/lcc/capi-relay):
+  1. Parameter Builder not installed on site or relay (no clientParamBuilder / capi-param-builder reference). Meta's client library, when no fbc cookie exists after checking URL and referrer, retrieves a backup click ID from supported Facebook/Instagram in-app browsers. Hand-written site code has no such step.
+  2. Site and relay URL-decode the click ID before use (index.html head + __llaFbc, checkout.html head, assets/lla-page-meta.js clickId(), relay lib/click-id.js clickIdFromUrl). Meta: no modifications to ClickID.
+  3. Site writes _fbc itself and creates _fbp itself before the Pixel runs. Meta: do not override or adjust _fbc/_fbp.
+  4. Site pattern (fb.N.13digits.[A-Za-z0-9_-]+) and relay parseFbc reject Meta's appendix format fb.1.time.fbclid.appendix; relay would omit such a value. Must change together with any install.
+- PROPOSAL to owner (not executed): install Meta Parameter Builder on site + relay on a preview, sealed tests, live only on a second word.
