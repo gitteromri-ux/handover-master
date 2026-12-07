@@ -2555,3 +2555,12 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - A5 `52669048300628` (ecomm Adset 5_All_All_CPM_#108811): daily budget $359.00 -> $403.00 (+12.3%) at 09:47:03 IL. Graph success. Rollback: set daily_budget 35900.
 - A2 `52668268711228` (ecomm_Adset_02_All_All_CPM_#108814, the $413.30 set, not Hot): daily budget $413.30 -> $457.30 (+10.6%) at 09:47:04 IL. Graph success. Rollback: set daily_budget 41330.
 - Read-back 09:47:12 IL: A5 40300, A2 45730; BF 18900, Hot 14600, Set 4 19900 unchanged. Learning last-significant-edit stamps identical before and after on all five sets (A2 1796255063, BF 1796474213, Hot 1796255058, A5 1796252612, Set 4 1796508949). All five ACTIVE / LEARNING, no issues flagged. Nothing else changed (no name, targeting, rule, ad or status edit).
+
+## 2026-12-07 02:20 IL — Dec 6 failed checkouts at $169: cause reproduced (no live change)
+- Orders 8101751 (04:56) and 8101991 (16:06), both from ad 52684357909628 (A2 Particles), were built at FirstPayment 169 / 4 x 169 / total 845. CRM list price on both is 1399 / 280, so 169/676 was sent by our site.
+- Reproduced on the main site in sealed replay: when `nov/lla-promo.js` does not load on `checkout.html`, the popup shows $79 but `nov/eteacher-ecomm.js` lines 57-60 fall back to 169 and the order is built 169/4/676 with note "Promo BFRIDAY". Also reproduced: landing with `?promo=off` builds 169/4/676 with no Promo word in the note.
+- Second $169 source: `longevitylifeacademy.pages.dev` serves an old attendee copy on every address except the bare root (root 302s to www); that copy starts with promo off (169/676, production mode, worker accepts its origin). Meta hourly record Dec 6: 2 events from pages.dev, both in hour 04; hours 13, 15, 16 all www.
+- 13 other main-site routes replayed at $79 (both ad links, back, reload, new email, home link, retry link, plan flip, partner flip).
+- Miss: the order builder fails open to the higher price ($169) when the price file does not run; my earlier sign-off replays only covered the file-loaded case.
+- Open: which condition hit each of the two buyers (no browser-side record exists; the CRM lead note would tell: "Promo BFRIDAY" present = file did not load on payment page).
+- Proposed, waiting for Omri's word ("Price fallback 79 go"): one-file change in `nov/eteacher-ecomm.js`. Not written, not released. Rollback target main 6c7a4fb.
