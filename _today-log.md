@@ -2604,3 +2604,13 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Relay request log holds about one hour only; 9 posts, all 200.
 - Correction to the 08:55 entry: that run pressed the buttons by script, not by touch.
 - PROPOSAL (not executed): add the 8 codes to the list, one file. Go words "Area codes go".
+
+### 2026-12-07 11:36 IL — Zero carts today: proof run on the two live changes (reads only, no live change)
+- VERIFIED: live site files equal repo main 6998dac (index.html, checkout.html, nov/eteacher-ecomm.js, nov/nov-offer.js, assets/nanp-state-autofill.js, sha1 match). Only site change since Dec 5 09:04 = nov/eteacher-ecomm.js +7/-1.
+- VERIFIED: 7 .dev assets the www pages load (hls js, cells poster/video, relay receipts js, Julie film/player/poster) byte-identical and same headers on production 49b0c0f7 vs previous ce053c4d. Root .dev 302 to www with full query on both.
+- VERIFIED (sealed, real taps, WebKit, Facebook iOS in-app UA, US Central clock, real ad URL of ad 52685907536028 with real campaign/ad names): old file 6c7a4fb vs live file give the same result: form opens, Continue passes, AddToCart + InitiateCheckout browser and server with click ID, order built 79 / 4 / 676, cid 118148 stored. Script /tmp/pr/d.cjs. Instagram iOS pair did not complete (screenshot timeout under 4 parallel runs) — rerun singly.
+- VERIFIED: buyer contact 7305522 first entered CRM 2026-07-31 via Facebook lead campaign #116622; order 8102483 (Dec 7 04:06 IL) stamped Referral #20139; last email campaign sent to the contact Oct 18; Meta credits the Purchase to no ad under 1d/7d/28d click or 1d view, by conversion time and impression time.
+- VERIFIED: Cloudflare worker eteacher-leads-proxy Dec 7: 17 invocations, 0 errors (Dec 4: 50, Dec 5: 63, Dec 6: 43, 0 errors each).
+- VERIFIED: same window 00:00-11:00 IL, ads: Dec 5 43 clicks / 2 credited carts; Dec 6 64 / 2; Dec 7 84 / 0. Today $586 of $997 went to the three Piano video ads (Dec 6: $272 of $709); ad 52683018696028 in set 52673824399628 spent $190 (Dec 6: $21).
+- OPEN: cause of zero ad-visitor carts today; entry path of the 04:06 buyer (needs referrer/landing URL, not stored anywhere today).
+- MISS logged: 10:07 answer argued the numbers instead of running the old-vs-new proof first.
