@@ -2587,3 +2587,11 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Meta's own record: dataset raw last 48h (browser + server, not deduplicated) PageView 879, AddToCart 25, InitiateCheckout 14, AddPaymentInfo 16, Purchase 4. Ads-credited last 7 days: 52684357909628 ATC 13 / IC 5 / Purchase 2; 52683018696028 8 / 7 / 2; 52684356217028 7 / 2 / 0; 52683018699228 4 / 1 / 1; 52685909608628 (17 link clicks), 52685907536028 (0), 52685907538028 (0): 0 credited so far.
 - Limits: real card charge not exercised; AddPaymentInfo not exercised in this replay; events were stopped before Meta, so Meta's acceptance is shown by its own record above, not by this replay.
 - Files: /tmp/pr/ev7.cjs, /tmp/pr/ev7/*.json.
+
+## 2026-12-07 09:29 IL — FINDING, no change made: zero ads-credited carts today (owner question 09:24 "what was the click id bug")
+- Ads-credited today (account time zone Israel, read 09:25): 81 link clicks, 80 landing-page views, 0 AddToCart / 0 InitiateCheckout / 0 Purchase on every ad under 1-day click, 7-day click, 28-day click and 1-day view, by impression time and by conversion time.
+- Raw site events today 00:00-09:25 (dataset 1440305917310328): AddToCart 1 browser + 1 server, InitiateCheckout 1 + 1, AddPaymentInfo 1 + 1, Purchase 1 + 1, all in the 04:00 hour, device iPhone, host www. Enroll_CTA_Click 6 people (hours 00, 01, 04 x3, 06). Same hours Dec 6: 12 enroll opens, 2 carts.
+- That one cart = CRM order 8102483, created 04:06 IL, The Longevity Blueprint, status Assigned, value 755 (79 + 676), next payment 169; contact 7305522 first registered 2026-07-31, Campaign_Id 20139 / Referral / No Media (same value as a visit with no ad tags, order 8101618; the four Dec 6 ad orders carry 118149). First real order after the 02:21 price fix; built 79, not 169.
+- Dec 6 for comparison: 8 carts on the site (raw 16 = browser + server), 7 credited to ads, all under 1-day click.
+- Conclusion: no click-ID defect; today no ad visitor pressed Continue. Limit: today's replays ran in Chromium with the Facebook iPhone app identity, not Apple's engine.
+- CRM read only (ActiveCampaign GET); key pulled and removed again. File /tmp/acr/dec7_deals_private.json.
