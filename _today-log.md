@@ -2774,3 +2774,9 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - site code: sale end is an absolute instant (`2026-12-09T23:59:59-08:00`, `Date.UTC(2026,11,10,7,59,59)`), not dependent on the visitor's clock zone.
 - Cause of zero ad-credited carts: NOT FOUND. No fix applied. No live change.
 - MISS: interim notes named the cart "14:37" and "a real iPhone"; the pixel read gives only the 14:00 hour and the source is unverified.
+
+### 2026-12-07 15:29 IL — 14:00 hour re-read (reads only, no live change)
+- Owner 15:25 IL replied with question marks only to the 15:22 answer.
+- VERIFIED 15:28 IL: ads 14:00 hour = $104, 6 link clicks, 0 landing views, 0 ViewContent, 0 carts credited; 15:00 hour already shows 1 landing view (A2). Pixel 14:00 hour = PageView 12 copies, ViewContent 12, Enroll_CTA_Click 2, AddToCart 2 (iOS). 13:00 hour credited normally (2 clicks, 2 landing views). OPEN: whether the 14:00 hour fills in late or Meta is not tying that hour's visits to the ads.
+- VERIFIED 15:28 IL, per set Dec 7 so far (spend / landing views / carts): A5 385.85/27/0, A2 338.36/18/0, Hot 292.32/19/0, Set 4 163.77/17/0, BF 156.64/10/0. Hot by day: Dec 6 56.45/5/0, Dec 5 77.67/1/0, Dec 4 172.44/0/4.
+- Pixel stats by url carry no query string (AddToCart rows show only https://www.longevitylifeacademy.com/); browser_type aggregation returned no rows. Cart link not readable by API.
