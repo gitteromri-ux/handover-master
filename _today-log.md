@@ -2746,3 +2746,8 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - MISS: 12:53 answer called "/refer-a-friend/" the 04:00 buyer's landing page. The CRM field is "Student FR LP" = the student's own referral link (carries a RequestId), not the page of the visit. Standing facts unchanged: contact Campaign_Id 20139 Referral / No Media (same stamp as no-tag order 8101618); Meta credits the Purchase to no ad under 1d/7d/28d click or 1d view.
 - BLIND SPOT: between form open (Enroll_CTA_Click) and AddToCart no record exists. 6 phone visitors opened the form today and made no cart; refused by Continue or closed the form is recorded nowhere.
 - No analytics connector for GA4 on this login (checked).
+
+### 2026-12-07 13:58 IL — Owner 13:55 "emergency, found, solved" (no live change)
+- Built, not released: branch fix/area-codes-8 in Longevity-Academy.github.io (commit on top of 6998dac), one file assets/nanp-state-autofill.js, +7/-7 lines: adds 357 CA, 837 CA, 465 NY, 471 MS, 729 TN, 748 CO, 861 IL, 924 MN. Node check: 373 codes, the 8 accepted with correct state, 415/212 unchanged, Canadian 416 still refused, syntax OK. main and live site unchanged (live file has no '837').
+- Release needs owner's word "Area codes go" (merge to main). Rollback: revert that one commit.
+- Side finding, untouched: the list maps 657 to MA (duplicate key; 657 is California). A 657 number passes Continue but the CRM receives state MA.
