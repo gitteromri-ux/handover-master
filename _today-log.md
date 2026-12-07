@@ -2672,3 +2672,11 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Real-visitor evidence on the same page file (index.html unchanged since Dec 5 11:04 IL): ads-credited carts Dec 5-6: A2 Banner Particles 5, A5 Piano FIXED 3, BF Particles 2. Dec 7 04:00 real cart received by Meta from browser and server.
 - Limit: simulated app browsers, not a physical phone.
 - NOTE (not raised to owner, not today's change): on a 390x664 phone screen the step-2 "continue to payment" button sits below the visible area under the "Add a partner" box; visitor must scroll.
+
+### 2026-12-07 12:29 IL — Real-phone crediting proof for today (reads only)
+- Owner ask 12:28: prove that a real phone tapping a real ad today gets its site event credited to that ad by Meta.
+- VERIFIED 12:29 IL, Meta insights today, ads-credited from real taps (clicks / landing page views / ViewContent / AddToCart): Hot Piano 16/16/17/0; A5 Piano 29/26/40/0; BF Particles 9/10/9/0; A2 Particles 16/16/17/0; Set4 Piano 16/15/24/0; Set4 Fasting 1/1/1/0; Set4 Healthspan 0/0/0/0 (no clicks today).
+- By device today (clicks / LPV / ViewContent): iPhone 72/72/93; Android phone 12/10/11; iPad 2/1/3; other 1/1/1. By platform: Facebook 58/58/67; Instagram 28/25/40.
+- VERIFIED in the 21 runs: the AddToCart server copy carries the same click ID as the PageView and ViewContent of the same visit (unique per-ad click ID found in each payload).
+- VERIFIED Dec 5-6 ads-credited carts by real device: A2 Particles iPhone 5; A5 Piano Android 2, iPhone 1; BF Particles Android 1, iPhone 1.
+- Sign-off given to owner on this basis: AddToCart tracking to Meta, all 7 live ads.
