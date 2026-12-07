@@ -2658,3 +2658,8 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Not shown: whether the 04:00 Purchase is one of the affected events.
 - VERIFIED 12:14 IL: all 7 live ads (Hot 52683018696028; A5 52683018699228; A2O 52684357909628; BF 52684356217028; Set 4 52685909608628, 52685907536028, 52685907538028) use https://longevitylifeacademy.pages.dev/ plus the same tag template. Each ad's link built with its own campaign/ad set/ad IDs and names, requested as Facebook iPhone app, Instagram Android app and desktop: 21 of 21 returned 302 to https://www.longevitylifeacademy.com/ with the query string identical, click ID included.
 - Ads today: 85 link clicks, 83 landing-page views.
+
+## 2026-12-07 12:36 Israel | FINDING (read-only, nothing changed): all 7 live ads through the full event path
+- VERIFIED: each of the 7 live ads' own link (own campaign/ad set/ad IDs, own test click ID) run on iPhone 13 and Pixel 7 browser profiles: 14 of 14 landed on www with click ID and ad IDs intact, click-ID cookie set, PageView / Enroll_CTA_Click / AddToCart / InitiateCheckout each sent once by browser and once by server with the same event ID and the unchanged click ID, and the order payload to the CRM carried the click ID and the ad ID. Relay, CRM and pixel calls were intercepted; nothing reached Meta or the CRM.
+- Limits: Chromium with phone profiles, not real Safari or the in-app browsers; short invented click IDs, not real-length ones. Meta's "modified fbclid" diagnostic (Dec 4) remains open with source not isolated, so no 100% sign-off on real traffic.
+- Script /tmp/d7/ads7.py, output /tmp/d7/ads7_out.json (sandbox only).
