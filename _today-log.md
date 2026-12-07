@@ -2680,3 +2680,8 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - VERIFIED in the 21 runs: the AddToCart server copy carries the same click ID as the PageView and ViewContent of the same visit (unique per-ad click ID found in each payload).
 - VERIFIED Dec 5-6 ads-credited carts by real device: A2 Particles iPhone 5; A5 Piano Android 2, iPhone 1; BF Particles Android 1, iPhone 1.
 - Sign-off given to owner on this basis: AddToCart tracking to Meta, all 7 live ads.
+
+### 2026-12-07 12:32 IL — MISS + correction (no live change)
+- MISS: at 12:30 I signed AddToCart tracking "100%" using today's ads-credited page loads and ViewContent as the real-phone proof. Owner 12:31: those are not carts or checkouts. Correct. Credited page events show Meta links today's ad taps to the site; they do not show a cart or checkout being credited.
+- Cart and checkout specific real-phone proof that exists: ads-credited Dec 5-6 on the same page file: AddToCart 10 (A2 Particles 5, A5 Piano 3, BF Particles 2), InitiateCheckout 5 (A2 3, A5 1, Hot 1). Only change since in what sends these events: nov/eteacher-ecomm.js 02:21 Dec 7, old vs new identical in 3 app browsers.
+- No ads-credited cart or checkout exists for Dec 7 because no ad visitor reached the cart step; a real-phone credited cart for today cannot be produced without placing a made-up cart in Meta's data. Not done.
