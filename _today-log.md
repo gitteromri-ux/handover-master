@@ -2785,3 +2785,11 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - VERIFIED 16:09 IL: ads 14:00 hour filled in = 6 link clicks, 4 landing views, 4 ViewContent, 1 AddToCart credited. Day total 16:09: $1,399.72, 104 link clicks, 95 landing views, 121 ViewContent, 1 cart, 0 checkouts, 0 purchases. Meta's credit for the 14:00 hour arrived more than 30 minutes after the hour closed (still empty at 15:28).
 - The 14:00 iPhone cart (pixel: browser + server copy) is therefore an ad visitor's cart, made after all three changes (Hot audience 01:39, price file 02:20, Pages worker 08:50), and it reached an ad set. Ad link -> site -> form -> cart -> Meta -> ad set works today.
 - No fault found in site, tracking or attribution. No fix applied. No live change.
+
+### 2026-12-07 16:17 IL — Age / gender / placement mix today vs Nov 30-Dec 6, and evening share (reads only, no live change)
+- Owner 16:13 IL: what is going on with ages, traffic, placements; why no carts; what to do in peak hours; add spend?
+- VERIFIED 16:14 IL, share of spend today vs Nov 30-Dec 6: age 45-54 17% vs 15%, 55-64 47% vs 41%, 65+ 34% vs 42%; men 52% vs 44%, women 48% vs 55%; Facebook feed 55% vs 52%, Instagram Reels 21% vs 21%, Instagram feed 18% vs 16%, Facebook Reels 5% vs 10%. No material shift.
+- VERIFIED: by 15:00 IL Hot + Set 4 took $442 of $1,300 (34%) today vs $126 of $1,012 (12%) on Dec 6.
+- VERIFIED: Nov 30-Dec 6, 15:00-24:00 IL = 289 landing views, 23 credited carts; 00:00-15:00 = 423 landing views, 20 carts. 4 carts + 4 checkouts on Dec 4 21:00-22:00 (Hot, age 18-24, $0.25 spend) treated as probable tests and removed: 19 of 39 carts after 15:00.
+- VERIFIED 16:12 IL: A5 spent $397 on a $360 daily budget, Hot $309 on $252.
+- Answer given: mix is not the cause; cause not proven; no change supported; do not add spend. No live change.
