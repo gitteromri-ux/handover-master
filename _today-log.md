@@ -2727,3 +2727,11 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
   3. Site writes _fbc itself and creates _fbp itself before the Pixel runs. Meta: do not override or adjust _fbc/_fbp.
   4. Site pattern (fb.N.13digits.[A-Za-z0-9_-]+) and relay parseFbc reject Meta's appendix format fb.1.time.fbclid.appendix; relay would omit such a value. Must change together with any install.
 - PROPOSAL to owner (not executed): install Meta Parameter Builder on site + relay on a preview, sealed tests, live only on a second word.
+
+### 2026-12-07 13:09 IL — Owner 13:06: "carts don't fire, not in Ads Manager, what do I do now" (reads only, no live change)
+- VERIFIED 13:07 IL, Meta dataset 1440305917310328, AddToCart today: 2 carts (browser + server copy each). 04:00 hour: mobile_iphone / iOS. 11:00 hour: desktop / Windows NT. Both on www.longevitylifeacademy.com/. No AddToCart in the 12:00 hour (PageView 8, ViewContent 8).
+- VERIFIED 13:08 IL, Ads Manager today by device the ad was shown on (link clicks / landing views / carts): iPhone 74/74/0; Android phone 12/10/0; iPad 2/1/0; other 1/1/0; Android tablet 0. No desktop row = no ad delivered to desktop today. Total $1,102.74, 89 clicks, 86 landing views, 111 ViewContent, 0 AddToCart, 0 InitiateCheckout, 0 Purchase.
+- So the 11:00-hour cart came from a Windows desktop and no ad tap today came from a desktop: that cart has no ad tap behind it (matches the 12:28 entry: owner's Claude chat reported one test AddToCart at 11:59, USER-REPORTED).
+- VERIFIED: Ads Manager by day, add to cart credited (1d click + 1d view): Dec 1 7; Dec 2 7; Dec 3 3; Dec 4 7 (3 click, 4 view = Dec 4 22:00 test hour); Dec 5 3; Dec 6 7; Dec 7 0. Landing views Dec 6 141, Dec 7 86 so far.
+- OPEN and mine: zero carts from 86 ad landing views today; no real-phone cart from an ad tap exists for today, in either direction.
+- Answer given to owner: no live tracking change by me during the sale on my own say; proposal repeated as sealed build only ("Best practice build go"), release only on a separate word after an outside check of the proof.
