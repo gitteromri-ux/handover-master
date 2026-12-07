@@ -2614,3 +2614,13 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - VERIFIED: same window 00:00-11:00 IL, ads: Dec 5 43 clicks / 2 credited carts; Dec 6 64 / 2; Dec 7 84 / 0. Today $586 of $997 went to the three Piano video ads (Dec 6: $272 of $709); ad 52683018696028 in set 52673824399628 spent $190 (Dec 6: $21).
 - OPEN: cause of zero ad-visitor carts today; entry path of the 04:06 buyer (needs referrer/landing URL, not stored anywhere today).
 - MISS logged: 10:07 answer argued the numbers instead of running the old-vs-new proof first.
+
+## 2026-12-07 11:50 Israel | FINDING (read-only, nothing changed), owner ask 11:42: cart bug + Meta attribution check, today's data only
+- Meta ads today 00:00-11:43 (7 active ads, 5 ad sets incl. A4 52666232368428): spend $1,023.82, landing-page views 83, carts 0, checkouts 0, purchases 0.
+- Meta pixel 1440305917310328 received today (browser + server copies, each action counted twice): PageView 249, Enroll_CTA_Click 12, AddToCart 2, InitiateCheckout 2, Purchase 2. All cart/checkout/purchase copies are in the 04:00 hour, device iOS. Dec 6 same hours 00:00-10:59: PageView 209, Enroll_CTA_Click 26, AddToCart 4.
+- Enroll clicks today by hour: 00 (2), 01 (2), 04 (6), 06 (2). Site commit 6998dac went live 02:20 IL; low Enroll count is visible before it (00:00-02:59: PageView 88, Enroll 4).
+- Live path test 11:46 (/tmp/d7/clickid7.py; Chromium emulating iPhone 13, Pixel 7, desktop; today's real ad link + tag template; relay, CRM and pixel calls intercepted so no event or lead was created): pages.dev -> www kept fbclid, _fbc cookie set, kept on checkout.html; Enroll_CTA_Click, AddToCart, InitiateCheckout, AddPaymentInfo, Purchase each sent a browser and a server copy with the click ID and the same event ID; order payload to CRM carried click ID, cid 118149, adGroupID 108814. 3 of 3 devices.
+- Meta dataset quality read (Meta's own recent window): server AddToCart, InitiateCheckout, Purchase click ID 100%, score 9.3; PageView click ID 81.4%.
+- 04:00 Purchase: received by Meta (1 browser + 1 server, iOS, email + phone present). Insights by conversion time and by click time, all campaigns in the account, windows 1d/7d/28d click and 1d view: not credited to any ad as of 11:47.
+- New since Dec 5 read: 1 purchase credited to A5 Piano FIXED on Dec 5 (1d click).
+- NOT verified: real Safari / Facebook in-app browser on a physical phone; the click ID on the single 04:00 purchase event (relay logs returned nothing for the last 10 h).
