@@ -2693,3 +2693,10 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - VERIFIED 12:34 IL: ads insights today, default and 1d_click/7d_click/1d_view: no AddToCart, InitiateCheckout or Purchase credited to any ad.
 - eteacher-leads-proxy: no request in the 11:00 or 12:00 IL hours (order is built at step 2, so this cart stopped after Continue).
 - My sealed test runs use iPhone/Android app identities and hold Meta and relay calls; they cannot appear as Chrome Desktop / Windows.
+
+### 2026-12-07 12:42 IL — Match quality challenge from owner (reads only)
+- Owner 12:39: PageView 6.8 and Clicked_on_Enroll 6.8 in Events Manager; says he was promised 9.1-9.5 within 3-4 days of the IPv6 work; demands all events 10.
+- Record read: session e2fd475f Nov 30 (IPv6 work): my written answer was "Enroll CTA will not show 10/10, and I won't tell you it will", PageView around 6.9, checkout events 8.5-9.3, External ID 72-82% on click events left open. Session 628adde3 Nov 25: same statement on email/phone before the form. No message with 9.1-9.5 for PageView located in those two sessions.
+- Today (Meta quality read, /tmp/pr/dq_now.json): see owner answer. IP address 100% on PageView and Clicked_on_Enroll (IPv6 work holds).
+- MISS: External ID gap on the click events (65.5% on Clicked_on_Enroll today) has been open since Nov 30 with no fix proposed.
+- Cart 2 today (11:00 hour, Chrome Desktop / Windows): other thread's 12:28 entry records the owner's Claude chat reporting one test AddToCart sent at 11:59 IL.
