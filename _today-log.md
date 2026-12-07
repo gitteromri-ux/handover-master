@@ -2595,3 +2595,12 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Dec 6 for comparison: 8 carts on the site (raw 16 = browser + server), 7 credited to ads, all under 1-day click.
 - Conclusion: no click-ID defect; today no ad visitor pressed Continue. Limit: today's replays ran in Chromium with the Facebook iPhone app identity, not Apple's engine.
 - CRM read only (ActiveCampaign GET); key pulled and removed again. File /tmp/acr/dec7_deals_private.json.
+
+## 2026-12-07 10:07 IL — FINDING, no change made: bug hunt on the cart step after owner's order (09:53 "You have a bug")
+- Real-tap runs on the live site through ad link 52683018699228 (touch taps at screen coordinates, typed input, sealed: pixel and relay posts captured and stopped, worker mocked). WebKit (Apple engine, installed today) and Chromium, iPhone 14 profile with the Facebook app identity: landing on www with tags, 15 of 15 tapped enroll buttons open the form, typed name/email/phone accepted, Continue opens step 2, AddToCart 1 browser + 1 server. Scripts /tmp/pr/tap.cjs, /tmp/pr/sp.cjs; screenshots /tmp/pr/tap/.
+- DEFECT (live, in assets/nanp-state-autofill.js, last changed before Nov 8): the form's US area-code list has 365 codes; 8 valid US codes are missing and their owners are stopped at Continue with "Please enter a valid US mobile number, or pick your country from the list." and no AddToCart fires: 357 CA, 837 CA, 465 NY, 471 MS, 729 TN, 748 CO, 861 IL, 924 MN. Reproduced on live in WebKit with 837-555-0142. Reference: Wikipedia list of NANP area codes, 372 US codes. First seen Dec 5 (workspace longevity-phone-proof.cjs, 357 and 837); never fixed.
+- Passed: 10 name shapes (single word is refused by design), 19 email shapes, 12 phone formats; email with trailing space is trimmed by the browser in both engines.
+- Meta read: browser vs server copies symmetric Dec 4-7 (Dec 7 PageView 115 / 120, Enroll_CTA_Click 6 / 6, AddToCart 1 / 1); placement mix today matches Dec 6 (Facebook feed 53 of 81 landing-page views).
+- Relay request log holds about one hour only; 9 posts, all 200.
+- Correction to the 08:55 entry: that run pressed the buttons by script, not by touch.
+- PROPOSAL (not executed): add the 8 codes to the list, one file. Go words "Area codes go".
