@@ -2700,3 +2700,8 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Today (Meta quality read, /tmp/pr/dq_now.json): see owner answer. IP address 100% on PageView and Clicked_on_Enroll (IPv6 work holds).
 - MISS: External ID gap on the click events (65.5% on Clicked_on_Enroll today) has been open since Nov 30 with no fix proposed.
 - Cart 2 today (11:00 hour, Chrome Desktop / Windows): other thread's 12:28 entry records the owner's Claude chat reporting one test AddToCart sent at 11:59 IL.
+
+### 2026-12-07 12:43 IL — External ID gap on Enroll events: worse since Nov 30 (reads only, no live change)
+- VERIFIED Meta quality read: Enroll_CTA_Click External ID 81.82% (owner screen Nov 30) -> 63.3% today; score 7.3 -> 6.8. Clicked_on_Enroll 65.5%, Clicked_on_curriculum 71.4%. PageView/ViewContent and the four checkout events 100%.
+- VERIFIED code read (repo 6998dac): homepage click block (index.html ~16540-16556) puts external_id from localStorage lla_xid_v1 on every server copy; relay (capi.js line 105-106) forwards it when present. Homepage code path therefore sends it; source of the server copies arriving without it is OPEN. Candidates to test next: Enroll events sent from other pages or hosts (about, terms, 200, biological-age-light use GTM tags; pages.dev paths other than root), GTM lla_capi_ready route.
+- MISS: item left open 7 days with no owner follow-up.
