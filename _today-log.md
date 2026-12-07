@@ -2793,3 +2793,10 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - VERIFIED: Nov 30-Dec 6, 15:00-24:00 IL = 289 landing views, 23 credited carts; 00:00-15:00 = 423 landing views, 20 carts. 4 carts + 4 checkouts on Dec 4 21:00-22:00 (Hot, age 18-24, $0.25 spend) treated as probable tests and removed: 19 of 39 carts after 15:00.
 - VERIFIED 16:12 IL: A5 spent $397 on a $360 daily budget, Hot $309 on $252.
 - Answer given: mix is not the cause; cause not proven; no change supported; do not add spend. No live change.
+
+### 2026-12-07 16:23 IL — Evening budget state and recommendation offered (reads only, no live change)
+- Owner 16:20 IL: "You're in peak hours with no budget. What do you recommend? ... I have 1. I need 2 more. Good cost per sale."
+- VERIFIED 16:21 IL, budget_remaining today: A5 $0 (budget 359.52), Hot $0 (252.36), A2 $44.25 (399.14), New $38.31 (207.64), A4 $49.73 (222.88). A5 and Hot still delivered $22 and $21 in the 15:00 hour past their budget. Account 15:00 hour $84; Dec 6 15:00-24:00 = $1,069 ($119/hour).
+- VERIFIED, 15:00-24:00 IL, Nov 30-Dec 6, per set (spend / landing views / carts / checkouts / purchase events): A2 1,175/85/7/2/1; A5 1,658/102/6/2/2; New 1,149/72/4/1/0; Hot 699/18/6/6/2 (4 carts + 4 checkouts Dec 4 probable tests); A4 115/5/0/0/0. Dec 6 evening: A2 326/22/3/1/0; A5 372/23/0; New 228/14/1; Hot 30/3/0; A4 115/5/0.
+- VERIFIED Nov 30-Dec 6 full days per set (spend/carts/checkouts/purchase events): A2 2,674/13/5/2; A5 4,032/13/3/2; Hot 1,623/8/7/2; New 2,469/9/2/0; A4 215/0/0/0. Purchase = website event, not a verified paid order.
+- PROPOSAL to owner (NOT executed): A2 52668268711228 daily budget 399.14 -> 441.14 (its level until 09:16 IL today). Go words "A2 441 go". Rollback: back to 399.14. Stated plainly that no budget move guarantees two more sales.
