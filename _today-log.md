@@ -2685,3 +2685,11 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - MISS: at 12:30 I signed AddToCart tracking "100%" using today's ads-credited page loads and ViewContent as the real-phone proof. Owner 12:31: those are not carts or checkouts. Correct. Credited page events show Meta links today's ad taps to the site; they do not show a cart or checkout being credited.
 - Cart and checkout specific real-phone proof that exists: ads-credited Dec 5-6 on the same page file: AddToCart 10 (A2 Particles 5, A5 Piano 3, BF Particles 2), InitiateCheckout 5 (A2 3, A5 1, Hot 1). Only change since in what sends these events: nov/eteacher-ecomm.js 02:21 Dec 7, old vs new identical in 3 app browsers.
 - No ads-credited cart or checkout exists for Dec 7 because no ad visitor reached the cart step; a real-phone credited cart for today cannot be produced without placing a made-up cart in Meta's data. Not done.
+
+### 2026-12-07 12:36 IL — MISS + new raw cart in the 11:00 hour (reads only)
+- MISS: at 12:32 I wrote "no ad visitor has reached the cart step today" from ads-credited data without re-reading raw site events after 11:55. Owner's Events Manager screenshot 12:33 shows Add to cart 4 (last received about 31 minutes earlier).
+- VERIFIED 12:34 IL, pixel stats: hour 11:00-12:00 IL: PageView 14, ViewContent 14, Enroll_CTA_Click 2, Clicked_on_Enroll 2, AddToCart 2 (one cart, browser + server copy), LLA_Popup_ContinueVisible 1; no InitiateCheckout. Device mix of the hour's 35 events: Chrome Desktop / Windows NT 27, Facebook for iOS 8; source BROWSER 18, SERVER 17.
+- Day total raw: AddToCart 4 copies = 2 carts (04:00 buyer order 8102483; one in the 11:00 hour). Purchase 2 copies = the 04:06 order.
+- VERIFIED 12:34 IL: ads insights today, default and 1d_click/7d_click/1d_view: no AddToCart, InitiateCheckout or Purchase credited to any ad.
+- eteacher-leads-proxy: no request in the 11:00 or 12:00 IL hours (order is built at step 2, so this cart stopped after Continue).
+- My sealed test runs use iPhone/Android app identities and hold Meta and relay calls; they cannot appear as Chrome Desktop / Windows.
