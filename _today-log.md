@@ -2896,3 +2896,13 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - MISS: 21:12 reply headed a table "Zero-sale days have happened before" using Meta's ads-credited purchases by Israel-time day. Wrong: Meta credit is not sales (rep sales are not in Meta; CRM not read), and the Israel-day cut put a website purchase recorded 2026-12-07 04:00 IL (= Dec 6 evening US) outside "Dec 6". Owner reports sales on Dec 6 (rep + website). Table withdrawn.
 - Pixel Purchase events Dec 1–7 (server copies): Dec 1 ×5 (03:00 ×2, 17:00 ×2, 19:00 ×1), Dec 3 18:00, Dec 4 22:00, Dec 5 14:00, Dec 7 04:00, Dec 7 16:00 = 10. Not checked against paid orders.
 - Standing: cause of 0 website purchases on Dec 8 (to 21:10 IL) is NOT proven. Nothing changed, nothing sent.
+
+## 2026-12-08 21:22–21:30 IL — Media Manager thread: FINDING (read-only, nothing changed, nothing sent): Meta Events Manager screen read for today's Purchase
+- Read in the owner's browser, new tab left open: Events Manager > Longevity Life Academy (1440305917310328) > Purchase > View details. No setting touched.
+- Purchase row: "Last received 5 hours ago" at ~21:25 IL (= ~16:22 IL).
+- Event volume, Dec 8 point: Conversions API (server) 1, Browser 0. Event source > Website, Dec 8: 1.
+- Sampled activities (last 24 hours): exactly one row — Source Web, Integration Conversions API, 7 parameters, URL https://www.longevitylifeacademy.com/checkout.html?plan=monthly&promo=on&fbclid=_removed_ — same page and query as test QATEST8DEC1422 sent 16:22:26 IL.
+- Site code 4729852: a real site purchase fires a browser pixel Purchase and a server copy; today's entry has no browser copy.
+- This is the main (production) Purchase list, not the Test events tab. Contradicts Meta Support's written line that the test "only shows in Events Manager > Test Events".
+- NOT shown on that screen: event ID, device, exact received second. NOT proven: how Meta tied the event to the Instagram/iPhone ad viewer. CRM/Airwallex not read by this thread.
+- Correction to owner's wording: a made-up click ID (fbclid/fbc) WAS in the test; no ad ID or ad set ID.
