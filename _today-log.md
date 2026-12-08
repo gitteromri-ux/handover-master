@@ -2849,3 +2849,12 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Active ads A2 Particles and New Blueprint v21: destination https://longevitylifeacademy.pages.dev/ and tag template unchanged (read from Meta).
 - Sandbox only: installed WebKit engine + its system libraries for testing. No change to Meta, site, CRM settings or tracking.
 - NOT DONE by design: no real-money charge on production (owner forbade real cards).
+
+## 2026-12-08 16:19–16:26 IL — Media Manager thread: Meta's own receipt of the server Purchase (CAPI) after push 4729852
+
+- Owner asked whether CAPI is broken because the 15:48 sign-off said no test Purchase reached Meta. Answer: CAPI works.
+- VERIFIED (Meta Events Manager, Test Events tab, dataset 1440305917310328, code TEST92187): Purchase · Processed · Received from Server · event id QATEST8DEC1422 · 16:22:26 IL · value 79 USD · content_ids lla-longevity-blueprint · user data keys include Click id, Browser id, Email, Phone, External id. Sent through the live relay (release client-ipv6-20261201) using the exact payload the live checkout page produced in a sealed run, plus Meta's test code. Relay reply: meta_status 200, events_received 1, fbtrace A9kSbMlxqXI8sH-4X6AWGM2, click ID kept_exact.
+- This is a TEST EVENT: Meta does not count it in the dataset, ads or optimisation. Dataset Purchase record for Dec 8 read right after: no Purchase added.
+- VERIFIED Meta's live record after the push (15:00 hour): 46 browser / 43 server events; AddToCart 1 browser + 1 server. Last real Purchase Meta received: Dec 7 16:00 hour, 1 browser + 1 server. Every Purchase in the last 7 days has a server copy.
+- MISS owned: the 15:48 sign-off stopped at "Purchase not sent to Meta" instead of using Meta's Test Events to get the receipt. Fixed here.
+- Sends: 1 test-coded Purchase to Meta Test Events (no real event). No change to Meta settings, site, CRM or tracking.
