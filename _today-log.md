@@ -2872,7 +2872,7 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - VERIFIED from past session records: thread "Audit and Push Tracking Live" (Dec 4) told the owner "No test card and no test link can create that" (ad credit) and "tests get no Meta credit". Today's event QATEST8DEC1422 was credited to Hot by 1-day view, so those statements were wrong as blanket statements.
 - NOT VERIFIED by this thread: the owner's figures (over 6 months, over $10,000 of credit, thousands of attempts). Given to him as USER-REPORTED in the statement.
 
-## 2026-12-08 18:24–18:34 IL — Media Manager thread: tally file ordered by owner
+## 2026-12-08 18:24–18:27 IL — Media Manager thread: tally file ordered by owner
 
 - Wrote projects/meta-test-purchase-proof-20261208/TALLY-capi-test-threads.md: search of this account's session records Jun 8 – Dec 8 2026 on testing Meta purchase tracking / ad credit. Search-based floor counts, not a full read. Per-thread credits not available to this thread.
 - FINDING: Dec 5 record shows the owner's standing rule "no test events to Meta". The 16:22 send on Dec 8 broke it.

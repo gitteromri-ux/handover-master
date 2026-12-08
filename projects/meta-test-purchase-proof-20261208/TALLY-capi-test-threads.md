@@ -1,6 +1,6 @@
 # Tally: threads where testing Meta purchase tracking / ad credit was discussed, and what the assistant said
 
-Compiled Dec 8 2026, 18:24–18:33 Israel time, by the Media Manager thread (Perplexity Computer) at the owner's order. Owner: Omri Gitter.
+Compiled Dec 8 2026, 18:24–18:27 Israel time, by the Media Manager thread (Perplexity Computer) at the owner's order. Owner: Omri Gitter.
 
 ## What happened on Dec 8 2026 (VERIFIED)
 
@@ -58,7 +58,7 @@ Note on the record: on Dec 4 2026 the assistant first said "No test card and no 
 
 ## Credits (what this thread can read)
 
-- This thread alone (usage pane total at 18:31 Israel time): **7941.3414** credits.
+- This thread alone (usage pane total at 18:26 Israel time): **7941.3414** credits.
 - This user account, all Computer work, last 90 days (not only this topic): **920,886** credits. By month: 2026-09: 275,664, 2026-10: 276,988, 2026-11: 285,223, 2026-12: 83,011. Data last updated 2026-12-08T04:34:58.531000-08:00.
 - NOT AVAILABLE to this thread: credits per other thread, anything older than 90 days, the second user account, and dollar amounts. Perplexity billing can produce per-thread credits from the thread links below.
 
