@@ -2881,5 +2881,5 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - MISS: first tally gave 6 assistant statements in 4 threads; owner rejected it as too low. It was a pattern match on shortened search passages.
 - FIX: downloaded full transcripts of 118 threads (2,319 turns) and recounted: 21 verbatim statements in 9 threads (Sep 24 – Nov 23 2026 thread dates), plus the Dec 4 / Dec 7 statements from the search index. Also found 3 earlier occasions where test-coded events were sent to Meta on the same wrong belief (Oct TEST28311; Nov 4–5; thread 7bd31dce). Appended to projects/meta-test-purchase-proof-20261208/TALLY-capi-test-threads.md. No live change, nothing sent.
 
-## 2026-12-08 18:38 IL — Media Manager thread: correction to proof file
+## 2026-12-08 18:37 IL — Media Manager thread: correction to proof file
 - MISS: my_test_event_sent.json summarised the event URL as carrying the Hot Piano link tags, ad ID and ad set ID. The exact payload sent (QATEST8DEC1422) carried no ad ID or ad set ID; URL was checkout.html?plan=monthly&promo=on&fbclid=<made-up>. File corrected with exact url, fbc, fbp, external_id. No live change, nothing sent.

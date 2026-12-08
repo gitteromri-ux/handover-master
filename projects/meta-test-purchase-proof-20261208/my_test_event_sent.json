@@ -15,5 +15,5 @@
  "fbc": "fb.1.1796739651396.IwZXh0bgNhZW0BMABhZGlkAasqUoTestSignoff8Dec_aem_Qx7Lm2Vt9KpRz4YbN1cHsA",
  "fbp": "fb.1.1796739650426.8117730414",
  "external_id": "llamxeseb2355mjure5za",
- "_note": "Corrected Dec 8 2026 18:38 Israel time: the url field is now the exact URL sent. The earlier summary line said it carried the Hot Piano link tags, ad ID and ad set ID; the sent URL carried none of those, only plan, promo and a made-up fbclid."
+ "_note": "Corrected Dec 8 2026 18:37 Israel time: the url field is now the exact URL sent. The earlier summary line said it carried the Hot Piano link tags, ad ID and ad set ID; the sent URL carried none of those, only plan, promo and a made-up fbclid."
 }
