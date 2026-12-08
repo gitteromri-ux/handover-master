@@ -2812,3 +2812,10 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Built local only (/tmp/d8/build.py, not pushed): Mockup 1 = Jan 10 Sun 9:00 PM EST / 6:00 PM PST with "Weekend cohort · Limited seats" tag, Jan 26 Tue 10:00 AM EST / 7:00 AM PST (ASSUMED: ops wrote 18:00 IL which is 11:00 AM EST), "4 seats left" Dec 9 / "2 seats left" Dec 10 (ASSUMED split), late-join line, 14-day late join (ASSUMED; live is 7). Mockup 2 = Mockup 1 + order line, refund row, class size, Trustpilot row, payment-page reassurance row.
 - MISS: the 15-run tracking comparison on the changed copy served the live index.html (the rig does not intercept the page after the pages.dev redirect), so it proves nothing about the changed page. Must be re-run through the www URL before any release.
 - OPEN, owner input needed: CRM course ID + semester ID for Jan 10 and Jan 26; Jan 26 US time; which December class has 4 vs 2 seats; 14 vs 7 days.
+
+### 2026-12-08 14:40 IL · LLA date change (January dates, seats, late join) · nothing live
+- Owner stopped the payment page redesign (14:28 IL). Not built into any release. Local draft only in /tmp/d8/m2.py.
+- Fixed the test rig miss from the earlier entry: with --override the rig now opens the www address directly, so the changed pages are the ones tested (override_served lists index.html, checkout.html, eteacher-ecomm.js, november-zones.js in all runs).
+- Result on the Mockup 1 build (sealed, no live calls): 16 of 16 runs (FB iPhone, IG iPhone, FB Android x 5 active ads, plus desktop). Click ID exact in URL, cookie, browser and server events; AddToCart and InitiateCheckout paired, value 79; order 170773 / 2397, first payment 79, 4 payments; 0 page errors. Differences against the before-change record on phones: date cards, date options, month tabs only.
+- Not covered: January choice (course and semester IDs for Jan 10 and Jan 26 are placeholders 0 in the local build), a real paid order, real handsets.
+- Live site unchanged at 6998dac. Rollback for a future release: revert one commit.
