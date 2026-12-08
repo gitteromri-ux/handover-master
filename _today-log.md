@@ -2891,3 +2891,8 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Dec 1–7 ads-credited purchases: 7 (5 on Dec 1), on 710 LPV. Pixel Purchase events Dec 1–7: 10 (not checked against paid orders).
 - Live files 21:11 IL byte-identical to repo 4729852 (index.html, checkout.html, nov/eteacher-ecomm.js, assets/lla-funnel.js, nov/lla-promo.js, november-zones.js); relay preflight 204; pages.dev forwards to www.
 - No browser test run on the live site tonight (no test without owner's word). CRM not read.
+
+## 2026-12-08 21:15 IL — Media Manager thread: MISS + correction (read-only)
+- MISS: 21:12 reply headed a table "Zero-sale days have happened before" using Meta's ads-credited purchases by Israel-time day. Wrong: Meta credit is not sales (rep sales are not in Meta; CRM not read), and the Israel-day cut put a website purchase recorded 2026-12-07 04:00 IL (= Dec 6 evening US) outside "Dec 6". Owner reports sales on Dec 6 (rep + website). Table withdrawn.
+- Pixel Purchase events Dec 1–7 (server copies): Dec 1 ×5 (03:00 ×2, 17:00 ×2, 19:00 ×1), Dec 3 18:00, Dec 4 22:00, Dec 5 14:00, Dec 7 04:00, Dec 7 16:00 = 10. Not checked against paid orders.
+- Standing: cause of 0 website purchases on Dec 8 (to 21:10 IL) is NOT proven. Nothing changed, nothing sent.
