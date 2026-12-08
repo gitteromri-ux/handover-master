@@ -2883,3 +2883,11 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 
 ## 2026-12-08 18:37 IL — Media Manager thread: correction to proof file
 - MISS: my_test_event_sent.json summarised the event URL as carrying the Hot Piano link tags, ad ID and ad set ID. The exact payload sent (QATEST8DEC1422) carried no ad ID or ad set ID; URL was checkout.html?plan=monthly&promo=on&fbclid=<made-up>. File corrected with exact url, fbc, fbp, external_id. No live change, nothing sent.
+
+## 2026-12-08 21:09–21:13 IL — Media Manager thread: FINDING (read-only, nothing changed, nothing sent): owner ask "0 sales on 200 visits after the site change"
+- Meta ads report, 5 ecomm ad sets, Dec 8 00:00–21:10 IL: spend $1,701, 177 link clicks, 163 landing-page views, 6 carts, 3 checkouts, 0 real purchases (the 1 shown on Hot 16:00 is test QATEST8DEC1422).
+- Before release 4729852 (00:00–14:59): 110 LPV, 4 carts (3.6%). After (15:00–21:10): 53 LPV, 2 carts (3.8%), 1 checkout + 1 AddPaymentInfo (browser+server) in the 20:00 hour.
+- Zero-purchase days already in the record: ads-credited 0 on Dec 2, 3, 4, 6 and Nov 24, 25, 26, 30; pixel holds 0 Purchase events on Dec 2 and Dec 6 (Dec 6 = 141 LPV; Nov 26 = 217 LPV).
+- Dec 1–7 ads-credited purchases: 7 (5 on Dec 1), on 710 LPV. Pixel Purchase events Dec 1–7: 10 (not checked against paid orders).
+- Live files 21:11 IL byte-identical to repo 4729852 (index.html, checkout.html, nov/eteacher-ecomm.js, assets/lla-funnel.js, nov/lla-promo.js, november-zones.js); relay preflight 204; pages.dev forwards to www.
+- No browser test run on the live site tonight (no test without owner's word). CRM not read.
