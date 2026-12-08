@@ -1,0 +1,15 @@
+{
+ "event_name": "Purchase",
+ "event_id": "QATEST8DEC1422",
+ "order_id": "QATEST8DEC1422",
+ "value": 79,
+ "currency": "USD",
+ "content_ids": [
+  "lla-longevity-blueprint"
+ ],
+ "content_type": "product",
+ "test_event_code": "TEST92187",
+ "event_time": 1796739746,
+ "user_agent": "Mozilla/5.0 (Linux; Android 14; Pixel 7 Build/UQ1A.240205.002; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/130.0.6723.86 Mobile Safari/537.36 [FB_IAB/FB4A;FBAV/489.0.0.57.80;]",
+ "url": "https://www.longevitylifeacademy.com/checkout.html?\u2026(Hot Piano link tags, ad 52683018696028, ad set 52673824399628, made-up click ID)"
+}
