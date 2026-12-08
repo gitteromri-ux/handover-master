@@ -2877,6 +2877,6 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Wrote projects/meta-test-purchase-proof-20261208/TALLY-capi-test-threads.md: search of this account's session records Jun 8 – Dec 8 2026 on testing Meta purchase tracking / ad credit. Search-based floor counts, not a full read. Per-thread credits not available to this thread.
 - FINDING: Dec 5 record shows the owner's standing rule "no test events to Meta". The 16:22 send on Dec 8 broke it.
 
-## 2026-12-08 18:29–18:46 IL — Media Manager thread: tally recount
+## 2026-12-08 18:29–18:34 IL — Media Manager thread: tally recount
 - MISS: first tally gave 6 assistant statements in 4 threads; owner rejected it as too low. It was a pattern match on shortened search passages.
 - FIX: downloaded full transcripts of 118 threads (2,319 turns) and recounted: 21 verbatim statements in 9 threads (Sep 24 – Nov 23 2026 thread dates), plus the Dec 4 / Dec 7 statements from the search index. Also found 3 earlier occasions where test-coded events were sent to Meta on the same wrong belief (Oct TEST28311; Nov 4–5; thread 7bd31dce). Appended to projects/meta-test-purchase-proof-20261208/TALLY-capi-test-threads.md. No live change, nothing sent.
