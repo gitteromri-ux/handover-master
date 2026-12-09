@@ -2906,3 +2906,12 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - This is the main (production) Purchase list, not the Test events tab. Contradicts Meta Support's written line that the test "only shows in Events Manager > Test Events".
 - NOT shown on that screen: event ID, device, exact received second. NOT proven: how Meta tied the event to the Instagram/iPhone ad viewer. CRM/Airwallex not read by this thread.
 - Correction to owner's wording: a made-up click ID (fbclid/fbc) WAS in the test; no ad ID or ad set ID.
+
+### 2026-12-09 13:56 IL · LLA: Dec 10 class check, one production test order (owner word 13:52 IL: "you can definitely run a test order")
+- Lead checked: Dec 10 class 170774 absent from AvailableClasses when read through test orders 8101618 and 8104586 (13:45 and 13:49 IL). DISPROVEN as a blocker: the list is per order. Read through a Dec 10 order it shows 170774 and not 170773.
+- Test (headless phone profile, live www, Meta/relay/analytics held at network level, no card entered): popup -> Thu Dec 10 -> Continue. /api/lead/ecomm 200 with PreferredCourseId 170774 / SemesterID 2397, first payment 79, 4 payments, left 676. Order 8104597 / student 11719551 / payment 64959978 ("Test Donotcall", qa.dec10b.*@example.org, unpaid; exclude from buyer and cart counts). /api/checkout/details 200: intent present, 79 USD. Airwallex card form on screen 4.5 s after the payment page opened. Screenshot /tmp/d10/dec10b_2_payment.png.
+- First attempt 13:54 IL used ?llatest=1: the page's own QA guard blocks production worker writes (QA_WRITE_BLOCKED -> LEAD_CREATE_FAILED). No order created. Test artefact, not a site fault.
+- CRM at 13:55 IL: 170773 first lesson 2026-12-09T13:00 GMT-5, 10 of 15, IsFull 1; 170774 first lesson 2026-12-10T20:00 GMT-5, 8 of 15, IsFull 1. IsFull 1 did not stop the Dec 10 order reaching the card form.
+- OPEN for ops: Nov 17 ops note gave Israel times "Thursday 03:00 / Wednesday 20:00, week of 6.12, first lesson 9.12". Thursday 03:00 IL = Wed Dec 9 8 PM EST. CRM and site have 170774 at Thu Dec 10 8 PM EST (= Fri 03:00 IL). One-day difference not resolved.
+- Also verified 13:06 IL: live checkout.html md5 = repo 4729852; details fetch (line 1151) has no timeout. Stall shown in simulation only. Nothing deployed.
+- No real-buyer payment record read. Cause of zero sales since Dec 7: NOT established.
