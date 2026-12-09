@@ -2968,3 +2968,10 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Staging 15:30-15:31 (order 8101919): SKIP_3DS forced into the confirm request (payment_method_options.card.three_ds_action) with cards 0008 and 4012000300000088: confirm 200, REQUIRES_CUSTOMER_ACTION, mock bank check shown both times. Skip not honoured on demo from the browser.
 - Live with the same forced field: 400 invalid pan (test number), so live account flag state not shown by this.
 - Nothing deployed.
+
+### Dec 9 15:35–15:50 IL — thread 27559883 (eTeacher FE guide re-read); nothing changed live
+- eTeacher Airwallex document = `FE_Integration_Guide_Omri.md` (149 lines, uploaded Nov 17 in thread 9af2056c; file not in current workspace, lines 40–125 + grep hits recovered from that thread's stored outputs).
+- Guide, "Do not": override methods/mode/payment_consent/customer_id; send your own recurringOptions; "do not rebuild the object". Checklist line 142: "Course order with instalments, paid by card: works as before, 3DS included."
+- Live checkout.html (since 85f58f4, Nov 19) deletes CRM payment_consent and sends own recurringOptions with SKIP_3DS (lines ~1427–1432) = deviation from the guide; skip not applied by Airwallex (demo run today showed challenge; live 8104544 authentication_declined). Not shown to block payment (sales Nov 19–Dec 7 with this code).
+- MISS: gave a 3-step "fix" at 15:33 IL before re-reading this guide; step 3 (send skip on retries) contradicts the guide. Withdrawn.
+- No separate eTeacher "error logs" document found in handover repo, Gmail search, memory or past threads.
