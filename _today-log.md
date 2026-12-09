@@ -2995,3 +2995,11 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - VERIFIED 19:17 IL: the three old test orders (8104597/8104614/8104615) get no payment intent back from eTeacher any more; the payment page for them stays on "Preparing your secure payment…". A new order gets its intent in 2 s and the card box loads.
 - Airwallex docs: 3-D Secure is on by default for every card payment; the skip flag works only after Airwallex configures the merchant account; no website-side switch. Wallet payments with a device-stored card are authenticated on the phone, no bank code.
 - Local uncommitted one-line change (billing address inside the Airwallex box) still not pushed.
+
+## 9 Dec 2026, 19:30–19:50 IL — checkout thread (card bank check), tests only, nothing deployed
+- No live site change. No event sent to Meta, no relay event, no CRM payment report (all held in the test browser).
+- New unpaid production test order created by the assistant at 19:39 IL: 8105004 / student 11719981 ("Test Donotcall"). Three card attempts on it with Airwallex's test card number were refused by Airwallex as "invalid pan"; no charge possible.
+- Staging order 8101949 / 11717036 (unpaid): skip instruction added by the test browser to the card payment request in the field Airwallex's 3-D Secure page names (payment_method_options.card.three_ds_action = SKIP_3DS), forced-code test card. Airwallex answered 200 and still opened the bank code screen (19:37 IL). The route the live page already uses (consent request) was also sent in the same run.
+- Live, order 8105004: same instruction, and a control value (EXTERNAL_3DS). Both got "validation_error: invalid pan" before any bank step, so a test card does not show what the live account does with the instruction.
+- Production test order 8104965 (created 19:18 IL) returned a payment form at 19:19–19:21 and none from 19:37 (order reply now has PaymentID -1, no selected class). Cause not established.
+- Rosen and IIBS public signup/checkout pages and their shared form script contain no Airwallex card code; their card step is only reachable with a real Rosen/IIBS order. Not opened.
