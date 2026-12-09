@@ -2975,3 +2975,10 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Live checkout.html (since 85f58f4, Nov 19) deletes CRM payment_consent and sends own recurringOptions with SKIP_3DS (lines ~1427–1432) = deviation from the guide; skip not applied by Airwallex (demo run today showed challenge; live 8104544 authentication_declined). Not shown to block payment (sales Nov 19–Dec 7 with this code).
 - MISS: gave a 3-step "fix" at 15:33 IL before re-reading this guide; step 3 (send skip on retries) contradicts the guide. Withdrawn.
 - No separate eTeacher "error logs" document found in handover repo, Gmail search, memory or past threads.
+
+## 2026-12-09 ~15:50 IL: where the three eTeacher/Airwallex source documents are (thread 2db71d8b). Nothing live changed.
+- Ehud's API document = eTeacher Leads API Integration Guide: `business-exit-handover/source-documents/ehud-original/attachments/leads-api-documentation.md`. Leads only, no payment content.
+- Early Airwallex document = Cloudflare Ecommerce Integration (30 Jul 2026): `business-exit-handover/source-documents/CLOUDFLARE-INTEGRATION-SPEC.md` and `lla-course-checkout/worker/CLOUDFLARE-INTEGRATION-SPEC.md`. No 3DS/bank-check setting.
+- Updated Airwallex document = `FE_Integration_Guide_Omri.md` (DEV-9922/9915, dated 2026-11-17, 149 lines), uploaded in session 9af2056c; full text is in that session's history (file read at chunk 29). Not stored in this public repo. Line 142: "Course order with instalments, paid by card: works as before, 3DS included." Lines 89-95, 109: pass AirwallexOptions as it is, do not override or rebuild.
+- All three read in full today: none contains a way to switch off the bank check from the site.
+- Live card path today (checkout.html 1062-1075, 1423-1433): own card field + own payment-consent request with three_ds_action SKIP_3DS on monthly plans, not the guide's Drop-in with options as-is. Paid end to end on staging today (orders 8101913, 8101914) with the bank check shown.
