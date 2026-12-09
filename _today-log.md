@@ -2982,3 +2982,8 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Updated Airwallex document = `FE_Integration_Guide_Omri.md` (DEV-9922/9915, dated 2026-11-17, 149 lines), uploaded in session 9af2056c; full text is in that session's history (file read at chunk 29). Not stored in this public repo. Line 142: "Course order with instalments, paid by card: works as before, 3DS included." Lines 89-95, 109: pass AirwallexOptions as it is, do not override or rebuild.
 - All three read in full today: none contains a way to switch off the bank check from the site.
 - Live card path today (checkout.html 1062-1075, 1423-1433): own card field + own payment-consent request with three_ds_action SKIP_3DS on monthly plans, not the guide's Drop-in with options as-is. Paid end to end on staging today (orders 8101913, 8101914) with the bank check shown.
+
+### Dec 9 15:40–15:50 IL — thread 27559883 (answer to "no bank messages, nothing else breaks"); nothing changed live
+- Airwallex docs re-read today: SKIP_3DS = per-payment `payment_method_options.card.three_ds_action` on Create Payment Intent; accepted only after Airwallex configures it on the merchant account (Account Manager); "If you send a value that is not allowed, the payment request is rejected"; proof when on = `three_ds_action: SKIP_3DS` in Create PaymentIntent response. 3DS shifts fraud liability to issuer.
+- Answer given: (1) Airwallex enables SKIP_3DS on ETEACHER EU LIMITED, (2) then eTeacher order system adds the field on Longevity payment intents; website unchanged. Order matters (1 before 2).
+- Open: live site consent-create with SKIP_3DS returned 201 (not rejected) yet challenge shown in demo; not explained.
