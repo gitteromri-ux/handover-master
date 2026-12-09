@@ -2929,3 +2929,12 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Repo: Longevity-Academy/Longevity-Academy.github.io. Pushed branch `fix/january-tab-selects-date` (commit b6b56d1, index.html 2 lines) for review only. NOT merged, NOT live. Live = main 4729852 (Pages build Dec 8 12:57Z, unchanged after push).
 - Miss logged: January-tab defect came from 4729852 (Dec 8). Cause of the user-reported unpaid checkouts is not proven; do not present the tab fix as that cause.
 - Rollback: delete the branch (`git push origin --delete fix/january-tab-selects-date`). Go-live only on user's words "Go fix January tab".
+
+### Dec 9 ~15:15 IL — thread 27559883 (find the bug)
+- No repo or live change in this block. Read-only.
+- FOUND (measured, local copies of 6998dac vs 4729852, phone viewports): Dec 8 commit 4729852 pushed the plan-and-date Continue button (#emGo2) 52 px down. 430x740 and 412x780: fully visible before, cut off now. 390x664 / 360 wide: 15 px below fold before, 67 px now. Not fixed yet.
+- FOUND earlier: January tab does not select a January date (fix on branch fix/january-tab-selects-date, not live).
+- Payment form VERIFIED today on live with test order, tester flag, fake card: Chromium and WebKitGTK (iPhone UA) both load the Airwallex drop-in, Proceed reaches processor ("invalid pan"), second press works after error.
+- Method notes: `?llatest=1` on checkout.html blocks the details POST (QA_WRITE_BLOCKED); set localStorage lla_tester=1 on another page first, then open checkout without the param. WebKit here = apt webkitgtk-webdriver + selenium under xvfb.
+- MISS: one headless load of terms.html without tracking blocked sent one PageView to the pixel (~15:00 IL). Block tracking before every page load.
+- MISS: earlier unpaid-order list (4) was incomplete; AC shows more Meta-campaign orders since Dec 7 16:32 IL (8103493, 8104210, 8104396, 8104398, 8104401). 8104396/8104401 belong to existing students (same-second batch); 8104210 returns OrderId -1 / no payment intent, cause not established.
