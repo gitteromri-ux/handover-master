@@ -2987,3 +2987,11 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Airwallex docs re-read today: SKIP_3DS = per-payment `payment_method_options.card.three_ds_action` on Create Payment Intent; accepted only after Airwallex configures it on the merchant account (Account Manager); "If you send a value that is not allowed, the payment request is rejected"; proof when on = `three_ds_action: SKIP_3DS` in Create PaymentIntent response. 3DS shifts fraud liability to issuer.
 - Answer given: (1) Airwallex enables SKIP_3DS on ETEACHER EU LIMITED, (2) then eTeacher order system adds the field on Longevity payment intents; website unchanged. Order matters (1 before 2).
 - Open: live site consent-create with SKIP_3DS returned 201 (not rejected) yet challenge shown in demo; not explained.
+
+## 9 Dec 2026, 19:00–19:30 IL — checkout thread (bank messages / wallets), read-only, nothing deployed
+- No live change. No event sent to Meta (all held in the test browser).
+- New unpaid production test order created by the assistant at 19:18 IL: 8104965 / student 11719941 ("Test Donotcall"). Other unpaid test orders: 8104597, 8104614, 8104615.
+- VERIFIED 19:19 IL on live, monthly plan, order 8104965: eTeacher reply lists methods card + applepay + googlepay, mode recurring; Airwallex intent lists card, applepay, googlepay as available; the Airwallex box shows "Subscribe with G Pay" above the card fields in Android Chrome; an Apple Pay button renders in desktop Chrome (Mac). Apple Pay on a real iPhone Safari not run (no device). Apple Pay domain file served on live (HTTP 200).
+- VERIFIED 19:17 IL: the three old test orders (8104597/8104614/8104615) get no payment intent back from eTeacher any more; the payment page for them stays on "Preparing your secure payment…". A new order gets its intent in 2 s and the card box loads.
+- Airwallex docs: 3-D Secure is on by default for every card payment; the skip flag works only after Airwallex configures the merchant account; no website-side switch. Wallet payments with a device-stored card are authenticated on the phone, no bank code.
+- Local uncommitted one-line change (billing address inside the Airwallex box) still not pushed.
