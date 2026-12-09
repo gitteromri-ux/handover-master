@@ -2924,3 +2924,8 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - checkout.html payment code: last touched a878c19 (Nov 27) / 03b2d3c (Nov 30); 4729852 changed only line 858.
 - January-tab defect (index.html 15842, 15986; from 4729852) reproduced on live with real taps, order request aborted: January tab + Continue with no date tap -> PreferredCourseId 170773 (Dec 9), checkout shows "Starts: Wed Dec 9". Fix built on LOCAL branch fix/january-tab-selects-date (b6b56d1, 2 lines, not pushed, not live). Awaiting user approval.
 - Headless note: Chromium iPhone profile at deviceScaleFactor 3 draws the Airwallex frame at 1/3 size (emulation artifact; at scale 1 the form is whole). Not a finding.
+
+### Dec 9 ~15:00 IL — thread 27559883 (follow-up)
+- Repo: Longevity-Academy/Longevity-Academy.github.io. Pushed branch `fix/january-tab-selects-date` (commit b6b56d1, index.html 2 lines) for review only. NOT merged, NOT live. Live = main 4729852 (Pages build Dec 8 12:57Z, unchanged after push).
+- Miss logged: January-tab defect came from 4729852 (Dec 8). Cause of the user-reported unpaid checkouts is not proven; do not present the tab fix as that cause.
+- Rollback: delete the branch (`git push origin --delete fix/january-tab-selects-date`). Go-live only on user's words "Go fix January tab".
