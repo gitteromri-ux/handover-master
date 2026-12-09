@@ -2938,3 +2938,10 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Method notes: `?llatest=1` on checkout.html blocks the details POST (QA_WRITE_BLOCKED); set localStorage lla_tester=1 on another page first, then open checkout without the param. WebKit here = apt webkitgtk-webdriver + selenium under xvfb.
 - MISS: one headless load of terms.html without tracking blocked sent one PageView to the pixel (~15:00 IL). Block tracking before every page load.
 - MISS: earlier unpaid-order list (4) was incomplete; AC shows more Meta-campaign orders since Dec 7 16:32 IL (8103493, 8104210, 8104396, 8104398, 8104401). 8104396/8104401 belong to existing students (same-second batch); 8104210 returns OrderId -1 / no payment intent, cause not established.
+
+## 2026-12-09 15:20 IL - checkout payment tests (no site change)
+- Live payment page, test order 8104597: card typed and Proceed pressed on Android and iPhone Facebook in-app profiles at 14:55. Airwallex answered "invalid pan" (expected for test numbers on live). Nothing sent to Meta.
+- MISTAKE: two extra unpaid production test orders created at 15:05 while trying to open staging through the home page (home page forces production): 8104614 / student 11719575 and 8104615 / student 11719576, "Test Donotcall". No card entered, nothing sent to Meta.
+- Staging (checkout.html?env=staging, Airwallex demo): orders 8101913 / 11717006 and 8101914 / 11717007 paid end to end with Airwallex test card 0008 and the mock bank check (15:13 Android profile, 15:15 iPhone profile). Intent SUCCEEDED, /staging/api/checkout/payments/crm 202, "Payment received" shown.
+- Airwallex card form: v2.101.0, checkout.airwallex.com Last-Modified Mon 07 Dec 2026 14:59:35 GMT; demo and prod serve byte-identical checkout.c780e640.js.
+- Nothing deployed, no file on the site changed.
