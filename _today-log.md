@@ -3014,3 +3014,10 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 ## 9 Dec 2026, 20:20–20:25 IL — checkout thread: PayPal read-only check, nothing deployed
 - VERIFIED 20:22 IL (read-only, PayPal SDK loaded in the assistant's browser, US phone): LLA and IIBS use the same PayPal account; PayPal reports its own "Debit or Credit Card" button as available on that account. LLA currently loads PayPal with card funding disabled and hides the PayPal tab on the monthly plan (23 Nov).
 - Plan sent to Omri for approval: (1) monthly plan shows PayPal + PayPal's card button, $79 only, later 4 x $169 not auto-charged on that route; (2) paid-order recognition, paid-order memory, block second order from a just-paid email; (3) tracking files untouched, event list compared before/after. Nothing released.
+
+## 2026-12-10 00:06 IL - LIVE: Black Friday offer extended 7 days
+- Ordered by Omri 00:03 IL ("we need to extend the offer anyway 7 more days").
+- Site repo commit `de35402` on main: dates only, 6 lines in 3 files (index.html x2, nov/lla-promo.js x2, nov/eteacher-ecomm.js x2). New end: Wed Dec 16, 11:59:59 PM Pacific (Dec 17 09:59:59 Israel).
+- Before state kept on branch `backup/20261210-0006-pre-bf-extend` (4729852). checkout.html and all tracking code not touched.
+- Checked before release in a test browser with the clock set to Dec 12: countdown 4d 13h, price $79 then 4 x $169, order request FirstPayment 79 / 4 payments / 676 left (request held, no order created). Live files match main at 00:16 IL.
+- NOT released: branch `fix/billing-address-to-airwallex` (local only), checkout.html +24 lines: sends the billing address typed on the page to Airwallex with the card (today sent empty). Staging orders 8101951 (forced bank code card, code entered) and 8101952 (no-code card) both paid with the address in the request. Waiting for Omri's word.
