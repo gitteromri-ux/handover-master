@@ -2945,3 +2945,9 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Staging (checkout.html?env=staging, Airwallex demo): orders 8101913 / 11717006 and 8101914 / 11717007 paid end to end with Airwallex test card 0008 and the mock bank check (15:13 Android profile, 15:15 iPhone profile). Intent SUCCEEDED, /staging/api/checkout/payments/crm 202, "Payment received" shown.
 - Airwallex card form: v2.101.0, checkout.airwallex.com Last-Modified Mon 07 Dec 2026 14:59:35 GMT; demo and prod serve byte-identical checkout.c780e640.js.
 - Nothing deployed, no file on the site changed.
+### Dec 9 15:15–15:30 IL — thread 27559883 (bank verification / 3DS skip); nothing changed live
+- User order: nobody gets a bank message. Finding: site sends three_ds_action SKIP_3DS on payment_consents/create (monthly plans, first attempt only; live request log Dec 9 13:00Z, 201). Airwallex reply does not echo three_ds_action. Real order 8104544 (monthly, 1 consent) failed authentication_declined 06:50:51Z Dec 9, so bank verification still runs on the live account. Pixel PayErr authentication_declined also Nov 28, Dec 2.
+- Airwallex docs: SKIP_3DS accepted only after Airwallex configures it on the merchant account; when on, three_ds_action SKIP_3DS appears in the response. Open since Nov 19 log line "NOT VERIFIED: live account honouring SKIP_3DS". MISS: never closed.
+- Site never sends the skip on: pay-in-full orders; any retry after an error (noskip safety net, checkout.html ~1405, ~1511).
+- 3DS return page checkout.airwallex.com/page/3ds-callback GET 200. No 404 seen in today's payment-page request logs.
+- Side effect: details reads on 8104544 and 8104115 at 13:18Z minted fresh empty intents (same as any page load). AC key copy deleted after.
