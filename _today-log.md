@@ -2951,3 +2951,8 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Site never sends the skip on: pay-in-full orders; any retry after an error (noskip safety net, checkout.html ~1405, ~1511).
 - 3DS return page checkout.airwallex.com/page/3ds-callback GET 200. No 404 seen in today's payment-page request logs.
 - Side effect: details reads on 8104544 and 8104115 at 13:18Z minted fresh empty intents (same as any page load). AC key copy deleted after.
+
+### Dec 9 15:30–15:45 IL — thread 27559883 (404 on bank-check page, comparison); nothing changed live
+- User-reported (recordings from his own reviewer): staging tests 14:34:01 and 14:46:38 IL, card 0008, Airwallex bank-check page answered 404 in 0.13 s, card form stuck ~45 s. Not reproduced by this thread; this thread's live tests used fake 4242 card (intent int_nlpdvd2t8hox49i1kma, consents cst_nlpdj6c5chox49qexxu / cst_nlpdj6c5chox49zhgvx, "invalid pan") and never reached a bank check.
+- Verified: staging details for 8101913/11717006 and 8101914/11717007 return "Order first payment has been paid!" (the 15:13 / 15:15 staging purchases from the other task).
+- checkout(-demo).airwallex.com/page/3ds-callback: GET 200, POST 400 (bucket error). Exact 404 URL from the recordings unknown to this thread.
