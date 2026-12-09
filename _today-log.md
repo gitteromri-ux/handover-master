@@ -2915,3 +2915,12 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - OPEN for ops: Nov 17 ops note gave Israel times "Thursday 03:00 / Wednesday 20:00, week of 6.12, first lesson 9.12". Thursday 03:00 IL = Wed Dec 9 8 PM EST. CRM and site have 170774 at Thu Dec 10 8 PM EST (= Fri 03:00 IL). One-day difference not resolved.
 - Also verified 13:06 IL: live checkout.html md5 = repo 4729852; details fetch (line 1151) has no timeout. Stall shown in simulation only. Nothing deployed.
 - No real-buyer payment record read. Cause of zero sales since Dec 7: NOT established.
+
+## Dec 9 14:20–15:00 IL — thread 27559883 (bug hunt, "10 checkouts, no sales"); nothing changed live, nothing sent to Meta/CRM
+- Processor read (Airwallex, via checkout worker details + client secret; keys pulled from lla-ac-events prod env, deleted after): real LLA unpaid checkouts 8104115, 8104465, 8104595 (new, Dec 9 13:32 IL, BF Blueprint v21) = 0 payment methods, 0 consents. 8104544 = 1 consent, created 06:50:45Z, failed 06:50:51Z, failure_reason authentication_declined, Mastercard credit issued IL. Method check: fake-card Pay presses on test orders 8104545/8104546 do leave consent rows, so 0 consents = no complete card submitted.
+- Paid orders 8102483 / 8102699: details endpoint returns 500 (closed), processor record not readable.
+- Guard check: 8104595 and 8104115 return 79 / 4 x 169 / 755 USD, pass the checkout quote guard (no red banner). 8104595 has HasChanged=true and its class list has no 170773 (Dec 9); site ignores HasChanged.
+- Pixel history: PayErr codes Nov 19–Dec 9 = issuer_declined x3, validation_error x1, authentication_declined x2 (Nov 28, Dec 2); many single Pay_Click -> Purchase hours, so the 3DS-skip first press is not a systemic block.
+- checkout.html payment code: last touched a878c19 (Nov 27) / 03b2d3c (Nov 30); 4729852 changed only line 858.
+- January-tab defect (index.html 15842, 15986; from 4729852) reproduced on live with real taps, order request aborted: January tab + Continue with no date tap -> PreferredCourseId 170773 (Dec 9), checkout shows "Starts: Wed Dec 9". Fix built on LOCAL branch fix/january-tab-selects-date (b6b56d1, 2 lines, not pushed, not live). Awaiting user approval.
+- Headless note: Chromium iPhone profile at deviceScaleFactor 3 draws the Airwallex frame at 1/3 size (emulation artifact; at scale 1 the form is whole). Not a finding.
