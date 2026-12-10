@@ -3098,3 +3098,10 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Live: https://gitteromri-ux.github.io/lla-barilan-certificate/site/ HTTP 200, 1,771 words (was 4,139), no console errors at 1440 and 390.
 - Folds: hero (4 rotating options) > who it's for > what you'll learn > six courses + live-lesson mockup + hours > 3D methodology > Journal > About us + Trustpilot > About Bar-Ilan (Akadima, Health 360, Nadav ASPHER line) > Tuition > Teachers > form with certificate > FAQ. Popup form from all CTAs + floater, 3 filter questions, OTP note.
 - OPEN (needs Omri): $699/month is USER-REPORTED and $186/week is derived (699x8/30), not in source documents; Trustpilot figures copied from longevitylifeacademy.com; teacher portraits illustrative; form not connected (crmEndpoint empty), OTP is preview only; WhatsApp number unconfirmed; second production film is an empty placeholder; hero labels still "Option 1-4".
+
+## 2026-12-10 13:22 IST — Bar-Ilan /site/ switched to light theme, new methodology, hero = site-full hero
+- Repo lla-barilan-certificate, commit 4b24885 on main (site/ only). Snapshot tag snap-site-pre-light-* pushed before. Rollback: git revert 4b24885.
+- Live HTTP 200, no console errors at 1440 and 390. New file site/assets/css/lp5.css (navy/royal/sky on white, replaces violet/pink/orange/mint accents and black folds).
+- Methodology: isometric stack of six course plates + capstone plate (SVG), replaces the coloured rotating ring.
+- Hero: single hero copied from site-full (same video hero-courses2, same H1, issuer line, paragraph, buttons, Trustpilot) per Omri 13:15. H1 therefore reads "Professional Certificate in ..." again; certificate card further down still reads "Certificate in ...".
+- OPEN: /site/ tuition still shows the "Standalone enrichment course" card; site-full v9 removed the standalone option. Form still not connected; teacher portraits illustrative; second film placeholder empty.
