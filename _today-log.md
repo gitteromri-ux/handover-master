@@ -3061,3 +3061,11 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Verified locally (1440x900 and 390x844 with reduced motion): every option's video playing at 5 s, no console errors or failed requests, no horizontal overflow on phone.
 - Rollback: `git revert 2477521` on the branch (or redeploy commit 7d51916).
 - Waiting on Omri: pick the hero option; then "approve / go live".
+
+## 2026-12-10 10:10 IST · Bar-Ilan certificate site v3: PUBLIC REVIEW COPY on GitHub Pages (user asked "public link on github")
+- Repo `gitteromri-ux/lla-barilan-certificate`, main `ec15aec` -> `495f6ce`. Only `site-v3/` added (66 files, copied from branch `site-v3-rebuild` @ `2477521`). `site/`, `ads/`, `handover/`, `present/`, `production-deck/`, `brief-v2/` untouched.
+- URL: https://gitteromri-ux.github.io/lla-barilan-certificate/site-v3/ -> HTTP 200. Old site `/site/` still 200.
+- State: REVIEW COPY, not final. `noindex, nofollow`. Review bar with 4 hero options still on (`?hero=nadav|live|science|courses`, `&clean=1` hides bar). Not linked from anywhere.
+- Verified on the public URL at 1440x900 and 390x844 (reduced motion): all 4 options' videos playing at 5 s, no console errors, no failed requests, phone scrollWidth 390.
+- Still open: user picks hero option -> remove review bar + unused options -> explicit "approve / go live". Config pending: CRM endpoint + ProductID, WhatsApp, Bar-Ilan logo approval, signatures + seal.
+- Rollback: `git revert 495f6ce` on main (removes `site-v3/` only).
