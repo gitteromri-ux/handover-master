@@ -3150,3 +3150,9 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Fold order: hero, who it's for, what you'll learn, six courses (details in popup), methodology, journal, about us, about Bar-Ilan (Prof. Davidovitch + ASPHER line + film placeholder), tuition, teachers, form with certificate beside it, FAQ.
 - Verified live 18:38 IST: page 200, bi.css 200, bi.js 200, no console errors, no failed requests, no horizontal scroll at 1440 and 390. Independent visual reviewer: PASS. Wording auditor: locked lines verbatim, hours correct (24+1+3+2 = 30 lessons; 45 h / ~30 h / 25 h / ~100 h).
 - Open, needs owner decision: prices ($186/week, from $699/month) and Trustpilot 4.6 / 600+ are not in the source documents; hero headline "Become a longevity advisor."; "operated by eTeacher Group" line; form not connected (no CRM endpoint, one-time code is a preview only); WhatsApp number unconfirmed; two film placeholders empty; teacher portraits illustrative.
+## Dec 10, 19:10–19:45 IL — Airwallex card form version comparison (read-only, nothing live touched)
+- Checkout loads Airwallex unpinned (`static.airwallex.com/components/sdk/v1/index.js`); inner form at checkout.airwallex.com is always Airwallex's latest.
+- Releases seen (Wayback + file dates): v2.92 (Nov 27) -> v2.93 (Dec 1 09:30 IL) -> v2.98 (Dec 3 11:19 IL) -> v2.99 (Dec 7) -> v2.101 (Dec 8) -> v2.102 (Dec 10 05:35 IL). Loader 1.36.0 -> 1.37.1 on Dec 8. Fraud fingerprint script updated Dec 4 (contents not compared).
+- Code compared (all chunks, 4 builds): SKIP_3DS / consent-verify request code identical in every build. Dec 1 build = logging hook only. Dec 3 = currency-conversion experiment (hosted page only), message-origin/redirect logging. Dec 7 = checkout-session, address/postcode components, agent tools.
+- Dec 1 evening sales (17:00-19:00) and Dec 2 (0 of 5) were both on v2.93.
+- Files: /tmp/awxv (builds, chunks, chmap.json).
