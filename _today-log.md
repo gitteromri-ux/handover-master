@@ -3084,3 +3084,11 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Proof (VERIFIED): https://gitteromri-ux.github.io/lla-barilan-certificate/site-v3/ HTTP 200, serves `?v=1210c`; desktop 1440 and phone 390 checks: all four hero videos playing, six course clips loaded, no console or network errors, no horizontal scroll. Old `/site/` HTTP 200, unchanged.
 - Still open: user's hero pick; confirmation of headline, price wording, start date and certificate name; form not connected to CRM; review bar still on; page is noindex and not approved for go-live.
 - Rollback: `git revert c1cbe01` on main.
+
+## 12:33 IST · Bar-Ilan certificate site (lla-barilan-certificate)
+- User directed: improve the existing /site/ page, not a from-scratch rebuild; no labs, classrooms, older people, or Longevity Life Academy films.
+- /site/ (main 7c26dae, 62d5be4): 15 clips replaced with Artlist clips from the user's Drive folder "Motion videos from Eaunic" (new files site/assets/video/n-*.mp4); removed "live online from Bar-Ilan University", "A university certificate", "Faculty led by", "Professional Certificate in ..." (4), "First semester" (3 -> "Planned first cohort"). Snapshot tag snap-site-pre-footage-*.
+- /site-v3/ (main b622501): Longevity Life Academy cell and sleep films removed from heroes and courses, chips replaced by plain lines, hours line added.
+- Verified on the public URLs: HTTP 200, no failed requests at 1440 and 390 wide.
+- Open on /site/: pills in curriculum cards and stage row, nav label "Faculty", mobile bar text "Professional certificate", no tuition cards, no Zoom mockup, three heroes not four, full line-by-line wording re-check after these edits not done.
+- Rollback: git revert 62d5be4 7c26dae (site) ; git revert b622501 (site-v3).
