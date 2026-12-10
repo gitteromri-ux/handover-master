@@ -3143,3 +3143,10 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Live ad-click, 4 profiles (FB iPhone, FB Android, desktop, IG iPhone): server copies of PageView, ViewContent, Enroll clicks carry fbc, fbp, external_id; held, not sent.
 - Staging order 8101972 / 11717060 (first attempt stgK got no order reply in 45 s): 79 + 4 x 169, recurring options merchant/unscheduled; paid with skip3ds=0 (IIBS-identical request), card ...0021, no bank screen; CRM returned "first payment has been paid" seconds later.
 - main still de35402. Nothing merged.
+
+## 2026-12-10 18:40 IST — Bar-Ilan pilot: main page `/site/` clean rebuild
+- Repo: gitteromri-ux/lla-barilan-certificate, branch main, commit 6fc51fd (snapshot tag before change: snap-site-pre-rebuild-1627; rollback: `git revert 6fc51fd`).
+- Changed: `site/index.html`, new `site/assets/css/bi.css`, new `site/assets/js/bi.js`. Old lp3–lp7 stylesheets, swiper, lenis and gsap are no longer loaded by the page (files left in place). Hero block and `hero4.css`/`hero4.js` kept; hero options still switch with `?hero=nadav|live|science|courses`.
+- Fold order: hero, who it's for, what you'll learn, six courses (details in popup), methodology, journal, about us, about Bar-Ilan (Prof. Davidovitch + ASPHER line + film placeholder), tuition, teachers, form with certificate beside it, FAQ.
+- Verified live 18:38 IST: page 200, bi.css 200, bi.js 200, no console errors, no failed requests, no horizontal scroll at 1440 and 390. Independent visual reviewer: PASS. Wording auditor: locked lines verbatim, hours correct (24+1+3+2 = 30 lessons; 45 h / ~30 h / 25 h / ~100 h).
+- Open, needs owner decision: prices ($186/week, from $699/month) and Trustpilot 4.6 / 600+ are not in the source documents; hero headline "Become a longevity advisor."; "operated by eTeacher Group" line; form not connected (no CRM endpoint, one-time code is a preview only); WhatsApp number unconfirmed; two film placeholders empty; teacher portraits illustrative.
