@@ -3137,3 +3137,9 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Fail: payment page address carries no order number; same address opened in another browser shows "No enrollment in progress" and no card form (both phones).
 - Measured: Continue -> card form 5-9 s in 6 runs, about 20 s in 2 runs (order creation reply 16-18 s).
 - main still de35402; branches fix/checkout-messages 0a8396b and fix/paid-order-message eae8b66 unmerged.
+
+## 2026-12-10 18:05-18:15 IL - full checklist pass (no site change)
+- Meta read today: server 383 / browser 342 events; AddToCart 11, InitiateCheckout 7, AddPaymentInfo 10, Purchase 0, Pay_Click 0, PayErr 0 (browser+server counts). 5 sales ads ACTIVE; 9 WITH_ISSUES ads sit in paused set 52668330871228.
+- Live ad-click, 4 profiles (FB iPhone, FB Android, desktop, IG iPhone): server copies of PageView, ViewContent, Enroll clicks carry fbc, fbp, external_id; held, not sent.
+- Staging order 8101972 / 11717060 (first attempt stgK got no order reply in 45 s): 79 + 4 x 169, recurring options merchant/unscheduled; paid with skip3ds=0 (IIBS-identical request), card ...0021, no bank screen; CRM returned "first payment has been paid" seconds later.
+- main still de35402. Nothing merged.
