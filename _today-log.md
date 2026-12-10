@@ -3047,3 +3047,17 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Journal copied to `site-v3/journal/` with corrected issuer line and course titles; still on the OLD visual template (not restyled).
 - OPEN for Omri: Bar-Ilan logo/branding approval, signatures and seal for the certificate, WhatsApp number (using +1 201 502 3701), CRM endpoint/ProductID, start-date and tuition wording, "Academic leadership" label instead of "Faculty".
 - CORRECTION: 08:4x answer said no Google ads exist; another session added `ads/` (commits 2ce0354, 053738d) at 08:46–08:51. Not audited by this thread.
+
+## 2026-12-10 09:45 IST · Bar-Ilan certificate site v3: four hero options (preview only, NOT live)
+- Repo `gitteromri-ux/lla-barilan-certificate`, branch `site-v3-rebuild`, commit `2477521` (pushed). Main and the live `site/` untouched.
+- Why: Omri asked for multiple hero versions (one with Nadav from his uploaded shoot plus the science look, one with a Zoom mock-up), said the previous hero looked like a hotel ad and the green/citrus clip looked copied.
+- Removed: `hero-desktop.mp4`, `hero-mobile.mp4` (mountains, outdoor yoga, citrus/herbs, Venice Beach montage).
+- Added, switchable with `?hero=nadav|live|science|courses` and a "Review only" bar in the hero (remove the bar and the unused options before go-live; add `&clean=1` to hide the bar):
+  1. `nadav` (default): clean graded loop from raw camera file C0014 (3 Dec shoot, Drive folder 1b8UJzz5niEg1M4Sc-EB6yeMcojHfAVlb, pre-roll 0 to 5.3 s, LUT `edit/luts/t14.cube` from the films handoff zip) + LLA cells film on the left.
+  2. `live`: HTML/CSS live-session window + phone, shared screen shows the six-course film with the course title; speaker tile reads "Instructor, eTeacher team". Nadav is NOT shown as live teacher because the proposal says live lessons are delivered by eTeacher instructors.
+  3. `science`: code-drawn model, six numbered course nodes on three orbits around a living cell (LLA cells-light, first 1.6 s, slowed, ping-pong loop).
+  4. `courses`: 13.2 s film, one clip per course in syllabus order (cells-light, Artlist 6160682 berries, 6541230 forest run, LLA sleep clip, 345902 notebook, 6531854 two women talking) with the course title on screen in step with the footage.
+- Hero wording identical in all four (official programme name, same 14-word line, same two buttons). Option 1 adds the credit "Professor Nadav Davidovitch, Health 360 Center, Bar-Ilan University".
+- Verified locally (1440x900 and 390x844 with reduced motion): every option's video playing at 5 s, no console errors or failed requests, no horizontal overflow on phone.
+- Rollback: `git revert 2477521` on the branch (or redeploy commit 7d51916).
+- Waiting on Omri: pick the hero option; then "approve / go live".
