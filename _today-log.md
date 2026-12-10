@@ -3027,3 +3027,12 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Staging, iPhone screen size: saved address sent in 5 of 5 completed runs; no saved address = request as today in 3 of 3; order 8101953 paid with forced bank-code card. One paired run sent nothing on BOTH the changed file and the live file (test browsers under load), so the earlier "card digits lost" report cannot be pinned on the change.
 - Orders 8105355 (02:11 IL) and 8105391 (07:31 IL): Meta server events for the 02:00 IL hour show AddToCart 1, InitiateCheckout 1, AddPaymentInfo 1, no Purchase. Pay press, bank screen and card errors are not recorded server-side (Pay_Click is browser-pixel only), so the reason is not established. 07:00 IL hour not yet in Meta's stats at 07:50.
 - Live site unchanged since de35402 (00:16 IL).
+
+## Dec 10 08:00–09:00 IL — thread 2db71d8b (checkout; what went wrong on unpaid orders). No site change, nothing sent to Meta.
+- Address change DROPPED by user at 08:11 ("not allowed to use the address"). Branch fix/billing-address-to-airwallex at ed5830c stays unmerged. Do not raise again.
+- New unpaid production test order 08:39 IL via live popup (tracking held): 8105395 / student 11720426, "Test Donotcall", class 170774. EXCLUDE from sales counts. Payment form loaded in 4.5 s.
+- Order 8105391 (07:31 IL): student number found by trying nearby numbers on /api/checkout/details (11720406). Airwallex read 08:40 IL: 0 consents, 0 payment methods = no complete card submitted. The read minted one empty intent (same as a page load).
+- Order 8105355 (02:11 IL): no student number matched in 11720270–11720425 (~125 lookups, all 500). Processor record not read.
+- Observation: unpaid test orders 8104597, 8104614, 8104615, 8104965, 8105004 (all same test phone) now return OrderId -1 / no payment; 8101618 (other phone, Dec 5) still returns a payment. Fits "a newer order on the same contact retires the older one"; not proven.
+- Access: Vercel token invalid, AC and Vercel connectors disconnected, Cloudflare log tokens return 0 accounts; session 628adde3 also has no AC read. Order list for Dec 3–7 not available from here.
+- MISS: 08:2x answer said "no card error recorded all week" from Meta counts; that count misses errors (8104544 authentication_declined Dec 9 absent; Pay_Click 5 vs 8 purchases).
