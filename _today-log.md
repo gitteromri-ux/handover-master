@@ -3092,3 +3092,9 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Verified on the public URLs: HTTP 200, no failed requests at 1440 and 390 wide.
 - Open on /site/: pills in curriculum cards and stage row, nav label "Faculty", mobile bar text "Professional certificate", no tuition cards, no Zoom mockup, three heroes not four, full line-by-line wording re-check after these edits not done.
 - Rollback: git revert 62d5be4 7c26dae (site) ; git revert b622501 (site-v3).
+
+## 2026-12-10 13:07 IST — Bar-Ilan /site/ rebuilt to Omri's Grok-comment fold order
+- Repo lla-barilan-certificate, commit 681db7a on main (site/ only). Snapshot tag snap-site-pre-full-* pushed before. Rollback: git revert 681db7a.
+- Live: https://gitteromri-ux.github.io/lla-barilan-certificate/site/ HTTP 200, 1,771 words (was 4,139), no console errors at 1440 and 390.
+- Folds: hero (4 rotating options) > who it's for > what you'll learn > six courses + live-lesson mockup + hours > 3D methodology > Journal > About us + Trustpilot > About Bar-Ilan (Akadima, Health 360, Nadav ASPHER line) > Tuition > Teachers > form with certificate > FAQ. Popup form from all CTAs + floater, 3 filter questions, OTP note.
+- OPEN (needs Omri): $699/month is USER-REPORTED and $186/week is derived (699x8/30), not in source documents; Trustpilot figures copied from longevitylifeacademy.com; teacher portraits illustrative; form not connected (crmEndpoint empty), OTP is preview only; WhatsApp number unconfirmed; second production film is an empty placeholder; hero labels still "Option 1-4".
