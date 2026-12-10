@@ -3105,3 +3105,11 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Methodology: isometric stack of six course plates + capstone plate (SVG), replaces the coloured rotating ring.
 - Hero: single hero copied from site-full (same video hero-courses2, same H1, issuer line, paragraph, buttons, Trustpilot) per Omri 13:15. H1 therefore reads "Professional Certificate in ..." again; certificate card further down still reads "Certificate in ...".
 - OPEN: /site/ tuition still shows the "Standalone enrichment course" card; site-full v9 removed the standalone option. Form still not connected; teacher portraits illustrative; second film placeholder empty.
+
+## 2026-12-10 13:36 IST — Bar-Ilan /site/: photo methodology, colour folds, hero/header matched to site-full
+- Repo lla-barilan-certificate, commit be1c423 on main (site/index.html + new site/assets/css/lp6.css only; site-full untouched). Snapshot tag snap-site-pre-color-* pushed first. Rollback: git revert be1c423.
+- Methodology: isometric layer diagram removed (Omri: "looks like a high-tech company"). Now four photo stage cards (Stage 1-4, wording same as site-full) + Assess / Plan / Support / Refer titles.
+- Colour: methodology, tuition and form folds navy; buttons and labels eTeacher blue #006EFF; featured tuition card blue.
+- Hero + header: same bar, button text, text block geometry as site-full hero (six-courses film).
+- Text: 1,823 -> 1,688 words. Live HTTP 200, no console errors at 1440 and 390.
+- OPEN (unchanged): "Professional Certificate" in hero vs "Certificate in" on certificate card; standalone course card still in /site/ tuition; form not connected; teacher portraits illustrative.
