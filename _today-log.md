@@ -3069,3 +3069,9 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Verified on the public URL at 1440x900 and 390x844 (reduced motion): all 4 options' videos playing at 5 s, no console errors, no failed requests, phone scrollWidth 390.
 - Still open: user picks hero option -> remove review bar + unused options -> explicit "approve / go live". Config pending: CRM endpoint + ProductID, WhatsApp, Bar-Ilan logo approval, signatures + seal.
 - Rollback: `git revert 495f6ce` on main (removes `site-v3/` only).
+
+## 2026-12-10 10:25 IST · Bar-Ilan site v3 review copy: one page alternates the 4 heroes (user: "one website alternating heros with words option 1,2,3,4")
+- Repo `gitteromri-ux/lla-barilan-certificate`: branch `site-v3-rebuild` @ `33672cb`; main `495f6ce` -> `a912b60` -> `4793478` (only `site-v3/` files: index.html, assets/css/site.css, assets/js/site.js).
+- https://gitteromri-ux.github.io/lla-barilan-certificate/site-v3/ now rotates Option 1 -> 4 every 8 s; bar buttons read "Option 1..4"; clicking an option pauses; Pause/Play button. `?hero=<name>` pins one option; `&clean=1` hides the bar and stops rotation. CSS/JS links versioned `?v=1210b`.
+- OPEN, BLOCKING: at 10:09 the user said "Professional Certificate" is NOT allowed. Every source in the repo (proposal lines 2, 21, 336, 375; Matan brief; README; brief-v2 4.1 and 0.1; ads v4/v5; google-deck) uses it as the official programme name, and no rule against it was found. The H1 is unchanged until the user gives the exact name. Do not go live before this is settled.
+- Rollback: `git revert 4793478 a912b60` on main (back to the 4-option static review copy) or also `495f6ce` to remove `site-v3/`.
