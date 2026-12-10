@@ -3131,3 +3131,9 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Hero wording now as in site-v3: "Become a longevity advisor." / "Professional training in longevity and wellbeing. Six courses, live online, 30 weeks." / "From $699 / month". Trustpilot line and the form popup button kept. OPEN: Omri to confirm this wording vs the earlier "Professional Certificate in..." headline.
 - Phone only: WhatsApp button hidden while the hero is on screen (it covered the main button); cell footage shifted so a clipped label is off screen.
 - Live HTTP 200, no console errors, no sideways scroll at 1440 and 390, all four options and the form popup checked on the live URL.
+## 2026-12-10 17:45-17:55 IL - live checklist run (no site change)
+- Live ad-click path, FB in-app iPhone + Android profiles, Meta/relay/analytics held. Production "Test Donotcall" orders created (unpaid, exclude): 8105887, 8105891, 8105895, 8105899, 8105904, 8105906, 8105914, 8105916 (+1 Android order from an aborted run, id not captured).
+- Pass: landing <2 s, popup, date step, order created at $79, card form shown, card digits hold, Pay reaches Airwallex, refusal message shown with fields kept, reload reloads form, order link (stid+orderid) reopens form, second enroll same email makes a new order and form.
+- Fail: payment page address carries no order number; same address opened in another browser shows "No enrollment in progress" and no card form (both phones).
+- Measured: Continue -> card form 5-9 s in 6 runs, about 20 s in 2 runs (order creation reply 16-18 s).
+- main still de35402; branches fix/checkout-messages 0a8396b and fix/paid-order-message eae8b66 unmerged.
