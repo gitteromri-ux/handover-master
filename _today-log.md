@@ -3076,7 +3076,7 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - OPEN, BLOCKING: at 10:09 the user said "Professional Certificate" is NOT allowed. Every source in the repo (proposal lines 2, 21, 336, 375; Matan brief; README; brief-v2 4.1 and 0.1; ads v4/v5; google-deck) uses it as the official programme name, and no rule against it was found. The H1 is unchanged until the user gives the exact name. Do not go live before this is settled.
 - Rollback: `git revert 4793478 a912b60` on main (back to the 4-option static review copy) or also `495f6ce` to remove `site-v3/`.
 
-## 2026-12-10 11:40 IST · Bar-Ilan pilot · site-v3 short page published to public review link
+## 2026-12-10 11:04 IST · Bar-Ilan pilot · site-v3 short page published to public review link
 - Repo: gitteromri-ux/lla-barilan-certificate. Branch `site-v3-rebuild` @ `d935722`; published to `main` @ `c1cbe01` (previous main `4793478`). Only `site-v3/` changed; `site/`, `handover/`, `present/`, `ads/` and the decks untouched.
 - Why: user said "too much text, wrong footage, unclear language" and asked whether the offering and pricing were read. The earlier page had no price and about 2,140 words.
 - What changed: page cut from 13 folds to 9 and to about 545 words. Headline "Become a longevity advisor." Price shown: "$186 / week", "From $699 / month", "30 weeks", "Planned start: February 2027". "Professional Certificate" removed from the page (0 occurrences) on the user's 10:09 instruction. Course 5 clip replaced (mountain dawn instead of notebook writing); Nadav hero loop re-cut without ghosting; unused clip s4 deleted.
