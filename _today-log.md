@@ -3021,3 +3021,9 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Before state kept on branch `backup/20261210-0006-pre-bf-extend` (4729852). checkout.html and all tracking code not touched.
 - Checked before release in a test browser with the clock set to Dec 12: countdown 4d 13h, price $79 then 4 x $169, order request FirstPayment 79 / 4 payments / 676 left (request held, no order created). Live files match main at 00:16 IL.
 - NOT released: branch `fix/billing-address-to-airwallex` (local only), checkout.html +24 lines: sends the billing address typed on the page to Airwallex with the card (today sent empty). Staging orders 8101951 (forced bank code card, code entered) and 8101952 (no-code card) both paid with the address in the request. Waiting for Omri's word.
+
+## 2026-12-10 07:52 IL - Billing-address change rebuilt (NOT released), two unpaid checkouts
+- Branch `fix/billing-address-to-airwallex` now 16 added lines in checkout.html: a billing address already saved on the device is read once when the card box is built and sent to Airwallex with the card. The on-change update of the card box was removed.
+- Staging, iPhone screen size: saved address sent in 5 of 5 completed runs; no saved address = request as today in 3 of 3; order 8101953 paid with forced bank-code card. One paired run sent nothing on BOTH the changed file and the live file (test browsers under load), so the earlier "card digits lost" report cannot be pinned on the change.
+- Orders 8105355 (02:11 IL) and 8105391 (07:31 IL): Meta server events for the 02:00 IL hour show AddToCart 1, InitiateCheckout 1, AddPaymentInfo 1, no Purchase. Pay press, bank screen and card errors are not recorded server-side (Pay_Click is browser-pixel only), so the reason is not established. 07:00 IL hour not yet in Meta's stats at 07:50.
+- Live site unchanged since de35402 (00:16 IL).
