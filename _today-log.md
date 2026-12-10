@@ -3113,3 +3113,12 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Hero + header: same bar, button text, text block geometry as site-full hero (six-courses film).
 - Text: 1,823 -> 1,688 words. Live HTTP 200, no console errors at 1440 and 390.
 - OPEN (unchanged): "Professional Certificate" in hero vs "Certificate in" on certificate card; standalone course card still in /site/ tuition; form not connected; teacher portraits illustrative.
+
+## 2026-12-10 14:36 IST — Bar-Ilan /site/ after the partner meeting: course details, glitch pass
+- Omri reported the page was called a mess in the meeting: glitches, unprofessional, courses opened to "2 lines", unapproved wording.
+- Repo lla-barilan-certificate, commit a281e80 on main (site/index.html, site/assets/css/lp7.css, site/assets/js/lp7.js, lp3.js guard). Snapshot tag snap-site-pre-courses-* pushed first. Rollback: git revert a281e80. site-full untouched.
+- Courses: tilted carousel replaced with a plain grid (6 courses + Stage 4). Each card shows the full proposal paragraph and opens a details window: description, topics, format, assessment, blog link. Stage 4 window: practice case, capstone portfolio contents, format, weighting, rubric. All text from materials/proposal_barilan_health360.txt.
+- Glitch pass: cookie notice is one slim bar and no longer overlaps the floater/WhatsApp; one button style; section spacing reduced; course card footage restored.
+- Live HTTP 200, no console errors, no sideways scroll at 1366 and 390.
+- FACT: the files contain NO lesson-by-lesson syllabus for the six certificate courses (materials/open_gaps.md item 3). The only syllabus file is the consumer LLA 18-session one, a different program. Lesson titles cannot go on the page until Bar-Ilan / Health 360 supply them or Omri approves drafted ones.
+- OPEN wording not in the proposal, needs Omri's yes/no: "Certificate in" (card) vs "Professional Certificate" (hero); "Refer"; tuition "On request" cards and their buttons; mockup label "Course 2 - Lesson 1 of 4"; article tag "Course 1 - Evidence appraisal"; "The Journal".
