@@ -3156,3 +3156,13 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Code compared (all chunks, 4 builds): SKIP_3DS / consent-verify request code identical in every build. Dec 1 build = logging hook only. Dec 3 = currency-conversion experiment (hosted page only), message-origin/redirect logging. Dec 7 = checkout-session, address/postcode components, agent tools.
 - Dec 1 evening sales (17:00-19:00) and Dec 2 (0 of 5) were both on v2.93.
 - Files: /tmp/awxv (builds, chunks, chmap.json).
+
+## Dec 10, 19:50–20:30 IL — "what is different since Dec 1": site diff, order lifetime, per-ad-set forms vs sales (reads + 3 unpaid test orders, nothing live changed)
+- No site, Meta, relay or CRM-setting change. Meta/relay/analytics calls held in the test browser. No card typed.
+- Site diff a0ea1f3 (Dec 1 14:36 IL) -> main de35402: 5 commits (Dec 5 dates, Dec 5 700 ms InitiateCheckout hold, Dec 7 $79 price guard, Dec 8 January dates, Dec 10 dates). Site code of the Dec 1 17:00/19:00 sales = site code of Dec 2 (0 sales).
+- Airwallex card-frame builds Nov 27 / Dec 3 / Dec 7 / Dec 10: reCAPTCHA / Tencent captcha / device-data code counts identical in all four.
+- Order lifetime, live site: test order 8106231 / 11721131 (example.org email) created 19:39:22 IL; /api/checkout/details returned the payment intent every minute to 19:48:58, then OrderId -1 / PaymentID -1 / no intent at 19:49:58 (10 min). Test order 8106284 / 11721166 (gitter.omri+qa-life-...@gmail.com, same name/phone) created 20:06:35 IL still returned its intent at 20:20+ (14+ min). So the 10-minute loss follows the invalid email, not every order. 8105395 (this morning, example.org) also returns -1.
+- Meta, read 20:21 IL, account attribution, forms (AddPaymentInfo) -> purchases. Nov 24–Dec 1: Hot 52673824399628 5->3, Adset 5 52669048300628 4->3, Adset_02 52668268711228 2->2, total 11->8. Dec 2–Dec 10: Hot 5->3, Adset 5 1->1, Adset_02 4->0, BF_Nov20-setup 52684098188828 7->1, total 17->5.
+- Activity log: Adset_02 budget $119 -> $139 (Dec 1 13:44) -> $159 (17:19) -> $198 (Dec 2 08:34) -> $237 (14:48) -> $189 (23:54); BF_Nov20-setup re-targeted + Men +50% rule Dec 1 20:10, budget $249 -> $288 Dec 2 08:34.
+- Production test orders to exclude (unpaid, "Test Donotcall"): 8106228, 8106231, 8106284.
+- Not shown by this: why buyers from Adset_02 and BF_Nov20-setup stop at the card form.
