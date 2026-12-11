@@ -3195,3 +3195,9 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Phone fold heights (screens): audience 1.57, method 1.63, Bar-Ilan 1.51, tuition 1.29, form 1.92; the rest ≤1.05. Not shortened: these are text and form folds, no owner decision yet.
 - Rollback: `git revert 8a335bd` / `git revert 0680a0b`; tags snap-site-pre-brandblue-*, snap-site-pre-phone-0926.
 - Open: owner asked for five hero options; only four exist.
+
+## Dec 11 09:35 IL - late-pay hang traced to the test machine's network, finding withdrawn
+- Repeat capture with response statuses (staging order 8101993, Chrome, 6m15s wait, throttling flags off): at Pay, headerless 502 (no server header) on o11y-demo.airwallex.com x4, on payment_consents/create (retried by the form, then 201) and on the 3DS wrapper document checkout-demo.airwallex.com/ (not retried -> blank window). Same URL fetched directly returns 200 with Google storage headers. Headerless 502 on two hosts at the same instant after 5+ min idle = idle connections dropped between the test machine and the internet, not an Airwallex response. Run 8101992 (same wait) stopped earlier still: no confirm sent.
+- CONCLUSION: the "Pay after 6+ min hangs" result from Dec 10 is a test-machine artifact (inference from the above, strong). It is NOT evidence about buyers. Withdrawn.
+- Observed, staging only, one run: at 09:15 IL Dec 11 the live date picker still listed 2026-12-09 and 2026-12-10; choosing 2026-12-10 on staging stayed on "Reserving your seat..." 45 s with no card form (order 8101991 not created/unknown). Default selection is Jan 10 2027. Not run on production.
+- Staging orders: 8101992, 8101993 (stuck, unpaid). Nothing live changed.
