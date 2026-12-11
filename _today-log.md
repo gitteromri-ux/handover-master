@@ -3201,3 +3201,14 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - CONCLUSION: the "Pay after 6+ min hangs" result from Dec 10 is a test-machine artifact (inference from the above, strong). It is NOT evidence about buyers. Withdrawn.
 - Observed, staging only, one run: at 09:15 IL Dec 11 the live date picker still listed 2026-12-09 and 2026-12-10; choosing 2026-12-10 on staging stayed on "Reserving your seat..." 45 s with no card form (order 8101991 not created/unknown). Default selection is Jan 10 2027. Not run on production.
 - Staging orders: 8101992, 8101993 (stuck, unpaid). Nothing live changed.
+
+## 2026-12-11 10:05 IST · Bar-Ilan site: teachers out, eTeacher Group in, navy lead plan, Hero 5, phone pass
+- Repo gitteromri-ux/lla-barilan-certificate, `site/` only. Live: https://gitteromri-ux.github.io/lla-barilan-certificate/site/
+- d03c34d: teachers fold and menu link removed; "About eTeacher Group" fold added in its place (after tuition), text and five figures copied from longevitylifeacademy.com "Powered by" block; lead pricing plan in deep navy with soft glow, larger type.
+- 48bcb29: Hero 5 (certificate on brand navy), switch labelled Hero 1–5 (`?hero=cert`); phone: Who it's for list swipes sideways.
+- 52c41d2: phone fixes from independent review (button arrows, film label position, eTeacher card height, footer tap targets).
+- Verified on the public link at 1440 and 390: HTTP 200, five hero buttons each switch the hero, no teachers fold, eTeacher fold present, 3 plans, prices $329 and $1,237.50 only, no console errors, no sideways page scroll.
+- Phone fold heights (screens): audience 1.12, method 1.63, Bar-Ilan 1.51, tuition 1.42, eTeacher 0.86, form 1.92; rest ≤1.05.
+- Not fixed from the review: WhatsApp button overlaps a form dropdown arrow on phone; small labels at 13px; inline text links under 44px.
+- Rollback: `git revert` 52c41d2 / 48bcb29 / d03c34d; tags snap-site-pre-eteacher-0946, snap-site-pre-hero5-0958.
+- Open: owner decisions on monthly price vs $329 weekly, "2 classes per week", gold accent lines, review bar removal before public launch.
