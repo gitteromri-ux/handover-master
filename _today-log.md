@@ -3166,3 +3166,10 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Activity log: Adset_02 budget $119 -> $139 (Dec 1 13:44) -> $159 (17:19) -> $198 (Dec 2 08:34) -> $237 (14:48) -> $189 (23:54); BF_Nov20-setup re-targeted + Men +50% rule Dec 1 20:10, budget $249 -> $288 Dec 2 08:34.
 - Production test orders to exclude (unpaid, "Test Donotcall"): 8106228, 8106231, 8106284.
 - Not shown by this: why buyers from Adset_02 and BF_Nov20-setup stop at the card form.
+
+## 2026-12-11 09:15 IST — Bar-Ilan pilot `/site/`: colour pass, price raise, pricing fold cut
+- Repo gitteromri-ux/lla-barilan-certificate, main. Commits: 3771cfc (10 Dec 19:09, colour per stage, tighter folds, one page margin, hero gradient; CSS only), eac8dc8 (price), 1fd4c6e (pricing fold). Snapshot tags taken before each. Rollback: `git revert 1fd4c6e eac8dc8` (and 3771cfc for the colour pass).
+- Price, by owner instruction 11 Dec 09:00: $330 a week and $1,237.50 a month (30 weeks x $330 = $9,900; 8 months x $1,237.50 = $9,900). Replaces $186 / $699. Shown in hero, tuition heading and card, FAQ "How much does it cost?", floater. Still not in any source document.
+- Pricing fold: "What you get" cut from 8 to 6 bullets; key numbers 6 courses / 30 teaching weeks / ~100 h; now visible on phone.
+- Open: owner asked for "2 classes per week". Proposal states 30 lessons of 90 minutes over 30 teaching weeks (60 academic hours), so the page says "one live 90-minute lesson a week (2 academic hours)". Needs owner confirmation.
+- Verified live 09:13 IST: page 200, no $186 or $699 left in served HTML, no console errors, no horizontal scroll at 1440 and 390.
