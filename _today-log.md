@@ -3212,3 +3212,12 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Not fixed from the review: WhatsApp button overlaps a form dropdown arrow on phone; small labels at 13px; inline text links under 44px.
 - Rollback: `git revert` 52c41d2 / 48bcb29 / d03c34d; tags snap-site-pre-eteacher-0946, snap-site-pre-hero5-0958.
 - Open: owner decisions on monthly price vs $329 weekly, "2 classes per week", gold accent lines, review bar removal before public launch.
+
+## 2026-12-11 10:32 IST · Bar-Ilan site: per-fold comment boxes (review only)
+- Repo gitteromri-ux/lla-barilan-certificate, commit **61502b1** on main (snapshot tag `snap-site-pre-comments-1024`). Rollback: `git revert 61502b1`.
+- Added `site/assets/js/review.js` + one script tag in `site/index.html`. A comment box under each of the 12 folds (hero, audience, learn, journey, method, insights, about, barilan, tuition, eteacher, register, faq), saved on device, "Final" tick, "Send my comments". Hidden with `?clean`. REMOVE before public launch.
+- Send route: Jotform form **263441975009057** "Bar-Ilan site, fold comments" (fields q2_q2_textbox0 folds, q3_q3_textarea1 comments, q4_q4_textbox2 page link), posted from the page; copy also stored in the old worker deck-comments.gitter-omri.workers.dev (deck `barilan-site`; that worker only stores, it does NOT email).
+- VERIFIED: public link HTTP 200, 12 boxes at 1440 and 390, no console errors, no sideways scroll; test sent from the public link arrived at gitter.omri@gmail.com 10:26 IST (earlier direct test 10:23).
+- Jotform workflow 263442208090451 added to also email gitter.omri@gita-agency.com (address ASSUMED from this log). NOT VERIFIED: that inbox is not readable from here.
+- NOT mine: commit **4c43040** (author gitteromri-ux, 10:23 IST, another session) changed the About eTeacher Group fold in `site/index.html` + `bi.css` (white ground, eyebrow kept, card 980x349 at 1440 / 354x717 at 390, measured live). I kept it and did not overwrite. My own exact-copy version (no eyebrow) is unpublished at /tmp/et (session-local). `/tmp/build/body.html` is now OUT OF SYNC with the live index.html for that fold: do not run assemble.py before syncing.
+- 3 delivery-test submissions sit in the form (marked "DELIVERY TEST").
