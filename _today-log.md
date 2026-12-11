@@ -3186,3 +3186,12 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Commit ecce64d on main (snapshot tag taken first; rollback `git revert ecce64d`). Files: `site/index.html`, `site/assets/css/bi.css`.
 - By owner instruction: three vertical plans side by side (full certification pathway, standalone enrichment course, employers and organizations), bullets visible; full pathway is the coloured lead plan; weekly price $329 (monthly stays $1,237.50 x 8 = $9,900; 30 x $329 = $9,870).
 - Verified live: page 200, three plans rendered, no $330/$186/$699 left, no console errors, no horizontal scroll at 1440 and 390.
+
+## 2026-12-11 09:30 IST · Bar-Ilan site: brand palette and phone sliders
+- Repo gitteromri-ux/lla-barilan-certificate, `site/` only. Live: https://gitteromri-ux.github.io/lla-barilan-certificate/site/
+- 0680a0b: orange, green, sand and blush removed; palette is navy, blues, light blue, silver, white. Lead pricing plan is brand blue. Gold accent lines and red live dots left as they were.
+- 8a335bd: phone (≤820px) pricing plans and six course cards swipe sideways; all swipe rows aligned to the page edge.
+- Verified on the public link: HTTP 200, 3 plans, $329, no orange backgrounds, no console errors, no sideways page scroll at 1440 and 390.
+- Phone fold heights (screens): audience 1.57, method 1.63, Bar-Ilan 1.51, tuition 1.29, form 1.92; the rest ≤1.05. Not shortened: these are text and form folds, no owner decision yet.
+- Rollback: `git revert 8a335bd` / `git revert 0680a0b`; tags snap-site-pre-brandblue-*, snap-site-pre-phone-0926.
+- Open: owner asked for five hero options; only four exist.
