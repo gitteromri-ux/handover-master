@@ -3181,3 +3181,8 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - NOT established: whether this happens on production with a real card, whether it existed Dec 1, whether the 502/503 are the sandbox throttling the test browser. Site code plays no part after Pay; checkout.html unchanged since Nov 30.
 - Staging orders created: 8101978, 8101981-8101983, 8101985, 8101987-8101989 (stuck), 8101972, 8101979, 8101980, 8101986, 8101990 (paid). Live test orders unpaid: 8106228, 8106231, 8106284.
 - Nothing live changed. Outputs in /tmp/d10 (xNow.out, xLate.out, thr_t*.out).
+
+## 2026-12-11 09:25 IST — Bar-Ilan pilot `/site/`: pricing fold back to three vertical plans
+- Commit ecce64d on main (snapshot tag taken first; rollback `git revert ecce64d`). Files: `site/index.html`, `site/assets/css/bi.css`.
+- By owner instruction: three vertical plans side by side (full certification pathway, standalone enrichment course, employers and organizations), bullets visible; full pathway is the coloured lead plan; weekly price $329 (monthly stays $1,237.50 x 8 = $9,900; 30 x $329 = $9,870).
+- Verified live: page 200, three plans rendered, no $330/$186/$699 left, no console errors, no horizontal scroll at 1440 and 390.
