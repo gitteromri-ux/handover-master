@@ -3173,3 +3173,11 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Pricing fold: "What you get" cut from 8 to 6 bullets; key numbers 6 courses / 30 teaching weeks / ~100 h; now visible on phone.
 - Open: owner asked for "2 classes per week". Proposal states 30 lessons of 90 minutes over 30 teaching weeks (60 academic hours), so the page says "one live 90-minute lesson a week (2 academic hours)". Needs owner confirmation.
 - Verified live 09:13 IST: page 200, no $186 or $699 left in served HTML, no console errors, no horizontal scroll at 1440 and 390.
+
+## Dec 10 21:55 IL (logged Dec 11 ~09:15 IL) - late-pay runs on staging, order-lifetime correction
+- CORRECTION to 20:30 entry: "order expiry follows the invalid email" is WRONG. Live test order 8106284 (valid gmail +qa address) also lost its form between 20:20 and 20:28. Pattern fits a clearing run at about :09/:29/:49 (inference). Not established for real buyers' orders or for Dec 1.
+- Device run 20:28 (iPhone Safari, FB in-app, Pixel 7): no form on any because the order had already cleared; device question not answered by it.
+- Staging late-pay (Airwallex sandbox, test card ending 0021), Chrome engine: Pay at 0 and 3 min paid (3 runs incl. xNow). Pay after 6, 7, 10, 15, 25 min hung (8 runs incl. headless-shell, full Chrome headless, headed, touched page, xLate): confirm returns 200 REQUIRES_CUSTOMER_ACTION/redirect_iframe, Airwallex 3DS wrapper frame attaches and requests its document, but never requests its scripts or the threeds start page; screen blank white; console shows 502 x6 and 503 x1 from that moment, none in the immediate run. Which URL returned 503 was not captured. Safari engine (WebKit) at 7 min paid (1 run).
+- NOT established: whether this happens on production with a real card, whether it existed Dec 1, whether the 502/503 are the sandbox throttling the test browser. Site code plays no part after Pay; checkout.html unchanged since Nov 30.
+- Staging orders created: 8101978, 8101981-8101983, 8101985, 8101987-8101989 (stuck), 8101972, 8101979, 8101980, 8101986, 8101990 (paid). Live test orders unpaid: 8106228, 8106231, 8106284.
+- Nothing live changed. Outputs in /tmp/d10 (xNow.out, xLate.out, thr_t*.out).
