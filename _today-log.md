@@ -3221,3 +3221,10 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Jotform workflow 263442208090451 added to also email gitter.omri@gita-agency.com (address ASSUMED from this log). NOT VERIFIED: that inbox is not readable from here.
 - NOT mine: commit **4c43040** (author gitteromri-ux, 10:23 IST, another session) changed the About eTeacher Group fold in `site/index.html` + `bi.css` (white ground, eyebrow kept, card 980x349 at 1440 / 354x717 at 390, measured live). I kept it and did not overwrite. My own exact-copy version (no eyebrow) is unpublished at /tmp/et (session-local). `/tmp/build/body.html` is now OUT OF SYNC with the live index.html for that fold: do not run assemble.py before syncing.
 - 3 delivery-test submissions sit in the form (marked "DELIVERY TEST").
+
+## 2026-12-11 10:40 IST · Bar-Ilan site: eTeacher Group fold, label removed
+- Repo gitteromri-ux/lla-barilan-certificate, commit **5845f0c** on main (snapshot tag `snap-site-pre-etlabel-1035`). Rollback: `git revert 5845f0c`.
+- Removed the "About eTeacher Group" eyebrow line above the card in `site/index.html` (one line). Fold is now the navy card alone on white.
+- VERIFIED on the public link: card 980x349 at 1440 and 354x717 at 390 (source card on longevitylifeacademy.com: 980x350 and 354x718), section background white, 12 comment boxes still present, no console errors, no sideways scroll.
+- Note: Pages build for 4c43040 (other session, 10:23) was cancelled; the white-ground fold first went live with the 61502b1 build (~10:26).
+- `/tmp/build/body.html` still out of sync with live index.html for this fold (session-local build source). Edit `site/index.html` directly or resync first.
