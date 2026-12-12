@@ -3235,3 +3235,9 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Production read 11 Dec 10:51 IL (unpaid "Test Donotcall", never paid, tracking held): December classes 170773 and 170774 both create an order and load the card form (6.2 s / 6.4 s). No change needed.
 - Test orders to exclude: production 8106684 (stid 11721621), 8106685 (11721622); staging 8102010, 8102012 (paid, test card), 8102016, 8102017 (paid in event comparison) and the 8102013–8102015 range from the same runs.
 - Go-live waits for the user's word "GO". Undo = revert the merge commit.
+
+## 2026-12-13 00:30 IL — 12 Dec per-order read (Meta pixel 1440305917310328 hourly stats, raw browser+server counts)
+- 01:00 hour: AddToCart 2, InitiateCheckout 2, AddPaymentInfo 2 (order 8107270). 03:00: AddToCart 2 only. 04:00: AddToCart 4, InitiateCheckout 2, no AddPaymentInfo (order 8107288). 08:00: ATC 2, IC 2, API 2 (8107296). 18:00: AddToCart 2 only. 21:00: ATC 2, IC 2, API 2 (8107442).
+- Whole day: Pay_Click 0, PayErr_* 0, Purchase 0. Pay_Click/PayErr are browser-only and missed order 8104544 on 9 Dec, so 0 = none recorded.
+- 7 visits reached the plan & date step, 4 pressed Continue; 3 stopped there (step where live Continue sits 136–288 px below the phone screen; fixed in release/checkout-dec11, not live).
+- Event meaning in code: AddToCart = step 1 done; InitiateCheckout = Continue on plan & date; AddPaymentInfo = first tap into card form; Pay_Click = Airwallex confirm button press.
