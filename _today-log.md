@@ -3228,3 +3228,10 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - VERIFIED on the public link: card 980x349 at 1440 and 354x717 at 390 (source card on longevitylifeacademy.com: 980x350 and 354x718), section background white, 12 comment boxes still present, no console errors, no sideways scroll.
 - Note: Pages build for 4c43040 (other session, 10:23) was cancelled; the white-ground fold first went live with the 61502b1 build (~10:26).
 - `/tmp/build/body.html` still out of sync with live index.html for this fold (session-local build source). Edit `site/index.html` directly or resync first.
+
+## 2026-12-13 00:20 IL — Release branch pushed for approval (NOT live)
+- Branch `release/checkout-dec11` pushed at a0ba2b6 (main de35402 untouched). 4 commits: month-tab tap selects a date (index.html), Continue pinned on phones in step 2 (index.html, layout only), paid-order message match (checkout.html, 1 line), plain message on bank refusal (checkout.html, 5 lines). Address-suffix change (stid/orderid) dropped: it altered the address sent with payment-page Meta events.
+- Final pass on final files, test checkout (staging CRM + Airwallex demo), tracking held, 11 Dec 10:52–10:57 IL: Android engine 390x664 paid test card 0021 in 6.0 s, reload "already paid"; iPhone engine with tab taps paid 9.8 s; card 0070 bank code screen + wrong code -> new message, card fields kept. Event list live file vs new file: 8 events each, identical including address.
+- Production read 11 Dec 10:51 IL (unpaid "Test Donotcall", never paid, tracking held): December classes 170773 and 170774 both create an order and load the card form (6.2 s / 6.4 s). No change needed.
+- Test orders to exclude: production 8106684 (stid 11721621), 8106685 (11721622); staging 8102010, 8102012 (paid, test card), 8102016, 8102017 (paid in event comparison) and the 8102013–8102015 range from the same runs.
+- Go-live waits for the user's word "GO". Undo = revert the merge commit.
