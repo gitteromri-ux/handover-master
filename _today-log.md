@@ -3241,3 +3241,11 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Whole day: Pay_Click 0, PayErr_* 0, Purchase 0. Pay_Click/PayErr are browser-only and missed order 8104544 on 9 Dec, so 0 = none recorded.
 - 7 visits reached the plan & date step, 4 pressed Continue; 3 stopped there (step where live Continue sits 136–288 px below the phone screen; fixed in release/checkout-dec11, not live).
 - Event meaning in code: AddToCart = step 1 done; InitiateCheckout = Continue on plan & date; AddPaymentInfo = first tap into card form; Pay_Click = Airwallex confirm button press.
+
+## 2026-12-13 00:45–00:55 IL — live payment page read as a phone buyer (3 unpaid production test orders, never paid, tracking held)
+- Production test orders to exclude ("Test Donotcall", unpaid): 8107469 (11722899), 8107470 (11722900), 8107471 (11722901).
+- VERIFIED on live, Android Chrome engine and iPhone Safari engine, 390x664, no touch at all: when the Airwallex card form loads it focuses the card-number field by itself; page jumps to the form (scrollY 454 / 206); checkout.html's blur listener then marks AddPaymentInfo as fired. So AddPaymentInfo = card form loaded, NOT a buyer tap. Card-number autofocus (`isAutoFocus`) is present in the Airwallex Nov 27 build too, so this is not new since Dec 1.
+- Live card form load: 7.9 s, 6.7 s, 8.4 s after Continue. Page already preconnects and loads the Airwallex SDK in parallel; remaining time is CRM order (≈2 s), details (≈2 s), Airwallex form (≈3 s).
+- iPhone engine first screen after the jump: "Subscribe with Apple Pay" and "Subscribe with G Pay" buttons, card-number field at the bottom edge; Proceed button 105–145 px below the screen after typing. Typing into card number, expiry, CVC works in both engines; Proceed enabled. "Subscribe" wallet button type for recurring mode is in the Nov 27 build too.
+- checkout.html differs from the Dec 1 build (a0ea1f3) by one line (script version tag).
+- 12 Dec orders re-read with this: 8107270, 8107296, 8107442 = card form loaded, nothing recorded after; 8107288 = order created, no card form load recorded. What each buyer did after the form loaded is not recorded anywhere on the site.
