@@ -3415,3 +3415,10 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Dec 2–13: reached checkout 32, paid 5, not paid 27. Facebook Feed 12→4 paid; Instagram Feed 11→1; Instagram Reels 6→0; Facebook Reels 3→0. iPhone 23→4; Android phone 7→1; iPad 2→0. Hot 12→2; BF 11→2; Ad set 2 7→0; Ad set 5 2→1; Ad set 4 0.
 - Nov 30–Dec 1: reached 6, paid 5.
 - In-app vs external browser: not recorded by Meta; relay cart capture off since Dec 2 17:34 IL, relay logs keep 1 hour.
+
+## 2026-12-13 18:00–18:15 IL — relay swap of 2 Dec re-checked (read only)
+- Live relay header now: x-lla-release client-ipv6-20261201 (dpl_AuJMhjBCNeMj3ze7BU6E8YsqHSeq, built 1 Dec 00:13 IL). Only 5 deployments exist on the project; none after 1 Dec 20:46 IL.
+- Pulled dpl_AuJMhj source from Vercel and diffed against the cart-capture source: only difference is lib/cart-capture.js + its wrapper in api/meta/capi.js (plus the unreleased match-keys lines in /tmp/relay). Nothing else was removed by the swap.
+- Site main: no commit between 1 Dec 14:36 IL (a0ea1f3) and 5 Dec 10:05 IL (6c1322a).
+- NOTE: /tmp/relay (staged match-keys patch) is built on the cart-capture source; releasing it as-is would also switch cart capture back on. Must be stated when "go live" is requested.
+- Meta device_platform, Nov 30–Dec 13: mobile_app reached checkout 37 / paid 10 (incl. the Dec 8 test); mobile_web 1 / 1. Every unpaid checkout came from inside the app.
