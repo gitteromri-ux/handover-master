@@ -3382,3 +3382,11 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - AC read: 8107270 contact has 4 unpaid Blueprint orders (Oct 16, Nov 13, Dec 9, Dec 11); 8107464 contact is an existing eTeacher customer (AC Member_Id differs from the order's student id).
 - Mistake logged: first 16-run matrix did not swap staged index.html (redirect not intercepted); found, corrected, 5 runs repeated with both files.
 - Production "Test Donotcall" orders created today (unpaid, exclude everywhere): 8107641, 8107643, 8107644, 8107645, 8107647-8107655, 8107657-8107659, 8107661-8107674 (8107642 possibly from a cancelled request). Tracking held in all runs (Meta + relay requests blocked).
+
+## 2026-12-13 16:10–16:40 IL — double-charge proof on staged pay step
+- Branch `fix/pay-step-final` now 1 commit further: guard so the new failed-load path never reloads / shows Try again once Pay was pressed or payment confirmed. main untouched (de35402).
+- STAGING (demo card, mock bank check, staged index.html + checkout.html swapped in, production order system blocked, tracking held): order 8107497 paid once -> reopen, reload x2, card library blocked, re-enroll same details same phone, link opened on another phone: all 6 show "already been paid. Do not pay again", no card form, no Proceed, no Try again, 0 new orders, 1 charge, CRM payment report sent once (202).
+- Order 8107498: reload in the middle of the bank check then pay -> 1 charge; first attempt abandoned (order system issued a new payment id on reload, old one never completed).
+- OPEN PATH (CRM behaviour, same on main and on Dec 1, not from this change): same person enrolling from scratch on a different phone/browser gets a NEW order (8107499) with a card form. Site cannot see the first order there.
+- Staging test orders to exclude: 8107496, 8107497, 8107498, 8107499 (Test Donotcall, qa.dbl.*@example.org).
+- Rigs: /tmp/d14/dbl.cjs, dbl2.cjs. Release word unchanged: "GO checkout".
