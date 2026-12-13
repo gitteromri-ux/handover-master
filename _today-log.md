@@ -3337,3 +3337,7 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Public test: 6 of 6 staging submits accepted (ES/EN/ut26, desktop + 390px). Receipts cdaeae56, 031bf1e9, b1add4b6, dc14381a, 385e6804, 6d2ddc7c.
 - Not done: production switch (needs go), Rosen subdomain DNS record (pixel allow list blocks pages.dev), nothing changed in Events Manager/GTM/Stape.
 - Vercel: project creation refused (403) after two reconnects; not used.
+
+## Dec 13 14:25 IL - owner asks for guarantee on match-key fix + "bleeding checkouts" (reads only)
+- Meta stats raw counts (browser+server): Dec 12 IC 8 / API 6 / Pay_Click 0 / Purchase 0. Dec 13 so far IC 4 / API 4 / Pay_Click 1 / PayErr_authentication_declined 1 / Purchase 0 (the 00:14 order 8107464).
+- Told owner: match-key fix touches only relay api/meta/capi.js (Meta payload) and one tracking line in index.html; CRM lead path (worker) and checkout/payment files not in the diff. Checkout fix remains staged on fix/deadline-at-pay-step, waiting for GO.
