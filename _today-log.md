@@ -3347,3 +3347,10 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Meta 13:00 IL hour: AddToCart 2, InitiateCheckout 2, AddPaymentInfo 2 (raw browser+server = one visitor), device mobile_iphone / iOS, url www home. No Pay_Click, no PayErr, no Purchase.
 - Live checkout.html: Clarity tag still has placeholder ID "PASTE_CLARITY_ID" -> no session recording exists for the payment page. What that buyer saw is recorded nowhere on the site side.
 - LIVE run 14:20 IL, iPhone Facebook-app profile (WebKit 390x664), existing unpaid test order 8107469, tracking held, made-up card: card form loaded, number/expiry/CVC typed, Proceed enabled, Pay -> consent 201, confirm 400 validation_error, on-page message in 1.0 s. Screenshot now1420_3.png.
+
+## 2026-12-13 14:27 IST — Rosen pages: pixel built into the page (own-address mode), still staging
+- Cloudflare Pages `rosen-hebrew-lp` redeployed (deployment 49c6908a); repo gitteromri-ux/rosen-hebrew-lp commit 9a183e8.
+- On addresses outside rosenhebrewschool.com the page loads Rosen pixel 761216232703948 directly (no Rosen tag manager / cookie banner), fires PageView + Lead with event IDs, and builds server twins at /api/event and /api/lead (inactive: no Conversions API token set).
+- Tests: public address 6 of 6 staging leads accepted (campaign 119042 / 118892 / 118000); simulated allowed address 6 of 6 PageView + Lead fired once each with matching IDs (requests captured and stopped, none sent to Meta).
+- Meta blocks the pixel on the public address: "761216232703948 is unavailable on this website due to its traffic permission settings". Nothing changed in Events Manager.
+- User rejected a .dev address. Open: normal domain (Rosen subdomain DNS record or purchased .com + allow-list entry), production switch, token.
