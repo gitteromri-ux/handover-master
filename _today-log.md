@@ -3463,3 +3463,11 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Pre-release check of merged tree d264c6a (= fix/pay-step-final de609c3 + the 1 line; diff vs de609c3 is that line only): 3 ad-link runs to card form (orders 8108051–8108053 production test), Continue on screen 3/3, card + Proceed on screen 3/3; 2 staging payments (8107506, 8107507): payment received screen, CRM payment report 202 x1 each, Purchase 1 browser + 1 server, id = order number, value 79.
 - 00:28 IL: main fb6c482 -> d264c6a (checkout version). Diff vs previous live: 2 files, checkout.html +55/-8, index.html +4/-2 (NOT 5 files as reported earlier; nov/*.js and november-zones.js are identical to main). Live index.html and checkout.html byte-identical to released files at 00:28:43 IL.
 - Relay unchanged since 13 Dec 16:40 IL (match-keys-20261213).
+
+## 2026-12-14 00:30–00:50 IL — LIVE verification after release d264c6a (reads + rig; rig stops all Meta/relay requests locally)
+- 14/14 live ad-link runs (all 6 live ads; FB app iPhone/Android, IG app iPhone/Android, Safari iPhone, Chrome iPhone, Chrome Android): $79, Continue on screen, card form, card field + Proceed on screen, CRM priced 79/4/169/755 with correct cid/adGroupID, no red message. Waits: ad click->page 0.7–0.9 s; Enroll->form 0.2–0.5 s; details->plan step 0.1–0.3 s; plan->pay page 1.2–1.7 s; pay page->card form 6.6–10.2 s.
+- Events per run: server copies 11/11 with click ID and browser ID, identity 3/3 on checkout events; browser/server pairs same ID 8/8 on in-app and Chrome Android runs. iPhone Safari/Chrome: pixel sends by POST that the rig cannot open in webkit; request count old files vs new files identical (11 vs 11).
+- Forced card-form failure on live (payment library blocked): 1 failed load -> page reloads itself -> card form on the same order (2/2, 12.2 s and 9.5 s); every load failed -> "The payment form did not load. You have not been charged." + Try again button, LoadErr event recorded.
+- Real traffic after 00:28:43 IL: 6 real POST /api/meta/capi, 6x200.
+- Production test orders (Test Donotcall) tonight: 8108049–8108053, 8108055–8108062, 8108064, 8108065, 8108067–8108072, 8108074–8108076. Staging: 8107506, 8107507.
+- Rig note: page error "document.body.innerText null" comes from the rig's own timer on the redirect stub, not from the site.
