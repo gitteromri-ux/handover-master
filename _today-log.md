@@ -3362,3 +3362,13 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - 8107464 (Dec 13 00:14 IL): details 500 "Order and student did not match" with the contact's Member_Id; not read. Its refusal is in Meta (PayErr_authentication_declined).
 - Side effect: each details read minted a fresh empty intent on the order (same as the buyer reopening the page): PaymentIDs now 64986568, 64985085, 64985184, 64985213, 64986059.
 - Clarity on live checkout.html = placeholder ID, no recordings. Worker logging off (per other session).
+
+## 2026-12-13 14:55 IST — Rosen School of Hebrew (eTeacher) — rosenhebrew.com live
+- Bought rosenhebrew.com (Cloudflare Registrar, $11.17/yr, card ending 9311, order f1c9aa80-d699-4952-a32d-8b4b8dfb6b3c, auto-renew on; user approved). Attached to Cloudflare Pages project `rosen-hebrew-lp` (account 55eb74f4002b7237e393bd6980a1676a). www not attached.
+- Pages project env `ROSEN_LEADS_ENV` switched staging -> production (product 2, brand 3). Latest deploy after this entry; repo gitteromri-ux/rosen-hebrew-lp.
+- Code: page now reads ad parameters that sit behind a raw `#` in ad links (campaign names ending `#119042` etc.); Ala Beyadi default campaign 119257.
+- Tests on https://rosenhebrew.com: 6 of 6 staging leads queued with real ad links (119042, 118892, 119257). ONE production test lead: "TEST Omri", gitter.omri+rosenlive1213@gmail.com, campaign 119257, queue message 841223ce-2406-4f97-8ddb-3435c9e95315, 14:50 IST. CRM-side record not confirmed (eTeacher).
+- Report pages (noindex): https://rosenhebrew.com/findings/ and https://rosenhebrew.com/proof/
+- Finding: real ad links of 119042/118892/118941/118907/119257 carry a raw `#` in cq_cmp; lead query loses fbclid and later parameters (6 of 6 on eTeacher live pages; 0 of 4 with %23). Leads do leave the page 10 of 10.
+- MISS: test events reached production pixel 761216232703948 on 13 Dec 13:00-14:00 IST: 9 Lead + 15 PageView from lpnew.rosenhebrewschool.com, 1 Lead from rosen-hebrew-lp.pages.dev. No Events Manager setting was changed.
+- Open with eTeacher: allow rosenhebrew.com on the pixel or point a rosenhebrewschool.com subdomain at the page; confirm ProductBrandID field name; CRM search for both test leads.
