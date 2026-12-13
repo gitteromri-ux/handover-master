@@ -3277,3 +3277,10 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Reproduced on LIVE files (staging CRM + Airwallex demo, production calls blocked): iPhone FB, Android FB, Android, desktop. Refusal card 0013 / 0070 -> message "You have failed to authenticate the payment..."; second attempt with good card in same form -> Payment received on every profile. No site bug in retry.
 - Branch fix/deadline-at-pay-step (68127f9, pushed, NOT live) = release/checkout-dec11 + plain refusal message ("Press Proceed to try again") + "Black Friday price ends in" countdown on plan step and payment page. Tested iPhone FB, iPhone SE, Android FB, desktop: refusal -> new message -> retry paid.
 - Publish still needs Omri's explicit GO. main = de35402 unchanged.
+
+## 13 Dec 2026, 04:00 IL — second-session report re-checked (nothing published)
+- Card-logo dead zone re-measured on LIVE files with the test processor account (2 logos, Visa + Mastercard, 28 px each): blocked 73 px on the right of the card-number box. Tappable: 320px 151/224, 360px 191/264, 390px 221/294, 412px 243/316. Taps at 20-70% give a cursor, 85% gives none, on Android 360, Android FB 412, iPhone SE 320, iPhone FB 390. The other run's 136 px on production = 4 logos (4x28 + 3x4 + 12). Production form not opened in this session (Ehud gate).
+- Card-box fix a78a439 re-measured: box 224->274 (320px), 264->314 (360px), 294->344 (390px) = +50 px.
+- Sardine loader (api.sardine.ai/assets/loader.min.js, 422,790 bytes) contains `class X{static{...}}` = class static block, Safari/iOS 16.4+ only -> SyntaxError below 16.4. Old-iOS engines not run in this session.
+- Branch fix/deadline-at-pay-step rebased on release a78a439 -> b30b042 (pushed, NOT live). Refusal card then good card on iPhone FB, Android 360, desktop: new message shown, retry paid (staging order 8102102 and two more).
+- main = de35402 unchanged. Publish needs Omri's GO.
