@@ -3306,3 +3306,11 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Findings: event_context sent without _fbp/_fbc/fbclid (consent_state null in US opt-out mode); data.matomoid null; mobile form ~1.7 screens down; pixel initialised twice. Dataset last 7 days (6-13 Dec): PageView 41,913, Lead 419 (203 browser / 204 server), Purchase 956 (912 server). lp.rosenhebrewschool.com: 35,847 PageViews -> 259 Leads (0.72%).
 - Open: Rosen CRM ProductID / brand / campaign IDs unknown; Ehud to confirm which lead fields the CRM uses for Meta sale feedback before any LPM bypass.
 - Evidence files: Perplexity workspace /home/user/workspace/rosen/ (api_reference.md, live_trace.md, meta_dataset.md).
+
+## 13 Dec 2026, 13:38 IL — Rosen LP clone repo created (not deployed) + Events Manager fix proposal
+- New private repo https://github.com/gitteromri-ux/rosen-hebrew-lp, first commit 4a0cb44: Rosen LP clone (lpid 15838), direct relay to the eTeacher Leads API, staging by default, ID guard.
+- Not deployed: Vercel project creation refused with 403 twice; waiting on the user to import the repo.
+- No live system touched. Staging-only test leads sent: gitter.omri+rosenstg1@gmail.com, gitter.omri+rosenstg2@gmail.com, gitter.omri+rosenstg3@gmail.com.
+- Two documents produced in Perplexity workspace rosen/deliverables: bug one-pager; Events Manager fix proposal (rosen_events_manager_fix_proposal.md).
+- Miss logged: first reported "page works" from the form test alone, without checking ID quality in Events Manager.
+- Rollback: delete the repo gitteromri-ux/rosen-hebrew-lp.
