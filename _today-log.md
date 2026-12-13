@@ -3423,3 +3423,9 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - NOTE: /tmp/relay (staged match-keys patch) is built on the cart-capture source; releasing it as-is would also switch cart capture back on. Must be stated when "go live" is requested.
 - Meta device_platform, Nov 30–Dec 13: mobile_app reached checkout 37 / paid 10 (incl. the Dec 8 test); mobile_web 1 / 1. Every unpaid checkout came from inside the app.
 - 16:20 IST — Rosen findings/proof corrected (deployment a40cc064): removed statements that eTeacher's lead system is working; cause of the iPhone gap stated as unknown; daily iPhone trend added. HTTP 200 on /, /findings/, /proof/. No eTeacher or Meta system touched.
+
+## 2026-12-13 18:05–18:25 IL — live ad settings compared, in-app split per ad set (read only)
+- 6 live ads in AS5, AS2 (2 ads), AS4, Hot, BF: all same link (longevitylifeacademy.pages.dev/ -> 302 to www.longevitylifeacademy.com, query string kept, incl. fbclid), same Facebook page 1179505785236150, same Instagram account 17841438669710264, same pixel 1440305917310328, same Apply Now button, same url tag template (only cid/adGroupID differ, as designed). No per-placement link.
+- Differences: placements (AS2 only one with Facebook Reels; AS5 Instagram = Reels only; AS4 Facebook Feed only; Hot/BF = FB Feed + IG Feed + IG Reels); AS5 women only + Advantage audience on + no engaged-view attribution; AS2 Ad17 and BF ad have Meta creative enhancements on; Hot/AS4 single video creative.
+- Dec 2–13 landed per link click: Facebook 90–106%, Instagram 81–108% -> Instagram tracking not lost. In-app: 30 of 31 checkouts from inside the app; Nov 30–Dec 1 100% inside the app incl. all 5 paid.
+- Dec 2–13 Reels: 10 checkouts, 0 paid (AS2 FB Reels 3, AS2 IG Reels 1, AS5 IG Reels 1, BF IG Reels 3... per Meta rows). Feed: 21 checkouts, 5 paid.
