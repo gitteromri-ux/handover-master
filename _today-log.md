@@ -3398,3 +3398,9 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Meta dataset quality read (live now): AddToCart / InitiateCheckout / AddPaymentInfo score 9.3, fbc 100%; PageView fbc 84.4%, ViewContent 85.1%.
 - Meta Dec 7–13 per ad set (LPV/ATC/IC/API/PUR): AS4 212/1/0/0/0; AS2 209/10/3/3/0; AS5 230/4/1/1/0; Hot 211/10/7/5/3; BF 206/14/8/8/2.
 - Waiting on owner word "GO checkout" (site) and "go live" (Meta match keys).
+
+## 2026-12-13 17:38–17:45 IL — miss + proof of the Meta leg
+- MISS: told the owner "nothing proves yet" that Purchase reaches Meta and pushed a test-event decision to him instead of getting proof first. Rule: get the proof from the system of record before replying.
+- Proof pulled: relay lla-ac-events production logs 12:56–13:35 UTC: 28 POST /api/meta/capi, 28 x 200 (relay returns 200 only when Meta's API answers OK), 0 x 502. Rig requests never reached the relay (stubbed).
+- Relay api/meta/capi.js: Purchase goes through the same branch and same POST to Meta as AddToCart / InitiateCheckout / AddPaymentInfo.
+- Staged diff main...fix/pay-step-final touches no event-sending code (only a flag beside Pay_Click and the new LoadErr event).
