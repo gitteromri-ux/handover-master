@@ -3292,3 +3292,9 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
   - Same outcome both ways. Card billing address sent empty (country US only) in both.
 - Airwallex docs (3-D Secure authentication page): 3DS on by default for every payment; risk score ranges for 3DS are set in the Airwallex web app; SKIP_3DS only after Airwallex enables it on the merchant account.
 - No site code change made. main = de35402.
+
+## 13 Dec 2026, 08:55 IL — owner: no Airwallex / eTeacher team exists; never route to them (nothing published)
+- Withdrawn: the paste text for the Airwallex account holder. Rule saved to memory.
+- Own-page route around the bank check: Apple Pay / Google Pay buttons already drawn by the form (CRM options). Apple Pay domain file live: /.well-known/apple-developer-merchantid-domain-association = 200, 9,122 bytes. Airwallex: Apple Pay skips 3-D Secure; Google Pay only when the card sits in the Android wallet (CRYPTOGRAM_3DS), PAN_ONLY still gets 3DS.
+- Branch fix/deadline-at-pay-step -> 45fbf70 (pushed, NOT live): refusal message now "Your bank did not confirm this payment, so you were not charged. If you see an Apple Pay or Google Pay button above, pay with it. Otherwise press Proceed to try again, or use another card." Tested iPhone FB + Android FB profiles: message shown, retry paid. No wallet payment run (needs a real phone and card).
+- Blueprint cart-only sheet read: Ready to call = 3 rows, all 2 Dec; Capture events tab returned 0 rows via API.
