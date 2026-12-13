@@ -3390,3 +3390,11 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - OPEN PATH (CRM behaviour, same on main and on Dec 1, not from this change): same person enrolling from scratch on a different phone/browser gets a NEW order (8107499) with a card form. Site cannot see the first order there.
 - Staging test orders to exclude: 8107496, 8107497, 8107498, 8107499 (Test Donotcall, qa.dbl.*@example.org).
 - Rigs: /tmp/d14/dbl.cjs, dbl2.cjs. Release word unchanged: "GO checkout".
+
+## 2026-12-13 17:17–17:45 IL — final checklist on staged branch fix/pay-step-final de609c3 (nothing live changed)
+- Rig /tmp/d14/final.cjs. Staged index.html + checkout.html swapped in; Meta library loaded, every event request to facebook.com and relay recorded and stopped locally; site test-device silencers switched off in rig only.
+- MODE=ads (production order system, no payment): 16/16 runs across Ad set 5, 2 (both ads), 4, Hot, BF x FB feed/reels, IG feed/reels x iPhone/Android: $79 shown, Continue on screen, card form 6.4–14.3 s, card + Proceed on screen, 16 digits typed, CRM got right cid/adGroupID/ad id/click id, CRM priced 79/4/169/755, browser+server pairs same id 8/8, click id on every event, no red message. Test orders 8107676–8107695 (prod, Test Donotcall, exclude).
+- MODE=pay (staging, test card + mock bank check): 5/5 ad sets paid 79 USD once, CRM payment report 202 x1, Purchase browser+server 1 each, same id = order id, value 79, click id 13/13. Staging orders 8107500–8107505.
+- Meta dataset quality read (live now): AddToCart / InitiateCheckout / AddPaymentInfo score 9.3, fbc 100%; PageView fbc 84.4%, ViewContent 85.1%.
+- Meta Dec 7–13 per ad set (LPV/ATC/IC/API/PUR): AS4 212/1/0/0/0; AS2 209/10/3/3/0; AS5 230/4/1/1/0; Hot 211/10/7/5/3; BF 206/14/8/8/2.
+- Waiting on owner word "GO checkout" (site) and "go live" (Meta match keys).
