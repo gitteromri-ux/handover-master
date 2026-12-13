@@ -3341,3 +3341,9 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 ## Dec 13 14:25 IL - owner asks for guarantee on match-key fix + "bleeding checkouts" (reads only)
 - Meta stats raw counts (browser+server): Dec 12 IC 8 / API 6 / Pay_Click 0 / Purchase 0. Dec 13 so far IC 4 / API 4 / Pay_Click 1 / PayErr_authentication_declined 1 / Purchase 0 (the 00:14 order 8107464).
 - Told owner: match-key fix touches only relay api/meta/capi.js (Meta payload) and one tracking line in index.html; CRM lead path (worker) and checkout/payment files not in the diff. Checkout fix remains staged on fix/deadline-at-pay-step, waiting for GO.
+
+## Dec 13 14:30 IL - order 8107639 (13:00 hour) + live iPhone run
+- Action plan stored: projects/ACTION-PLAN-FIX-2026-12-13.md.
+- Meta 13:00 IL hour: AddToCart 2, InitiateCheckout 2, AddPaymentInfo 2 (raw browser+server = one visitor), device mobile_iphone / iOS, url www home. No Pay_Click, no PayErr, no Purchase.
+- Live checkout.html: Clarity tag still has placeholder ID "PASTE_CLARITY_ID" -> no session recording exists for the payment page. What that buyer saw is recorded nowhere on the site side.
+- LIVE run 14:20 IL, iPhone Facebook-app profile (WebKit 390x664), existing unpaid test order 8107469, tracking held, made-up card: card form loaded, number/expiry/CVC typed, Proceed enabled, Pay -> consent 201, confirm 400 validation_error, on-page message in 1.0 s. Screenshot now1420_3.png.
