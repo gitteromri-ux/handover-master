@@ -3284,3 +3284,11 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Sardine loader (api.sardine.ai/assets/loader.min.js, 422,790 bytes) contains `class X{static{...}}` = class static block, Safari/iOS 16.4+ only -> SyntaxError below 16.4. Old-iOS engines not run in this session.
 - Branch fix/deadline-at-pay-step rebased on release a78a439 -> b30b042 (pushed, NOT live). Refusal card then good card on iPhone FB, Android 360, desktop: new message shown, retry paid (staging order 8102102 and two more).
 - main = de35402 unchanged. Publish needs Omri's GO.
+
+## 13 Dec 2026, 04:25 IL — bank check: last site-side lever tested (nothing published)
+- Request bodies captured on LIVE files, test processor (eTeacher Demo PA), desktop, not-enrolled test card 4012000300000013:
+  - A = live code: payment_consents/create carries three_ds_action SKIP_3DS -> 201, flag not echoed; confirm carries payment_consent_id, payment_method_options.card = {} -> 400 authentication_declined.
+  - B = same request shape as IIBS (CRM payment_consent passed unchanged, no skip; local copy /home/user/workspace/varB, not pushed): confirm carries payment_consent {merchant, unscheduled} -> 400 authentication_declined.
+  - Same outcome both ways. Card billing address sent empty (country US only) in both.
+- Airwallex docs (3-D Secure authentication page): 3DS on by default for every payment; risk score ranges for 3DS are set in the Airwallex web app; SKIP_3DS only after Airwallex enables it on the merchant account.
+- No site code change made. main = de35402.
