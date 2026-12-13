@@ -3404,3 +3404,9 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Proof pulled: relay lla-ac-events production logs 12:56–13:35 UTC: 28 POST /api/meta/capi, 28 x 200 (relay returns 200 only when Meta's API answers OK), 0 x 502. Rig requests never reached the relay (stubbed).
 - Relay api/meta/capi.js: Purchase goes through the same branch and same POST to Meta as AddToCart / InitiateCheckout / AddPaymentInfo.
 - Staged diff main...fix/pay-step-final touches no event-sending code (only a flag beside Pay_Click and the new LoadErr event).
+
+## 2026-12-13 16:10 IST — Rosen (rosenhebrew.com) findings/proof refresh
+- Cloudflare Pages `rosen-hebrew-lp` deployment cc015363: /findings/ and /proof/ rewritten with verified items only (iPhone device split on pixel 761216232703948: 7d iPhone 30,108 PV / 66 Lead, Android 4,067 / 216, desktop 4,661 / 145; 28d iPhone 113,216 / 361). HTTP 200 on /, /findings/, /proof/, ES and EN pages; desktop + 390px screenshots in rosen/ut26/shots_final.
+- Read-only toward eTeacher and Meta: dataset statistics read only; no events sent, no Events Manager change, no leads sent.
+- Own-page phone check (Chrome + iPhone engine, lead send answered locally): CTA tap reaches the button 4/4, redirect held 3.5 s 4/4.
+- Waiting on eTeacher: add rosenhebrew.com to pixel allowed addresses.
