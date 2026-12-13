@@ -3270,3 +3270,10 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Rig note: at 320px the home page sets its own layout width to 390 (scale 0.82); real finger taps on name/email/phone work (iPhone engine). Playwright's locator.tap fails there (tool artifact).
 - Staging test orders to exclude: 8102063, 8102064 (paid with test card). Release branch now 5 commits: 7c83fb4, 9df21be, 468b6c0, a0ba2b6, a78a439. Waiting for owner's GO.
 - Shared: "Card box on a phone: live today vs new" (card_box_phone_before_after.png).
+## 13 Dec 2026, 03:10 IL — checkout investigation, deep pass (nothing published)
+- Order 8107464 (BF ad set, Sun 13 Dec 00:14 IL): pixel 1440305917310328 hour 00:00 shows Pay_Click 1, PayErr_authentication_declined 1, Purchase 0. Buyer pressed Pay; bank verification (3-D Secure) refused; one attempt, no retry.
+- 12 Dec: 4 checkouts started, 3 card forms loaded (01:00, 08:00, 21:00 IL), 0 Pay presses, 0 errors recorded.
+- Since 2 Dec: 8 recorded Pay presses = 6 paid, 2 bank-verification refusals (2 Dec 17:00, 13 Dec 00:00), 0 other errors. 19 Nov-1 Dec: 13 presses, 5 errors (3 issuer, 1 validation, 1 bank verification).
+- Reproduced on LIVE files (staging CRM + Airwallex demo, production calls blocked): iPhone FB, Android FB, Android, desktop. Refusal card 0013 / 0070 -> message "You have failed to authenticate the payment..."; second attempt with good card in same form -> Payment received on every profile. No site bug in retry.
+- Branch fix/deadline-at-pay-step (68127f9, pushed, NOT live) = release/checkout-dec11 + plain refusal message ("Press Proceed to try again") + "Black Friday price ends in" countdown on plan step and payment page. Tested iPhone FB, iPhone SE, Android FB, desktop: refusal -> new message -> retry paid.
+- Publish still needs Omri's explicit GO. main = de35402 unchanged.
