@@ -3321,3 +3321,12 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - fbc: ad link longevitylifeacademy.pages.dev -> 302 -> www keeps fbclid (tested with a dummy id via curl, no page loaded, no events). All 7 active ads link to the pages.dev host. Code (lla-page-meta.js fbc()) reads URL fbclid, _fbc cookie, localStorage. Source of the missing 16% not measured.
 - Purchase grade absent: last Purchase reached Meta Dec 11 04:00-05:00 IL (1 server + 1 browser); Meta scores on the last 48 hours of events (Meta Business Help 765081237991954). Server Purchase events per day since Nov 29: 11/29 1, 11/30 1, 12/1 5, 12/3 1, 12/4 1, 12/5 1, 12/7 2, 12/8 1, 12/9 2, 12/11 1.
 - Earlier answer today ("email is the only lever") was wrong; corrected to user. Fix offered (city/zip on relay, external_id + server copy on click events), not staged, waiting for his word.
+
+## Dec 13 14:40 IL - Meta match-key fix STAGED, nothing live
+- Reads (Meta stats, last 48 h): Purchase 0 events (last one Dec 11 04:00-05:00 IL) -> no grade, Meta scores on last 48 h. Pay_Click 1 event, BROWSER only -> no grade. Cause found in relay source (production dpl_4U8BULdGm8ZBwzAQmbuWKqDBredu, Dec 1): checkout.html LLA_META.track posts Pay_Click to the relay, relay EVENTS list lacks it and answers 400 unknown_event. Clicked_on_Enroll_Pricing: 1 server event in 48 h, so its 6.7 is one visitor.
+- Relay never sends ct/zp; country and st already come from x-vercel-ip-country / -region headers.
+- STAGED relay change (projects/meta-match-keys-20261213/relay.patch + capi.js.patched): add ct from x-vercel-ip-city, zp from x-vercel-ip-postal-code (US first 5 digits), add Pay_Click to EVENTS, RELEASE match-keys-20261213. Offline run with Meta call stubbed (nothing sent): US, GB, no-geo, malformed-geo, Pay_Click 200, unknown 400, Purchase keys intact. NOT deployed. Julie module and pages.dev golden module untouched.
+- STAGED site change: branch fix/meta-match-keys fb6c482 (1 line, index.html click events fall back to window.__llaXid when localStorage read is empty). main de35402 untouched.
+- Not built: Meta Parameter Builder for click ID (see Dec 7 13:02 entry) - rewrites how _fbc is stored, kept out of this change.
+- Caveat told to owner: city/zip come from IP lookup and are approximate; grade gain not measured until live traffic.
+- Found local branch release/checkout-dec11 (a78a439, a0ba2b6, 468b6c0) in /tmp/lon-cartcheck; not on main.

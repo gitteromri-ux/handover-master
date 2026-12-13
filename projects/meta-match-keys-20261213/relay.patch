@@ -1,0 +1,38 @@
+diff --git a/api/meta/capi.js b/api/meta/capi.js
+index e478ea5..5769e6c 100644
+--- a/api/meta/capi.js
++++ b/api/meta/capi.js
+@@ -17,7 +17,7 @@ const blueprintGolden = require('../../lib/blueprint-golden-capi');
+ const julieCapi = require('../../lib/julie-capi');
+ const clientIp = require('../../lib/client-ip');
+ const cartCapture = require('../../lib/cart-capture');
+-const RELEASE = 'cart-capture-20261201';
++const RELEASE = 'match-keys-20261213';
+ 
+ const ORIGINS = [
+   'https://www.longevitylifeacademy.com',
+@@ -33,6 +33,7 @@ const EVENTS = [
+   'Clicked_on_curriculum', 'Clicked_on_Enroll',
+   'Enroll_CTA_Click', 'Clicked_on_Enroll_Pricing',
+   'About_Us', 'Visited_one_of_the_six_pillars',
++  'Pay_Click', /* 2026-12-13: checkout already posts it; it was refused here, so Meta had no server copy to grade */
+ ];
+ 
+ function sha256(v) {
+@@ -130,6 +131,16 @@ const relay = async (req, res) => {
+     const regionCode = String(req.headers['x-vercel-ip-country-region'] || '').trim().toLowerCase();
+     if (regionCode) userData.st = [sha256(regionCode)];
+   }
++  /* 2026-12-13: city and zip from the same request-geo headers that already supply
++   * country and state. Meta format: city lowercase letters only; US zip first 5 digits,
++   * other countries lowercase without spaces or dashes. Absent or malformed -> not sent. */
++  let geoCity = '';
++  try { geoCity = decodeURIComponent(String(req.headers['x-vercel-ip-city'] || '')); } catch (_) { geoCity = ''; }
++  geoCity = geoCity.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, '');
++  if (geoCity.length >= 2) userData.ct = [sha256(geoCity)];
++  let geoZip = String(req.headers['x-vercel-ip-postal-code'] || '').trim().toLowerCase().replace(/[\s-]/g, '');
++  if (country === 'us') geoZip = /^\d{5}/.test(geoZip) ? geoZip.slice(0, 5) : '';
++  if (/^[a-z0-9]{3,10}$/.test(geoZip)) userData.zp = [sha256(geoZip)];
+   const xid = String(b.external_id || '').trim();
+   if (xid) userData.external_id = [sha256(xid)];
+   /* Preserve valid browser IDs; compare fbc against the original URL click ID
