@@ -3422,3 +3422,4 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Site main: no commit between 1 Dec 14:36 IL (a0ea1f3) and 5 Dec 10:05 IL (6c1322a).
 - NOTE: /tmp/relay (staged match-keys patch) is built on the cart-capture source; releasing it as-is would also switch cart capture back on. Must be stated when "go live" is requested.
 - Meta device_platform, Nov 30–Dec 13: mobile_app reached checkout 37 / paid 10 (incl. the Dec 8 test); mobile_web 1 / 1. Every unpaid checkout came from inside the app.
+- 16:20 IST — Rosen findings/proof corrected (deployment a40cc064): removed statements that eTeacher's lead system is working; cause of the iPhone gap stated as unknown; daily iPhone trend added. HTTP 200 on /, /findings/, /proof/. No eTeacher or Meta system touched.
