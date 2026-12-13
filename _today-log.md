@@ -3410,3 +3410,8 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Read-only toward eTeacher and Meta: dataset statistics read only; no events sent, no Events Manager change, no leads sent.
 - Own-page phone check (Chrome + iPhone engine, lead send answered locally): CTA tap reaches the button 4/4, redirect held 3.5 s 4/4.
 - Waiting on eTeacher: add rosenhebrew.com to pixel allowed addresses.
+## 2026-12-13 17:51–18:05 IL — failed checkouts by day / placement / device (read only)
+- Source: Meta insights level=ad, daily, breakdowns publisher_platform+platform_position+impression_device, Nov 30–Dec 13, 7d click + 1d view. Rows saved /tmp/bd_rows.json. One purchase removed (Dec 8, Hot, Instagram Feed, iPhone: purchase with no payment-info event = the Dec 8 test Purchase, ASSUMED).
+- Dec 2–13: reached checkout 32, paid 5, not paid 27. Facebook Feed 12→4 paid; Instagram Feed 11→1; Instagram Reels 6→0; Facebook Reels 3→0. iPhone 23→4; Android phone 7→1; iPad 2→0. Hot 12→2; BF 11→2; Ad set 2 7→0; Ad set 5 2→1; Ad set 4 0.
+- Nov 30–Dec 1: reached 6, paid 5.
+- In-app vs external browser: not recorded by Meta; relay cart capture off since Dec 2 17:34 IL, relay logs keep 1 hour.
