@@ -3314,3 +3314,10 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Two documents produced in Perplexity workspace rosen/deliverables: bug one-pager; Events Manager fix proposal (rosen_events_manager_fix_proposal.md).
 - Miss logged: first reported "page works" from the form test alone, without checking ID quality in Events Manager.
 - Rollback: delete the repo gitteromri-ux/rosen-hebrew-lp.
+
+## Dec 13 14:05 IL - Events Manager grades read (dataset 1440305917310328), nothing changed
+- Grades (Meta dataset quality read 13:55): InitiateCheckout/AddToCart/AddPaymentInfo 9.3; Enroll_CTA_Click 7.4; Clicked_on_Enroll 7.0; Clicked_on_curriculum 7.0; PageView 6.8; ViewContent 6.8; Clicked_on_Enroll_Pricing 6.7. Purchase and Pay_Click: no grade.
+- Gaps found: city (ct) and zip (zp) sent on 0% of all events; external_id missing on Clicked_on_Enroll_Pricing 100%, Clicked_on_curriculum 33%, Clicked_on_Enroll 21%, Enroll_CTA_Click 17%; Clicked_on_Enroll_Pricing is browser-only (index.html ~16626 trackCustom, no fireServer); fbc on PageView/ViewContent 83.8%, 100% on click events.
+- fbc: ad link longevitylifeacademy.pages.dev -> 302 -> www keeps fbclid (tested with a dummy id via curl, no page loaded, no events). All 7 active ads link to the pages.dev host. Code (lla-page-meta.js fbc()) reads URL fbclid, _fbc cookie, localStorage. Source of the missing 16% not measured.
+- Purchase grade absent: last Purchase reached Meta Dec 11 04:00-05:00 IL (1 server + 1 browser); Meta scores on the last 48 hours of events (Meta Business Help 765081237991954). Server Purchase events per day since Nov 29: 11/29 1, 11/30 1, 12/1 5, 12/3 1, 12/4 1, 12/5 1, 12/7 2, 12/8 1, 12/9 2, 12/11 1.
+- Earlier answer today ("email is the only lever") was wrong; corrected to user. Fix offered (city/zip on relay, external_id + server copy on click events), not staged, waiting for his word.
