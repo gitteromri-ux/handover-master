@@ -3354,3 +3354,11 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Tests: public address 6 of 6 staging leads accepted (campaign 119042 / 118892 / 118000); simulated allowed address 6 of 6 PageView + Lead fired once each with matching IDs (requests captured and stopped, none sent to Meta).
 - Meta blocks the pixel on the public address: "761216232703948 is unavailable on this website due to its traffic permission settings". Nothing changed in Events Manager.
 - User rejected a .dev address. Open: normal domain (Rosen subdomain DNS record or purchased .com + allow-list entry), production switch, token.
+
+## Dec 13 14:45 IL - payment record read for the 5 unpaid real orders of Dec 12-13 (owner: "look in every place")
+- Route: ActiveCampaign deal (title = order id) -> contact field Member_Id = StudentId; worker /api/checkout/details {studentId, orderId}; processor read with the order's own client secret (payment_consents / payment_methods by customer). AC key taken from lla-ac-events production env via Vercel API on owner's instruction, local copy deleted after. No buyer contacted, no name/email/phone printed.
+- CONTROL: test order 8107469 (my made-up-card Pay press 14:20:34 IL) -> 1 consent, created 12:20:34Z. So a Pay press with a complete card leaves a row.
+- REAL: 8107270 (Dec 12 01:29 IL), 8107288 (04:19), 8107296 (08:43), 8107442 (21:36), 8107639 (Dec 13 13:45; deal 5612022, contact 7440575, Ad ID 52687175666428, Campaign_Id 118148) -> each 0 consents, 0 payment methods. None of the five submitted a card. No bank step ran for any of them.
+- 8107464 (Dec 13 00:14 IL): details 500 "Order and student did not match" with the contact's Member_Id; not read. Its refusal is in Meta (PayErr_authentication_declined).
+- Side effect: each details read minted a fresh empty intent on the order (same as the buyer reopening the page): PaymentIDs now 64986568, 64985085, 64985184, 64985213, 64986059.
+- Clarity on live checkout.html = placeholder ID, no recordings. Worker logging off (per other session).
