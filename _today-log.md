@@ -3330,3 +3330,10 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Not built: Meta Parameter Builder for click ID (see Dec 7 13:02 entry) - rewrites how _fbc is stored, kept out of this change.
 - Caveat told to owner: city/zip come from IP lookup and are approximate; grade gain not measured until live traffic.
 - Found local branch release/checkout-dec11 (a78a439, a0ba2b6, 468b6c0) in /tmp/lon-cartcheck; not on main.
+
+## 2026-12-13 14:08 IST — Rosen School of Hebrew: rebuilt pages published (staging mode)
+- Published to Cloudflare Pages project `rosen-hebrew-lp` (new project, LLA projects untouched): https://rosen-hebrew-lp.pages.dev — deployment bd32fc90. Repo gitteromri-ux/rosen-hebrew-lp commit 643eef7.
+- Pages: lp-q76s (ES, default campaign 119042), lp-lqh1 (EN, 118892), lp-ut26. Relay `/api/lead` env=staging, ProductID 2, brand 3. No production lead sent from the new pages.
+- Public test: 6 of 6 staging submits accepted (ES/EN/ut26, desktop + 390px). Receipts cdaeae56, 031bf1e9, b1add4b6, dc14381a, 385e6804, 6d2ddc7c.
+- Not done: production switch (needs go), Rosen subdomain DNS record (pixel allow list blocks pages.dev), nothing changed in Events Manager/GTM/Stape.
+- Vercel: project creation refused (403) after two reconnects; not used.
