@@ -3515,3 +3515,4 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - 10:13 IL follow-up: French Atelier v2 ad account also stops at 05:59 IL -> Meta-side. Meta outage began 03:50 UTC (05:50 IL) per status page reports; worldwide FB/IG/WhatsApp outage (Reuters, CNN). Events server log 09:13-10:13 IL: zero visitors.
 - Site counts (pixel, halved): Dec13 00:00-14:59 139 visits/9 Enroll/6 carts; Dec13 15:00-Dec14 00:59 149/3/0; Dec14 01:00 hour 35/2/1; Dec14 02:00-05:59 108/2/0. Cart fires on details Continue (before date screen). Live index.html md5 = c0b8a74.
 - Learning answer: No - every way of accepting the creative recommendation puts an ad set into learning from zero (duplicate = new ad set; new ad or creative change in Hot = Hot restarts).
+- 10:20 IL: Meta billing balance, 5 ad set budget counters and report all at $531.47 (05:59 figure) -> no charge for 06:00-10:20. Events server 09:20-10:20: zero visitors. Meta record still ends 05:59.
