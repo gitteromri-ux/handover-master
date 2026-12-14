@@ -3487,3 +3487,11 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Tested and rejected: pre-loading Airwallex's files in a hidden frame while the order is prepared. iPhone 9.5 -> 8.8 s, Android 9.7 -> 6.9 s (1 run each), but the hidden frame opens a second Airwallex fraud-check session (reCAPTCHA, Sardine) with no order behind it. Not shipped.
 - Measured on live with the existing card-first switch (`lla_fast`, on the live site since Nov 26, off for all buyers; does NOT create the CRM order sooner): iPhone FB app card field 1.1 s, Pay $79.00 button ready 4.7 s (order 8108112); Android FB app 0.5 s / 3.4 s (order 8108113). Omri forbade creating the CRM order sooner (01:52 IL) — card-first respects that. Switching it on for all buyers needs his word; no production payment has gone through it.
 - Meta hourly (dataset 1440305917310328): Dec 13 19:00 -> Dec 14 01:00 IL: 0 carts; 01:00-02:00 IL: Enroll 2, AddToCart 1, InitiateCheckout 1, AddPaymentInfo 1 (first real visitor at the card form on the new pay page; no Purchase). Evening windows Dec 5-12: 0-2 carts each (Dec 9: 0).
+
+## 2026-12-14 02:35 IL — Card-first paid test on STAGING after Omri's word "Fast" (nothing switched on)
+- Switch `lla_fast` set only in the test browser; live buyers unchanged; no file changed.
+- Android (Facebook app): 1/1 paid through the card-first field — mock bank check passed, CRM report 202 x1, Purchase 1 browser + 1 server, ID = order 8107511, value 79.
+- iPhone (Facebook / Instagram app): 1 of 3 paid (order 8107512, charged 79 USD, CRM 202 x1, Purchase 1+1). 2 of 3 hung on "Confirming tuition / Confirming your schedule" for 30 s with no order created and Pay button never enabled. Cause not established (card-first on iPhone, or the test's staging hand-off); on live production iPhone the one timing run got an order and Pay button at 4.7 s (order 8108112).
+- Decision: card-first stays OFF. Not to be switched on while iPhone hangs 2/3.
+- Omri asked about PST on the date cards: pre-existing, not changed tonight. Phones: EST line 13.5px bold, PST line 15px grey (PST is larger). No change made.
+- Staging test orders: 8107510, 8107511, 8107512.
