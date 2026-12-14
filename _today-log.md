@@ -3512,3 +3512,6 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Account active, no cap; 2 campaigns, 5 ad sets, 6 ads ACTIVE; no account activity since Dec 13 14:43 IL.
 - Live ad-link pass 09:56-10:01 IL (final4.cjs, Meta blocked locally): 6/6 Enroll -> details -> 5 dates one screen -> order -> card form. Test orders to exclude: production 8108227-8108232 (Test Donotcall, unpaid).
 - Learning: Opportunity-score item on selected ad set (Hot 52673824399628 by name/elimination). Meta: new ad in an ad set = significant edit (restarts that ad set); new ad set does not restart others.
+- 10:13 IL follow-up: French Atelier v2 ad account also stops at 05:59 IL -> Meta-side. Meta outage began 03:50 UTC (05:50 IL) per status page reports; worldwide FB/IG/WhatsApp outage (Reuters, CNN). Events server log 09:13-10:13 IL: zero visitors.
+- Site counts (pixel, halved): Dec13 00:00-14:59 139 visits/9 Enroll/6 carts; Dec13 15:00-Dec14 00:59 149/3/0; Dec14 01:00 hour 35/2/1; Dec14 02:00-05:59 108/2/0. Cart fires on details Continue (before date screen). Live index.html md5 = c0b8a74.
+- Learning answer: No - every way of accepting the creative recommendation puts an ad set into learning from zero (duplicate = new ad set; new ad or creative change in Hot = Hot restarts).
