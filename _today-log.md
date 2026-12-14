@@ -3504,3 +3504,11 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Production order system, fast field, no payment: iPhone 11/11 order + Pay $79.00 (8108118-8108122, 8108130-8108134, 8108137), Pay ready <= 4.2 s vs 9.5 s today; Android 8108138, 8108139; desktop 8108136; Safari 8108140 (Apple Pay + Google Pay buttons drawn under Pay; Chrome Android Google Pay; in-app none). All Test Donotcall.
 - Staged, NOT live: branch feat/card-first-on 7c13a74 = main c0b8a74 + checkout.html 3 lines (fast field default on, ?fast=0 turns off). Live checkout.html md5 = main (da802f35...). Word to release: "go fast card".
 - Unpaid staging calibration orders: 8107522-8107527. Rigs: /tmp/d14/final8.cjs, final9.cjs (HANDDELAY, HOLD, order_request trace), final10.cjs (NOLS, CARD, SETTLE, desk).
+
+## Dec 14 ~10:10 IL - zero carts overnight + learning question (read-only, nothing changed)
+- Meta records for today (spend, impressions, clicks, pixel events, ad set remaining budget) end at 05:59 IL; total $531.21, 123 landing page views, 1 cart (BF, 01:00 hour). 02:00-05:59: 80 landing page views, 2 Enroll clicks (02:00 hour), 0 carts.
+- Meta status feed: Ads Reporting outage (restored notice 08:55 IL), Ads Creation and Editing outage (restored 09:20 IL); Ads Delivery "No known issues".
+- Events server (Vercel lla-ac-events) request log: zero visitor events 09:05-10:10 IL (only my 3 probes: 2 GET 405, 1 POST 400, none forwarded to Meta).
+- Account active, no cap; 2 campaigns, 5 ad sets, 6 ads ACTIVE; no account activity since Dec 13 14:43 IL.
+- Live ad-link pass 09:56-10:01 IL (final4.cjs, Meta blocked locally): 6/6 Enroll -> details -> 5 dates one screen -> order -> card form. Test orders to exclude: production 8108227-8108232 (Test Donotcall, unpaid).
+- Learning: Opportunity-score item on selected ad set (Hot 52673824399628 by name/elimination). Meta: new ad in an ad set = significant edit (restarts that ad set); new ad set does not restart others.
