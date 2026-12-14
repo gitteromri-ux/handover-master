@@ -3525,3 +3525,11 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Cloudflare (read in Omri's Comet, worker eteacher-leads-proxy, version ab5730b1 deployed 29 days ago), last 24 h: 508 invocations, 0 errors; subrequests production CRM 144 x 2xx, staging 170 x 2xx + 15 x 5xx. No bindings. Workers Observability disabled -> no per-request log exists. Nothing enabled or changed.
 - Production test orders (Test Donotcall, unpaid) listed in this log since Dec 14 00:20: 61.
 - Thread bb933e67 is private to another account; not readable from gitter.omri@gita-agency.com.
+
+## Dec 14 2026, 20:10-20:20 IL - where the funnel broke: ad set split (Meta reads only, nothing changed)
+- Meta reporting caught up: Dec 14 spend $1,103.11, 12,406 impressions (was $531.72 at 16:12 IL). Delivery resumed.
+- Site record (pixel, halved): Dec 13 00:00-14:59 = 139 visits / 9 Enroll / 6 carts. Dec 13 15:00 -> Dec 14 18:59 = 403 visits / 9 Enroll / 1 cart. Live site unchanged at Dec 13 15:00 (main de35402 until Dec 14 00:20).
+- Account activity: Adset 4 switched ON Dec 13 13:55 IL (+ budget raises on Hot, A5, A4); first A4 delivery in the 15:00 hour. Dec 11-14: 19 ad set budget edits, 7 status edits, 1 targeting edit (A4, Dec 11), 1 value-rule edit. Dec 14 19:45 IL owner paused A4, 19:47 cut A5 257.95 -> 213.95.
+- Dec 12-14 by ad set (spend / landing page views / carts / card forms): BF 1,237.65 / 135 / 4 / 3; Hot 1,168.44 / 104 / 3 / 1; A5 865.15 / 119 / 5 / 1; A2 604.40 / 87 / 2 / 1; A4 307.93 / 124 / 0 / 0.
+- CPM Dec 13 -> Dec 14: Hot 527 -> 327; BF 279 -> 158; A5 334 -> 79; A2 137 -> 67; A4 54 -> 25. Dec 14: A4+A5+A2 = 156 of 227 landing page views, 0 carts; Hot+BF = 71, 1 cart.
+- Learning status (API): BF LEARNING, Hot LEARNING, A4 LEARNING, A5 FAIL (learning limited), A2 FAIL.
