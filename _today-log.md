@@ -3471,3 +3471,19 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Real traffic after 00:28:43 IL: 6 real POST /api/meta/capi, 6x200.
 - Production test orders (Test Donotcall) tonight: 8108049–8108053, 8108055–8108062, 8108064, 8108065, 8108067–8108072, 8108074–8108076. Staging: 8107506, 8107507.
 - Rig note: page error "document.body.innerText null" comes from the rig's own timer on the redirect stub, not from the site.
+
+## 2026-12-14 02:04 IL — LIVE: start dates shown together (no month tabs) — site main c0b8a74
+- Order from Omri 01:49 IL: "find a better clear premium layout for the dates so you don't need to choose tabs but they're together ... don't ruin anything and push it live fast".
+- Release: index.html only, 13 changed lines (8 added, 5 removed), branch `fix/dates-together`, main d264c6a -> c0b8a74. checkout.html untouched (live file byte-identical to before). Live index.html byte-identical to c0b8a74 at 02:04:06 IL.
+- What changed: month tabs no longer built; all open start dates in one list with month labels (DECEMBER 2026 · Classes in session · seats still open / JANUARY 2027 · New classes); first pre-selected date = soonest open class (Dec 9 while late joining is open, was Jan 10); desktop/tablet (>=641px) use two-up cards so Continue stays at the same position (703px at 1366x820, identical to before).
+- Not changed: option values, class IDs, semester IDs, price, order payload builder, events, pay page.
+- Proof before release (local tree, production order system, ads links): 6/6 ad links reached card form; CRM received class 170773 (Dec 9), 170774 (Dec 10), 171182 (Jan 10), 171186 (Jan 20), 171184 (Jan 26), each with price 79/4/169/755 and correct cid/adGroupID. Staging payments on December classes: 8107508 (Dec 9) and 8107509 (Dec 10) paid, CRM report 202 x1, Purchase 1 browser + 1 server, ID = order, value 79.
+- Proof after release (live): 4/4 ad-link runs (Ad set 2 iPhone FB, Ad set 5 Android IG, BF iPhone IG picked Dec 10, Hot Android FB) -> card form, CRM class matches screen, 79/4/169/755, Continue on screen, pairs 8/8, click ID on 11/11 server copies. Date screen read on live iPhone / Android / desktop: 5 cards, 0 tabs, Dec 9 pre-selected, Continue on screen.
+- Test orders to exclude ("Test Donotcall"): production 8108095, 8108097-8108104, 8108106, 8108108-8108113; staging 8107508, 8107509 and one more staging order from the 02:1x timing run.
+- Rollback: `git revert c0b8a74` (index.html only).
+
+## 2026-12-14 02:30 IL — Card-form wait: measurements (nothing released)
+- Live pay page, after it opens: order creation call 2.6 s, then payment-details call 2.0 s, then Airwallex draws its form 3.3-5 s (downloads ~4.5 MB of scripts, runs its fraud checks). Pay page loads no video.
+- Tested and rejected: pre-loading Airwallex's files in a hidden frame while the order is prepared. iPhone 9.5 -> 8.8 s, Android 9.7 -> 6.9 s (1 run each), but the hidden frame opens a second Airwallex fraud-check session (reCAPTCHA, Sardine) with no order behind it. Not shipped.
+- Measured on live with the existing card-first switch (`lla_fast`, on the live site since Nov 26, off for all buyers; does NOT create the CRM order sooner): iPhone FB app card field 1.1 s, Pay $79.00 button ready 4.7 s (order 8108112); Android FB app 0.5 s / 3.4 s (order 8108113). Omri forbade creating the CRM order sooner (01:52 IL) — card-first respects that. Switching it on for all buyers needs his word; no production payment has gone through it.
+- Meta hourly (dataset 1440305917310328): Dec 13 19:00 -> Dec 14 01:00 IL: 0 carts; 01:00-02:00 IL: Enroll 2, AddToCart 1, InitiateCheckout 1, AddPaymentInfo 1 (first real visitor at the card form on the new pay page; no Purchase). Evening windows Dec 5-12: 0-2 carts each (Dec 9: 0).
