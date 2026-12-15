@@ -3633,3 +3633,8 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Live marked test: tapping the Google Pay button in the Airwallex box produced lla_pay_box onGooglePayButtonClick and onSwitchMethod googlepay; box_trail carried both; Google sign-in window opened. No payment. PostHog session 01a27bd7-5fb1-7ef6-8811-f7efa8394599.
 - Active ads (4): 2 purchase ads link to https://longevitylifeacademy.pages.dev/ which returns 302 to https://www.longevitylifeacademy.com/ with the query kept; 2 use fb.me links. Home page HTML is about 1.08 MB.
 - Apple Pay tap not verified (no Apple device).
+
+## 2026-12-16 00:35 IL — Made-up card on live: real Pay press + real refusal recorded; owner then ordered NO TESTS
+- Marked test started 00:35 IL, owner's "NO TESTS ALLOWED" arrived while it ran; processes killed at once. It had already pressed Proceed with made-up number 4111 1111 1111 1111. No charge.
+- Datadog logs 22:35:55–56 UTC: lla_pay_box onClickConfirmButton, onSubmit, lla_pay_pressed, lla_pay_box_error onError validation_error "Invalid input. Please verify your payment details and try again.", lla_pay_error validation_error.
+- STANDING ORDER from 00:35 IL 16 Dec: no more tests on the live site. Reads of the tools only.
