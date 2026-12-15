@@ -3595,3 +3595,9 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Received: Sentry got all three alert types (LLA-CHECKOUT-3 pay_error, -4 red message, -5 form_not_ready). PostHog got form_ready, pay_error card_declined, red message, pay_pressed, left_checkout. Datadog got form_ready/focus/left but NOT the last-seconds events (it sends in 30 s batches; test browser closed first) -> Datadog is not reliable for the final seconds of a visit.
 - Still unproven: the link Airwallex -> site for a real Pay press / real bank refusal (needs a real card). Airwallex in-form typo errors remain invisible.
 - Rollback: git revert 40aeb77 7a844a5
+
+## 2026-12-15 ~21:53–22:05 IL — All card-step signals to all three tools + handover doc
+- Repo Longevity-Academy/Longevity-Academy.github.io main: 660e2e4 (every card-step signal sent to PostHog, Sentry and Datadog; Datadog also as direct log lines, service:lla-site) and dd38763 (one named Sentry issue per signal; monitor.js?v=20261215h on index.html + checkout.html). Only assets/monitor.js and its version string changed.
+- Verified: live drills 21:53–21:55 IL. Datadog logs sessions 78c9b4b4, 80d9609b (form ready, pay pressed, pay_error card_declined, red message, left checkout) and 81f76a4d (card form blocked: red "The payment form did not load..."). Sentry issues LLA-CHECKOUT-6/8/9/A received. dd38763 confirmed live by file version only; no drill after it.
+- Rollback: `git revert dd38763 660e2e4 40aeb77 7a844a5` and push.
+- Handover written at owner's order: LLA-CHECKOUT-HANDOVER-2026-12-15.md (this repo).
