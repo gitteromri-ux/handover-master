@@ -118,7 +118,22 @@ Found, NOT fixed:
 
 Root cause of the unpaid checkouts since 2 Dec: NOT ESTABLISHED. No single bug has been proven to explain them.
 
-## 7. Misses by Perplexity that the owner called out
+## 7. Website changes still needed (none done — owner's order 15 Dec 22:15: no website changes by Perplexity)
+
+In order of how directly each one stops a buyer from paying. Each was checked in the live code or on the live page on 15 Dec unless marked RECORDED. File lines are for main at 0da95a2.
+
+1. **Dead end with no way forward.** `checkout.html` lines 1183 and 1556–1565. If the order system returns no payment for an existing order within about 12 s, the page hides Pay and PayPal and shows "Your existing order is still being confirmed... contact advisor@" with no button. Needed: a "Try again" button that asks the order system again (same order, no new order), and keep PayPal visible. Now raises `lla_dead_end_shown` in all three tools, so every occurrence will be seen.
+2. **Blocked card form creates a new payment on every automatic reload.** In the blocked-form test the page created 3 payments for one order before showing "The payment form did not load. You have not been charged." (`checkout.html` line 1602). Needed: reuse the first payment on reload.
+3. **Internal text shown to the buyer while the card form loads.** `checkout.html` line 1291 prints "Live Airwallex intent: int_... · $79.00 USD" on the page. Needed: replace with plain wording such as "Opening secure card form...".
+4. **Class that already started is offered and pre-selected.** RECORDED 15 Dec 13:25, date list re-checked the same evening: the date step still offers Dec 9 and Dec 10 and pre-selects Dec 9; checkout then shows "Starts: Wed Dec 9". Needed: pre-select the first class not yet started (Jan 10). Does not block payment on staging (RECORDED 15 Dec 15:55).
+5. **Name error appears in the wrong place.** A one-word name is rejected with "Please enter your full name (first and last)." (`index.html` line 16096), and the text is shown under the phone field. The 19:08 New York visitor pressed Continue 7 times and never passed. Needed: show the error under the name field.
+6. **Card form is slow to appear.** RECORDED 13 Dec: 6.6–10.2 s after the pay page opens. A faster path exists behind the switch `lla_fast` (off; branch `feat/card-first-on` 7c13a74) and was never proven with a real production payment. Needed: one real paid test before switching on.
+7. **Clarity not connected.** `checkout.html` line 432 still holds `PASTE_CLARITY_ID`. Needs the owner's Clarity project ID. Optional: the three tools already cover it.
+8. **One real card test.** Not a code change. A real card through to a real approval and a real refusal on production is the only way to confirm the Pay-press and refusal signals with a real bank. Not done on 15 Dec.
+
+What Perplexity does NOT claim: none of these is proven to be the cause of the unpaid checkouts since 2 Dec.
+
+## 8. Misses by Perplexity that the owner called out
 
 1. Never suggested PostHog, Sentry or Datadog during the weeks of the investigation. The owner learned of them elsewhere, opened the accounts himself and handed them over.
 2. Installed the three tools at 19:10 on 15 Dec with video and crash capture but WITHOUT the card-step signals (form loaded, Pay pressed, refusal reason, state on leaving) — the one stage the owner had scoped. The first real buyer to reach the card form (21:06) therefore left no record of what they did there. The owner counts about $800 of media spend waiting for that checkout. Signals were added 19 minutes after.
@@ -131,7 +146,7 @@ Root cause of the unpaid checkouts since 2 Dec: NOT ESTABLISHED. No single bug h
 9. RECORDED earlier: 13 Dec told the owner "nothing proves yet" and pushed a decision to him before pulling proof; 15 Dec routed an open question to "whoever holds the Airwallex login".
 10. The owner states the bugs were created by Perplexity's own changes to the site and that about $18,000 in credits were spent over three months without finding the cause. The first part is the owner's statement; which change caused the fall on 2 Dec is not established in the record.
 
-## 8. Routine the owner demanded for any audit
+## 9. Routine the owner demanded for any audit
 
 1. Before any traffic is spent: run both drills (simulated refusal, blocked card form) and confirm all three tools received every signal in section 3.
 2. On every real checkout: within minutes, read the buyer's signals in all three tools and report, result first, what happened at each step: enroll form, date step, card form loaded or not, red messages with text, Pay pressed or not, refusal reason, state on leaving. Attach the recording link.
@@ -140,7 +155,7 @@ Root cause of the unpaid checkouts since 2 Dec: NOT ESTABLISHED. No single bug h
 5. No live change without a backup tag, a scoped diff, a live re-check and a rollback line; log every change in `gitteromri-ux/handover-master` `_today-log.md`.
 6. Fix the site, do not only report on it.
 
-## 9. Where everything is
+## 10. Where everything is
 
 - Running log, every change and finding since October: repo `gitteromri-ux/handover-master`, file `_today-log.md` (about 3,600 lines). Master brief: `HANDOVER.md` in the same repo.
 - Site repo: `Longevity-Academy/Longevity-Academy.github.io`. Monitoring file: `assets/monitor.js`. Enroll form: `index.html` (`#enrollModal`). Pay page: `checkout.html`. Order logic: `nov/eteacher-ecomm.js`. US phone check: `assets/nanp-state-autofill.js`.
