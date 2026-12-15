@@ -3628,3 +3628,8 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Verified live 00:29 IL (marked test, page texts placed by the test, no payment): all arrived in Datadog logs and Sentry (LLA-CHECKOUT-J/M/N/P). PostHog capture confirmed in browser, session 01a27bd3-2a2a-78a9-8d54-f742ba9f0a69.
 - Fact read: PayPal tab hidden unless plan=upfront. Airwallex methods: card, applepay, googlepay.
 - Rollback: `git revert 9605ee3` and push.
+
+## 2026-12-16 00:36 IL — Google Pay tap check + ad destination read (reads/tests only, nothing changed)
+- Live marked test: tapping the Google Pay button in the Airwallex box produced lla_pay_box onGooglePayButtonClick and onSwitchMethod googlepay; box_trail carried both; Google sign-in window opened. No payment. PostHog session 01a27bd7-5fb1-7ef6-8811-f7efa8394599.
+- Active ads (4): 2 purchase ads link to https://longevitylifeacademy.pages.dev/ which returns 302 to https://www.longevitylifeacademy.com/ with the query kept; 2 use fb.me links. Home page HTML is about 1.08 MB.
+- Apple Pay tap not verified (no Apple device).
