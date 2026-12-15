@@ -3552,3 +3552,11 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Re-verified independently (not copied from the 13:25 entry): live index.html md5 ac6d7a48 = main c0b8a74; live nov/eteacher-ecomm.js = main. Commit c0b8a74 (Dec 14 02:04 IL) changed the date pre-select in pick() from "first card without the late-join label" (= Jan 10) to "first card not disabled" (= Dec 9, class 170773, started Dec 9). checkout.html line 596 prints "Starts:" with the chosen date.
 - Limit: this default is live only since Dec 14 02:04 IL; it cannot be what began the fall on Dec 2.
 - Release word stays "go january default" (not built, not released). No Meta, site, CRM or tracking change; no order created.
+
+## Dec 15 2026, 15:55-16:10 IL - does picking January block the card form? (staging only, nothing changed)
+- Live c0b8a74, iPhone FB in-app profile, run4.cjs one at a time, staging CRM + Airwallex demo, test card 4035...0008:
+  Jan 10 -> PreferredCourseId 171182 / Semester 2401, order 8107626, card form 6.6 s, intent confirm 200, CRM payment report 202.
+  Jan 20 -> 171186 / 2403, order 8107627, card form 4.6 s, confirm 200, report 202.
+  Jan 26 -> 171184 / 2402, order 8107628, card form 5.6 s, confirm 200, report 202.
+- Dec 10 pick sends 170774 / 2397 (payload only). 4 runs in parallel all stalled at "Reserving your seat..." > 45 s = test load on sandbox machine, not reproduced one at a time.
+- Verdict: date choice does not block order, card form or payment on staging. Dec 9 default finding = what the buyer is shown, not a technical block. Production CRM not contacted.
