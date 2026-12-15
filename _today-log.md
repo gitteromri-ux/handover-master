@@ -3638,3 +3638,8 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Marked test started 00:35 IL, owner's "NO TESTS ALLOWED" arrived while it ran; processes killed at once. It had already pressed Proceed with made-up number 4111 1111 1111 1111. No charge.
 - Datadog logs 22:35:55–56 UTC: lla_pay_box onClickConfirmButton, onSubmit, lla_pay_pressed, lla_pay_box_error onError validation_error "Invalid input. Please verify your payment details and try again.", lla_pay_error validation_error.
 - STANDING ORDER from 00:35 IL 16 Dec: no more tests on the live site. Reads of the tools only.
+
+## 2026-12-16 00:31–00:35 IL — REAL PURCHASE recorded end to end by the three tools (reads only)
+- PostHog session 01a27bd4-ec0b-7698-a12a-1cdba62f8e2d: iPhone, San Francisco CA, inside Meta app, from ad (cid=118149, adGroupID=108814). 00:31:21 landed; 00:31:42 Enroll Now; 00:32:04 Continue (once); picked Wed Jan 20; 00:34:42 pay page; 00:34:46 card form ready, methods card/applepay/googlepay; 00:34:48 onApplePayButtonClick; 00:34:49 onApplePayValidateSuccess; 00:35:03 onSubmit; 00:35:06 onSuccess, page text "Payment succeeded — order #8110081"; left 00:35:17 after 38 s on pay page.
+- Seen in Datadog logs (not marked test) and PostHog. Confirms on a real device: Apple Pay tap is reported by the box, and real success is reported as lla_pay_success.
+- Not checked: CRM/Airwallex record of the payment (no access).
