@@ -3651,3 +3651,11 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Meta 2–16 Dec: Facebook feed $12,749.74, 1,341 LPV, 12 IC, 4 purchases. Instagram feed $4,495.68, 216 LPV, 16 IC, 4 purchases. Instagram reels $4,256.38, 250 LPV, 5 IC, 0 purchases. Facebook reels $1,943.99, 243 LPV, 3 IC, 0 purchases. (Meta purchase counts not checked against CRM; may include tests.)
 - "Wed Dec 9" clicks 1–2 s after load in 6 sessions are the page's own automatic pre-select of the started class, not human taps.
 - Verdict: no pay-page failure seen on real buyers since tools went live. Loss is before the enroll form, concentrated in Facebook-app and Reels traffic. Not verified: how the first screen looks inside the Facebook app (no tests allowed).
+
+## 2026-12-16 02:12 IL — Monitoring: enroll form signals (monitor.js only)
+- Repo: Longevity-Academy/Longevity-Academy.github.io, main c25e7d4 (was 9605ee3). Files: assets/monitor.js (+47 lines), version string 20261216c → 20261216d in index.html and checkout.html. No form, order or payment code touched.
+- Why: 01:36 IL Duluth iPhone (Instagram Reels) tapped hero "Enroll Now" at +4 s; Datadog shows the tap handler ran (Enroll_CTA_Click Pixel + 2 server copies returned 200), visit lasted 22.6 s, but no tool recorded whether the form appeared. Gap in all three tools.
+- New signals (PostHog + Datadog; not_shown also to Sentry): lla_enroll_form_opened {shown, dialog_w/h, viewport, step, fields_filled, fields_empty, cta}, lla_enroll_form_not_shown, lla_enroll_step, lla_enroll_form_closed {seconds_open}, lla_enroll_form_left {seconds_open, step, fields_empty}. Field names only, never values.
+- Verified: private local copy (not live), iPhone-size headless browser: opened (shown true, 390x664, step emStep1, cta hero) and closed (4 s) arrived in Datadog logs flagged is_test. Live file md5 matches repo; home and checkout return 200. NOT verified on a real visitor yet (no live tests allowed).
+- The 3 PostHog $exception events (00:08, 00:55, 01:35 IL) read: "Error invoking postMessage: Java object is gone", Android Facebook app, fired at page close. Noise, not a site fault.
+- Rollback: git revert c25e7d4 and push. Backup tag backup/20261216-0205-pre-enrollform.
