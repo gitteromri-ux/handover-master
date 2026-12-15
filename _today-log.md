@@ -3587,3 +3587,11 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Note: card_form_focused fires on Airwallex autofocus too, so it does not prove the buyer tapped a field.
 - Real session 21:02-21:06 IL (PostHog 01a27b15-937b-7d08-a736-3aa22d09a068): passed fixed enroll form in one Continue, reached checkout, intent int_nlpdbntk5hp40i7rxr2 created, left after 38 s, no Pay press reached the tracking relay, no payment.
 - Backup tag: backup/20261215-2125-pre-paymilestones. Rollback: git revert 7a844a5
+
+## 2026-12-15 ~21:42 IL — Red messages to Sentry + live drills
+- Repo: Longevity-Academy/Longevity-Academy.github.io, main 7a844a5 -> 40aeb77 (monitor.js ?v=20261215f). Read-only monitoring only.
+- Change: lla_error_shown now carries is_red; red messages also go to Sentry as errors.
+- Live drills (marked tests, iPhone width, TEST orders, no payment): (1) simulated card refusal + Pay flag; (2) Airwallex card form blocked from loading.
+- Received: Sentry got all three alert types (LLA-CHECKOUT-3 pay_error, -4 red message, -5 form_not_ready). PostHog got form_ready, pay_error card_declined, red message, pay_pressed, left_checkout. Datadog got form_ready/focus/left but NOT the last-seconds events (it sends in 30 s batches; test browser closed first) -> Datadog is not reliable for the final seconds of a visit.
+- Still unproven: the link Airwallex -> site for a real Pay press / real bank refusal (needs a real card). Airwallex in-form typo errors remain invisible.
+- Rollback: git revert 40aeb77 7a844a5
