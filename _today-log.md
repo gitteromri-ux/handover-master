@@ -3539,3 +3539,10 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Pixel 1440305917310328 daily, raw copies (InitiateCheckout / AddPaymentInfo / Purchase): Nov 20-Dec 1 (9 days with records) 90 / 68 / 28; Dec 2-12 89 / 83 / 17; Dec 13-15 (to 13:00) 9 / 8 / 1. LoadErr 0 since Dec 14 release. PayErr Dec 2-15: 2.
 - Purchase recorded Dec 14 20:00 hour (single copy; card form same visitor 19:00 hour); ad report credits 1 purchase to BF (row dated Dec 15). CRM not read (Ehud gate).
 - Daily file: /tmp/px_daily.json. No Meta change, no site change, no production order.
+
+## Dec 15 2026, 13:25-13:45 IL - started class pre-selected for every buyer (staging run + reads, nothing changed)
+- Pixel raw copies, Purchase / AddPaymentInfo: Dec 2-9 = 15 / 57 (26%); Dec 10-15 (to 13:00) = 3 / 34 (9%).
+- Class data (nov/eteacher-ecomm.js): December classes start Dec 9 (170773) and Dec 10 (170774); next classes Jan 10, 20, 26. From Dec 10 no December class is upcoming.
+- Live c0b8a74, iPhone FB in-app profile from ad link (run4.cjs, staging order 8107621, unpaid): step 2 heading "DECEMBER 2026 Classes in session - seats still open", Dec 9 pre-selected ("Join until Dec 23"); order payload PreferredCourseId 170773; payment page shows "Starts: Wed Dec 9, 2026 - 1:00 PM EST". Card form present 14.7 s after Continue (staging). Airwallex Checkout UI v2.104.0.
+- Origin: 4729852 (Dec 8) late join 7 -> 14 days; Dec 11-14 00:28 January tab could open with Dec 9 still selected; c0b8a74 (Dec 14 02:04) default = earliest open date = Dec 9.
+- Proposed, NOT built, NOT released: pre-select first class not yet started (Jan 10); December in-session classes stay selectable. Word: "go january default". Image: qa/started_class_preselected_15dec.png.
