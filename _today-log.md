@@ -3579,3 +3579,11 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Verified live: iPhone emulation, phone 357-555-0123, reached checkout with Airwallex card fields mounted (cardnumber, expiry, cvc, name). One TEST order created, no payment.
 - Backup tag: backup/20261215-2000-pre-phonefix. Rollback: git revert 15e8634
 - Open (not changed): past start dates Dec 9/10 still offered; single-word names rejected; error text shown under phone field; Clarity ID pending.
+
+## 2026-12-15 ~21:25 IL — Checkout payment milestones in monitoring (live)
+- Repo: Longevity-Academy/Longevity-Academy.github.io, main 15e8634 -> 7a844a5
+- Change: assets/monitor.js section 5 (read-only, checkout page only) reports to PostHog + Datadog (failures also Sentry): lla_pay_form_ready, lla_pay_form_not_ready (20 s), lla_pay_card_form_focused, lla_pay_pressed, lla_pay_error {code,message}, lla_pay_left_checkout {form_ready, pay_pressed, pay_errors}. Script tag bumped to ?v=20261215e in index.html and checkout.html. No change to card form, order or payment code.
+- Verified live (marked test, iPhone width): form_ready, card_form_focused, left_checkout fired. NOT yet proven: lla_pay_pressed and lla_pay_error (need a real card attempt; Airwallex in-form validation errors such as "Card number is invalid" stay inside the Airwallex frame and are not visible).
+- Note: card_form_focused fires on Airwallex autofocus too, so it does not prove the buyer tapped a field.
+- Real session 21:02-21:06 IL (PostHog 01a27b15-937b-7d08-a736-3aa22d09a068): passed fixed enroll form in one Continue, reached checkout, intent int_nlpdbntk5hp40i7rxr2 created, left after 38 s, no Pay press reached the tracking relay, no payment.
+- Backup tag: backup/20261215-2125-pre-paymilestones. Rollback: git revert 7a844a5
