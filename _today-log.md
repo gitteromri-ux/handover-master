@@ -3572,3 +3572,10 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Rollback: `git revert 5e07ce0 a16e196` on main and push (or remove the monitor.js script line from both pages).
 - Follow-up 19:35 IL: commit 3fbf3bf on main adds a read-only observer in /assets/monitor.js that reports every error message shown to a visitor as event `lla_error_shown` (PostHog + Datadog action). Verified live with a marked test. Current main: 3fbf3bf. Full rollback: `git revert 3fbf3bf 5e07ce0 a16e196` and push.
 - First real evidence from PostHog: session 01a27aad-193a-78e5-9397-37ef3aaec69a (Instagram ad, iPhone, New York, 19:08–19:10 IL) filled the enroll form, pressed the first Continue (#emGo1) 7 times, went back to country/phone, never advanced. Cause not captured (pre-observer). Form rejects single-word names (need_full_name) and toll-free numbers (non_us_phone); normal US numbers in all common formats pass.
+
+## 2026-12-15 ~20:05 IL — Enroll form fixes (live)
+- Repo: Longevity-Academy/Longevity-Academy.github.io, main 3fbf3bf -> 15e8634
+- Change: (1) assets/nanp-state-autofill.js accepts 7 in-service US area codes that were rejected as non-US: 357, 837, 471, 729, 748, 861, 924; script tag versioned ?v=20261215d. (2) index.html enroll step 1: label "Country*" above the country selector and "Mobile Number*" directly above the number field (desktop grid aligned).
+- Verified live: iPhone emulation, phone 357-555-0123, reached checkout with Airwallex card fields mounted (cardnumber, expiry, cvc, name). One TEST order created, no payment.
+- Backup tag: backup/20261215-2000-pre-phonefix. Rollback: git revert 15e8634
+- Open (not changed): past start dates Dec 9/10 still offered; single-word names rejected; error text shown under phone field; Clarity ID pending.
