@@ -43,6 +43,10 @@ All card-step signals are sent to all three tools by one file on the site, `/ass
 | `lla_dead_end_shown` | Buyer was shown a message that ends the checkout with no card form: "Your existing order is still being confirmed... contact advisor@", "first payment has already been paid", "payment form did not load", "could not be opened" — grey or red, with exact text | yes | yes (error) | yes |
 | `lla_pay_box` | What the Airwallex box itself reports to the page: box ready, payment methods shown (card, applepay, googlepay), method switched, each field filled (card number, expiry, cvc, name) — field names only, never card data | yes | no | yes |
 | `lla_pay_field_error` | Typing error shown inside the card box, with field and exact text ("Card number is invalid.", "Security code is incomplete.", expired date) | yes | yes (error) | yes |
+| `lla_pay_success` | Page showed "Payment succeeded" / "payment was received", with method (paypal or card_or_wallet) | yes | yes (info) | yes |
+| `lla_pay_needs_review` | Page showed "could not confirm... do not pay again" after a payment attempt (card, wallet or PayPal) | yes | yes (error) | yes |
+| `lla_paypal_pressed` / `lla_paypal_approved` | Buyer pressed the PayPal button / came back approved from PayPal | yes | yes (info) | yes |
+| `lla_pay_tab_selected` | Buyer switched between the Card and PayPal tabs | yes | yes (info) | yes |
 | `lla_error_shown` | Any other status line shown (grey text such as "Preparing your secure payment...") | yes | no (noise) | yes |
 | `lla_pay_card_form_focused` | Card form took focus. Fires on Airwallex's own autofocus, so it does NOT prove the buyer tapped | yes | yes (info) | yes |
 | `lla_pay_pressed` | Buyer pressed Pay (Airwallex confirm button) | yes | yes (info) | yes |
@@ -58,6 +62,8 @@ How this was checked (VERIFIED, live site, marked tests, no payment):
 - Drill 3 (22:17 IL, live, after the last change 0da95a2), the grey dead-end message placed on the live checkout page: `lla_dead_end_shown` with the full text arrived in PostHog (session 01a27b5a-9569-793b-869a-91aee8c0fa10), Sentry (issue LLA-CHECKOUT-C, error) and Datadog logs (session dafe83e3). The "left checkout" line carried seconds on page, last message and dead end = yes in PostHog and Datadog. The message was placed by the test; the real order-system delay that triggers it was not reproduced.
 - PostHog shows events 1 to 5 minutes after they happen. Datadog log lines and Sentry show within seconds.
 - Datadog robot: 96 of 96 runs passed 19:12–21:10 IL.
+
+Payment methods on the live pay page (read 16 Dec 00:17): Airwallex box offers card, Apple Pay, Google Pay. The PayPal tab is hidden on the monthly plan ($79 first month) and shown only on the one-payment plan (`checkout.html` line 74). Apple Pay and Google Pay run inside the Airwallex box and use the same success/error path as the card. The 16 Dec signals were checked live by placing the page's own texts in a marked test (00:29 IL); no real PayPal, Apple Pay or Google Pay payment was made.
 
 Limits that remain (state them to the owner plainly, do not hide them):
 1. The drills used a simulated refusal. The link "real card → Airwallex → site registers Pay press / refusal" is existing site code and was NOT exercised with a real card on 15 Dec. RECORDED 13 Dec: a made-up card number on production produced a Pay press and the message "Invalid input. Please verify your payment details..." on the page.
@@ -86,6 +92,7 @@ Repo `Longevity-Academy/Longevity-Academy.github.io` (GitHub Pages, www.longevit
 | ~22:00 | dd38763 | One named Sentry issue per signal | `git revert dd38763` |
 | 16 Dec ~00:20 | 4f207bb | Apple Pay availability and Meta in-app flag on card-step signals | `git revert 4f207bb` |
 | 16 Dec ~00:30 | 3755cb7 | Airwallex box events and typing errors forwarded to all three tools; `box_trail` on leave (live as `monitor.js?v=20261216b`) | `git revert 3755cb7` |
+| 16 Dec ~00:38 | 9605ee3 | Payment success, needs-review, PayPal pressed/approved, pay tab signals (live as `monitor.js?v=20261216c`) | `git revert 9605ee3` |
 | ~22:17 | 0da95a2 | Dead-end messages alert in all three tools; seconds on page and last message added to "left checkout" (live as `monitor.js?v=20261215i`) | `git revert 0da95a2` |
 
 Main before today: c0b8a74. Backup tags: `backup/20261215-1910-pre-monitoring`, `backup/20261215-2000-pre-phonefix`, `backup/20261215-2125-pre-paymilestones`, `backup/20261215-2220-pre-deadend`.

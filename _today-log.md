@@ -3621,3 +3621,10 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - CORRECTION: earlier statements that typing errors in the card box are invisible to all tools were wrong.
 - Not observed: message sent on an Apple Pay tap (no Apple device in sandbox).
 - Rollback: `git revert 3755cb7` and push.
+
+## 2026-12-16 ~00:38 IL — Payment success / PayPal / needs-review signals (monitoring only)
+- Repo Longevity-Academy/Longevity-Academy.github.io main 9605ee3. Backup tag backup/20261216-0035-pre-success. Only assets/monitor.js + version string (v=20261216c).
+- Change: observer also watches #paypal-status and #done-state; new signals lla_pay_success {method}, lla_pay_needs_review, lla_paypal_pressed, lla_paypal_approved, lla_pay_tab_selected; lla_pay_left_checkout carries paid, paypal_pressed, pay_tab.
+- Verified live 00:29 IL (marked test, page texts placed by the test, no payment): all arrived in Datadog logs and Sentry (LLA-CHECKOUT-J/M/N/P). PostHog capture confirmed in browser, session 01a27bd3-2a2a-78a9-8d54-f742ba9f0a69.
+- Fact read: PayPal tab hidden unless plan=upfront. Airwallex methods: card, applepay, googlepay.
+- Rollback: `git revert 9605ee3` and push.
