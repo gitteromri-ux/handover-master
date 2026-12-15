@@ -41,11 +41,13 @@ All card-step signals are sent to all three tools by one file on the site, `/ass
 | `lla_pay_form_not_ready` | Card form did not appear within 20 s | yes | yes (error) | yes |
 | `lla_red_message_shown` | A red message was shown to the buyer, with its exact text (enroll form and checkout) | yes | yes (error) | yes |
 | `lla_dead_end_shown` | Buyer was shown a message that ends the checkout with no card form: "Your existing order is still being confirmed... contact advisor@", "first payment has already been paid", "payment form did not load", "could not be opened" — grey or red, with exact text | yes | yes (error) | yes |
+| `lla_pay_box` | What the Airwallex box itself reports to the page: box ready, payment methods shown (card, applepay, googlepay), method switched, each field filled (card number, expiry, cvc, name) — field names only, never card data | yes | no | yes |
+| `lla_pay_field_error` | Typing error shown inside the card box, with field and exact text ("Card number is invalid.", "Security code is incomplete.", expired date) | yes | yes (error) | yes |
 | `lla_error_shown` | Any other status line shown (grey text such as "Preparing your secure payment...") | yes | no (noise) | yes |
 | `lla_pay_card_form_focused` | Card form took focus. Fires on Airwallex's own autofocus, so it does NOT prove the buyer tapped | yes | yes (info) | yes |
 | `lla_pay_pressed` | Buyer pressed Pay (Airwallex confirm button) | yes | yes (info) | yes |
 | `lla_pay_error` | Airwallex/bank refused, with code and message | yes | yes (error) | yes |
-| `lla_pay_left_checkout` | Buyer left the page, with: form ready yes/no, Pay pressed yes/no, number of refusals, seconds on page, the last message on screen, dead end shown yes/no | yes | yes (info) | yes |
+| `lla_pay_left_checkout` | Buyer left the page, with: form ready yes/no, Pay pressed yes/no, number of refusals, seconds on page, the last message on screen, dead end shown yes/no, and `box_trail` — the ordered list of everything the card box reported. Every card-step signal also carries `apple_pay` (yes / api_present / blocked / no) and `in_app` (meta_app / browser) | yes | yes (info) | yes |
 | Video of the whole visit | Enroll form and checkout page | yes | only when an error happens | no |
 | Code crash on the page | | yes | yes | yes |
 | Robot every 5 minutes | Opens enroll form and checkout page from US East and West, phone and laptop. Who it emails on failure: not re-checked | | | yes (test `fis-u7i-n8u`) |
@@ -59,7 +61,7 @@ How this was checked (VERIFIED, live site, marked tests, no payment):
 
 Limits that remain (state them to the owner plainly, do not hide them):
 1. The drills used a simulated refusal. The link "real card → Airwallex → site registers Pay press / refusal" is existing site code and was NOT exercised with a real card on 15 Dec. RECORDED 13 Dec: a made-up card number on production produced a Pay press and the message "Invalid input. Please verify your payment details..." on the page.
-2. Typo errors drawn inside the Airwallex frame ("Card number is invalid") never leave that frame. No tool can see them.
+2. CORRECTED 16 Dec 00:30: typing errors inside the Airwallex frame ARE visible. The frame sends them to the page as messages and monitor.js forwards them since 3755cb7. Still not seen: the digits typed (correct, must never be captured). Not yet observed: which message, if any, the frame sends when the Apple Pay button is tapped — needs a real iPhone; `onSwitchMethod` with the method name is the likely carrier and is forwarded.
 3. The card number, expiry and CVC fields are inside the Airwallex frame. No recorder can film inside it.
 4. Datadog RUM sends in 30-second batches and lost the last 30 s of a real visit on 15 Dec. That is why the card-step signals are now also sent to Datadog as direct log lines.
 5. Browsers that block trackers are not recorded by any of the three.
@@ -82,6 +84,8 @@ Repo `Longevity-Academy/Longevity-Academy.github.io` (GitHub Pages, www.longevit
 | ~21:42 | 40aeb77 | Red messages flagged and sent to Sentry | `git revert 40aeb77` |
 | ~21:53 | 660e2e4 | Every card-step signal to all three tools, plus direct Datadog log lines | `git revert 660e2e4` |
 | ~22:00 | dd38763 | One named Sentry issue per signal | `git revert dd38763` |
+| 16 Dec ~00:20 | 4f207bb | Apple Pay availability and Meta in-app flag on card-step signals | `git revert 4f207bb` |
+| 16 Dec ~00:30 | 3755cb7 | Airwallex box events and typing errors forwarded to all three tools; `box_trail` on leave (live as `monitor.js?v=20261216b`) | `git revert 3755cb7` |
 | ~22:17 | 0da95a2 | Dead-end messages alert in all three tools; seconds on page and last message added to "left checkout" (live as `monitor.js?v=20261215i`) | `git revert 0da95a2` |
 
 Main before today: c0b8a74. Backup tags: `backup/20261215-1910-pre-monitoring`, `backup/20261215-2000-pre-phonefix`, `backup/20261215-2125-pre-paymilestones`, `backup/20261215-2220-pre-deadend`.
@@ -134,6 +138,8 @@ In order of how directly each one stops a buyer from paying. Each was checked in
 What Perplexity does NOT claim: none of these is proven to be the cause of the unpaid checkouts since 2 Dec.
 
 ## 8. Misses by Perplexity that the owner called out
+
+0. Stated several times on 15 Dec that no tool can see typing errors inside the card box. Wrong: the box reports them to the page. Found and wired only at 00:30 on 16 Dec, after the 21:06 buyer. Had this been in place at 19:10, that buyer's record would show which methods he was shown and every field he filled.
 
 1. Never suggested PostHog, Sentry or Datadog during the weeks of the investigation. The owner learned of them elsewhere, opened the accounts himself and handed them over.
 2. Installed the three tools at 19:10 on 15 Dec with video and crash capture but WITHOUT the card-step signals (form loaded, Pay pressed, refusal reason, state on leaving) — the one stage the owner had scoped. The first real buyer to reach the card form (21:06) therefore left no record of what they did there. The owner counts about $800 of media spend waiting for that checkout. Signals were added 19 minutes after.

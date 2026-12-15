@@ -3613,3 +3613,11 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Change: card-step signals (form ready, left checkout, etc.) now carry apple_pay (yes / api_present / blocked / no) and in_app (meta_app / browser).
 - Read 00:17 IL: live /api/checkout/details returns methods card, applepay, googlepay; wallet countryCode CY; mode recurring. Whether Apple Pay shows on a real iPhone inside Instagram: NOT tested (sandbox has no Apple device).
 - Rollback: `git revert` that commit and push.
+
+## 2026-12-16 ~00:30 IL — Airwallex box events forwarded to all three tools (monitoring only)
+- Repo Longevity-Academy/Longevity-Academy.github.io main 3755cb7. Backup tag backup/20261216-0025-pre-boxevents. Only assets/monitor.js + version string (v=20261216b).
+- Change: read-only window message listener for origin checkout.airwallex.com. Forwards event code, field name, complete/empty, brand, method, methods shown, error code/text. Signals lla_pay_box, lla_pay_field_error, lla_pay_box_error; lla_pay_left_checkout carries box_trail. No card data is in these messages.
+- Verified live 00:31 IL (marked test, invalid test number 4111...1112, no payment): field errors "Card number is invalid.", expiry, CVC and box_trail emitted (PostHog session 01a27bcd-c120-7ac3-a463-2192a5885c4b). Methods shown: card, applepay, googlepay.
+- CORRECTION: earlier statements that typing errors in the card box are invisible to all tools were wrong.
+- Not observed: message sent on an Apple Pay tap (no Apple device in sandbox).
+- Rollback: `git revert 3755cb7` and push.
