@@ -3533,3 +3533,9 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Dec 12-14 by ad set (spend / landing page views / carts / card forms): BF 1,237.65 / 135 / 4 / 3; Hot 1,168.44 / 104 / 3 / 1; A5 865.15 / 119 / 5 / 1; A2 604.40 / 87 / 2 / 1; A4 307.93 / 124 / 0 / 0.
 - CPM Dec 13 -> Dec 14: Hot 527 -> 327; BF 279 -> 158; A5 334 -> 79; A2 137 -> 67; A4 54 -> 25. Dec 14: A4+A5+A2 = 156 of 227 landing page views, 0 carts; Hot+BF = 71, 1 cart.
 - Learning status (API): BF LEARNING, Hot LEARNING, A4 LEARNING, A5 FAIL (learning limited), A2 FAIL.
+
+## Dec 15 2026, 12:50-13:05 IL - "definite red error bug" check against change record 41cb47d7 (reads only, nothing changed)
+- Live checkout.html md5 da802f35 = main c0b8a74. Dead-end confirmed in live file: 12 polls of /api/checkout/details (waits 300..1500 ms, ~12 s), then CHECKOUT_INTENT_PENDING (line 1182) -> handler lines 1555-1564 hides Proceed + PayPal, shows "Your existing order is still being confirmed... contact advisor@", no retry, no LoadErr event. In the file since Nov 8-13 (2af151a / ce18053 / 5d1b7ab). No branch in the repo contains a "Check my order again" replacement.
+- Pixel 1440305917310328 daily, raw copies (InitiateCheckout / AddPaymentInfo / Purchase): Nov 20-Dec 1 (9 days with records) 90 / 68 / 28; Dec 2-12 89 / 83 / 17; Dec 13-15 (to 13:00) 9 / 8 / 1. LoadErr 0 since Dec 14 release. PayErr Dec 2-15: 2.
+- Purchase recorded Dec 14 20:00 hour (single copy; card form same visitor 19:00 hour); ad report credits 1 purchase to BF (row dated Dec 15). CRM not read (Ehud gate).
+- Daily file: /tmp/px_daily.json. No Meta change, no site change, no production order.
