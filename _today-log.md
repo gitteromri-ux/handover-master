@@ -3607,3 +3607,9 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Change: new signal lla_dead_end_shown (grey or red texts: still being confirmed / already been paid / did not load / could not be opened / contact advisor@) to PostHog, Sentry (error), Datadog; lla_pay_left_checkout now carries seconds_on_page, last_message, dead_end.
 - Verified live 22:17 IL (marked test, message placed by the test): PostHog session 01a27b5a-9569-793b-869a-91aee8c0fa10, Sentry LLA-CHECKOUT-C, Datadog logs session dafe83e3. 3 more TEST orders (test+monitor@), no payment.
 - Rollback: `git revert 0da95a2` and push.
+
+## 2026-12-16 ~00:20 IL — Apple Pay availability added to card-step signals (monitoring only)
+- Repo Longevity-Academy/Longevity-Academy.github.io main 4f207bb. Backup tag backup/20261216-0018-pre-applepayflag. Only assets/monitor.js + version string (v=20261216a).
+- Change: card-step signals (form ready, left checkout, etc.) now carry apple_pay (yes / api_present / blocked / no) and in_app (meta_app / browser).
+- Read 00:17 IL: live /api/checkout/details returns methods card, applepay, googlepay; wallet countryCode CY; mode recurring. Whether Apple Pay shows on a real iPhone inside Instagram: NOT tested (sandbox has no Apple device).
+- Rollback: `git revert` that commit and push.
