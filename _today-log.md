@@ -3601,3 +3601,9 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Verified: live drills 21:53–21:55 IL. Datadog logs sessions 78c9b4b4, 80d9609b (form ready, pay pressed, pay_error card_declined, red message, left checkout) and 81f76a4d (card form blocked: red "The payment form did not load..."). Sentry issues LLA-CHECKOUT-6/8/9/A received. dd38763 confirmed live by file version only; no drill after it.
 - Rollback: `git revert dd38763 660e2e4 40aeb77 7a844a5` and push.
 - Handover written at owner's order: LLA-CHECKOUT-HANDOVER-2026-12-15.md (this repo).
+
+## 2026-12-15 ~22:17 IL — Dead-end messages alert in all three tools (monitoring only)
+- Repo Longevity-Academy/Longevity-Academy.github.io main 0da95a2. Backup tag backup/20261215-2220-pre-deadend. Only assets/monitor.js + its version string (v=20261215i) in index.html and checkout.html. Checkout page logic NOT changed (owner 22:15: no website changes).
+- Change: new signal lla_dead_end_shown (grey or red texts: still being confirmed / already been paid / did not load / could not be opened / contact advisor@) to PostHog, Sentry (error), Datadog; lla_pay_left_checkout now carries seconds_on_page, last_message, dead_end.
+- Verified live 22:17 IL (marked test, message placed by the test): PostHog session 01a27b5a-9569-793b-869a-91aee8c0fa10, Sentry LLA-CHECKOUT-C, Datadog logs session dafe83e3. 3 more TEST orders (test+monitor@), no payment.
+- Rollback: `git revert 0da95a2` and push.

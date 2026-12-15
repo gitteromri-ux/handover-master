@@ -40,11 +40,12 @@ All card-step signals are sent to all three tools by one file on the site, `/ass
 | `lla_pay_form_ready` | Card form appeared on screen (with its size) | yes | yes (info) | yes |
 | `lla_pay_form_not_ready` | Card form did not appear within 20 s | yes | yes (error) | yes |
 | `lla_red_message_shown` | A red message was shown to the buyer, with its exact text (enroll form and checkout) | yes | yes (error) | yes |
+| `lla_dead_end_shown` | Buyer was shown a message that ends the checkout with no card form: "Your existing order is still being confirmed... contact advisor@", "first payment has already been paid", "payment form did not load", "could not be opened" — grey or red, with exact text | yes | yes (error) | yes |
 | `lla_error_shown` | Any other status line shown (grey text such as "Preparing your secure payment...") | yes | no (noise) | yes |
 | `lla_pay_card_form_focused` | Card form took focus. Fires on Airwallex's own autofocus, so it does NOT prove the buyer tapped | yes | yes (info) | yes |
 | `lla_pay_pressed` | Buyer pressed Pay (Airwallex confirm button) | yes | yes (info) | yes |
 | `lla_pay_error` | Airwallex/bank refused, with code and message | yes | yes (error) | yes |
-| `lla_pay_left_checkout` | Buyer left the page, with: form ready yes/no, Pay pressed yes/no, number of refusals | yes | yes (info) | yes |
+| `lla_pay_left_checkout` | Buyer left the page, with: form ready yes/no, Pay pressed yes/no, number of refusals, seconds on page, the last message on screen, dead end shown yes/no | yes | yes (info) | yes |
 | Video of the whole visit | Enroll form and checkout page | yes | only when an error happens | no |
 | Code crash on the page | | yes | yes | yes |
 | Robot every 5 minutes | Opens enroll form and checkout page from US East and West, phone and laptop. Who it emails on failure: not re-checked | | | yes (test `fis-u7i-n8u`) |
@@ -52,6 +53,8 @@ All card-step signals are sent to all three tools by one file on the site, `/ass
 How this was checked (VERIFIED, live site, marked tests, no payment):
 - Drill 1, simulated Pay press + bank refusal: Datadog log lines at 21:53 and 21:54 IL (sessions 78c9b4b4, 80d9609b) show form ready, Pay pressed, refusal `card_declined`, red message, left checkout. Sentry shows issues for the refusal, the red message, form ready and left checkout. PostHog received the same signals in the drill of 21:42 IL; the 21:54 run (session 01a27b45-5aa0-79ec-a459-fed30364fb0c) was not re-queried in PostHog.
 - Drill 2, card form blocked from loading: red message "The payment form did not load. You have not been charged." arrived in Datadog logs (21:55 IL, session 81f76a4d) and Sentry; PostHog received it in the 21:42 drill.
+- Drill 3 (22:17 IL, live, after the last change 0da95a2), the grey dead-end message placed on the live checkout page: `lla_dead_end_shown` with the full text arrived in PostHog (session 01a27b5a-9569-793b-869a-91aee8c0fa10), Sentry (issue LLA-CHECKOUT-C, error) and Datadog logs (session dafe83e3). The "left checkout" line carried seconds on page, last message and dead end = yes in PostHog and Datadog. The message was placed by the test; the real order-system delay that triggers it was not reproduced.
+- PostHog shows events 1 to 5 minutes after they happen. Datadog log lines and Sentry show within seconds.
 - Datadog robot: 96 of 96 runs passed 19:12–21:10 IL.
 
 Limits that remain (state them to the owner plainly, do not hide them):
@@ -61,8 +64,9 @@ Limits that remain (state them to the owner plainly, do not hide them):
 4. Datadog RUM sends in 30-second batches and lost the last 30 s of a real visit on 15 Dec. That is why the card-step signals are now also sent to Datadog as direct log lines.
 5. Browsers that block trackers are not recorded by any of the three.
 6. The robot stops before the card form, because every run to the card form creates a real unpaid order in the CRM.
-7. Who receives Sentry alert emails: UNKNOWN, not checked.
-8. PostHog drops traffic it identifies as automated; tests need the Chromium flag `--disable-blink-features=AutomationControlled` to be ingested.
+7. Buyers who close the page are reported by a last-moment send the browser may drop; if it is dropped, the earlier signals of that visit are still there but the "left checkout" line is missing.
+8. Who receives Sentry alert emails: UNKNOWN, not checked.
+10. PostHog drops traffic it identifies as automated; tests need the Chromium flag `--disable-blink-features=AutomationControlled` to be ingested.
 
 Test traffic is marked `is_test = true` (automation, Datadog robot, `?mon_test=1`, localStorage `lla_tester`). Always filter `is_test = false` before quoting numbers.
 
@@ -77,9 +81,10 @@ Repo `Longevity-Academy/Longevity-Academy.github.io` (GitHub Pages, www.longevit
 | ~21:25 | 7a844a5 | Card-step signals added to monitor.js | `git revert 7a844a5` |
 | ~21:42 | 40aeb77 | Red messages flagged and sent to Sentry | `git revert 40aeb77` |
 | ~21:53 | 660e2e4 | Every card-step signal to all three tools, plus direct Datadog log lines | `git revert 660e2e4` |
-| ~22:00 | dd38763 | One named Sentry issue per signal (live as `monitor.js?v=20261215h`; no drill run after this last change) | `git revert dd38763` |
+| ~22:00 | dd38763 | One named Sentry issue per signal | `git revert dd38763` |
+| ~22:17 | 0da95a2 | Dead-end messages alert in all three tools; seconds on page and last message added to "left checkout" (live as `monitor.js?v=20261215i`) | `git revert 0da95a2` |
 
-Main before today: c0b8a74. Backup tags: `backup/20261215-1910-pre-monitoring`, `backup/20261215-2000-pre-phonefix`, `backup/20261215-2125-pre-paymilestones`.
+Main before today: c0b8a74. Backup tags: `backup/20261215-1910-pre-monitoring`, `backup/20261215-2000-pre-phonefix`, `backup/20261215-2125-pre-paymilestones`, `backup/20261215-2220-pre-deadend`.
 No change today to the card form, order creation, payment code, Meta pixel/CAPI, ads, ActiveCampaign or CRM.
 
 ## 5. Real buyers seen on 15 Dec since the tools went live (19:10 IL)
@@ -100,7 +105,7 @@ Fixed and live:
 - VERIFIED 15 Dec: 7 US area codes rejected as non-US; phone label sat above the country selector.
 
 Found, NOT fixed:
-- RECORDED 15 Dec 12:50: dead end in live checkout.html. If the order system returns no payment for an existing order after 12 tries (~12 s), the page hides Proceed and PayPal and shows "Your existing order is still being confirmed... contact advisor@" with no retry. In the file since 8–13 Nov. This is a red-message-instead-of-card-form path.
+- RECORDED 15 Dec 12:50: dead end in live checkout.html. If the order system returns no payment for an existing order after 12 tries (~12 s), the page hides Proceed and PayPal and shows "Your existing order is still being confirmed... contact advisor@" with no retry. In the file since 8–13 Nov. This is a red-message-instead-of-card-form path. The page itself is NOT fixed (owner's order at 22:15: no website changes). Since 22:17 it raises `lla_dead_end_shown` in all three tools.
 - RECORDED 15 Dec 13:25: since c0b8a74 (14 Dec 02:04) the date step pre-selects the class that already started on Dec 9; checkout shows "Starts: Wed Dec 9". Proposed: pre-select Jan 10. Not built. The date list still offers Dec 9 and Dec 10 (VERIFIED 15 Dec).
 - VERIFIED 15 Dec: single-word names are rejected, and the error text appears under the phone field, not next to the name.
 - VERIFIED 15 Dec: toll-free numbers and numbers whose exchange starts with 0 or 1 are rejected (probably correct).
