@@ -3666,3 +3666,11 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Why: 06:28 IL Phoenix (FB app iPhone) and 08:36 IL New Orleans (IG iPhone) both passed details, reached Plan & date, never tapped Continue there, page hidden 1.4 s / 18 s after last date tap. New Orleans visible height 413 of 753 px (keyboard open) on that screen; Continue visibility was not recorded.
 - Error read 15 Dec 21:00 → 16 Dec 09:30 IL, real visitors: 0 red messages, 0 pay errors, 0 dead ends, 0 form-not-ready, 0 Datadog error/warn logs. "e.target.closest is not a function" 31x 02:18–03:14 IL, all from Meta data-centre towns (robots), assets/mf/pd/guest-mobile.js line 61. "Java object is gone" 4x, Android FB app at page close. "Thank you. We have received your details" 58x = hidden element, verified not visible. Sentry card errors 21:39–00:35 IL are my own tests (Ashburn / DRILL / 4111 card).
 - Rollback: git revert ea7e12c and push. Backup tag backup/20261216-0935-pre-continuevisible.
+
+## 2026-12-16 23:17 IL — LLA enroll form: date tiles and mobile number field (front-end only)
+- Repo: Longevity-Academy/Longevity-Academy.github.io (www.longevitylifeacademy.com), file index.html, additions only (179 lines, one style block + one script block id `lla-form-clarity-20261216`).
+- Change (phones, 899px and narrower): December shown as four class dates (Dec 16, 17, 23, 24) in navy tiles with seats left; January in white tiles; short time format; "Mobile number" field with flag + dial code and searchable country list. Desktop: shows the four December dates in the old card style.
+- CRM unchanged: Dec 16/23 select the existing Dec 9 option (course 170773, semester 2397); Dec 17/24 select the Dec 10 option (170774, 2397); January options untouched. Lead request body compared against the previous live copy on a private copy with all outside requests blocked: identical.
+- SHA: c3f56e9 (main). Previous main: ea7e12c.
+- Rollback: `git push origin +backup/pre-date-tiles-20261216-2325:main` (tag points at ea7e12c), or revert c3f56e9..ea7e12c range.
+- Approved by Omri in chat 23:14 IL ("push it live after you complete and check").
