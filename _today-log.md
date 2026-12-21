@@ -3682,3 +3682,5 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - SHA: e3211cf (initial), follow-up favicon commit on main
 - Rollback: delete the repo or disable Pages (`gh api -X DELETE repos/gitteromri-ux/vo2max-calculator-options/pages`); nothing else depends on it.
 - Open: three table cut-offs differ by 0.1 from the Cooper table as reprinted by Garmin (Men 60–69 Excellent 39.6 vs 39.5; Women 20–29 Fair 36.0 vs 36.1; Women 50–59 Fair 30.2 vs 30.1). Left as in the original file. Publishing the chosen design on the LLA domain needs Omri's go.
+
+- 2026-12-21 18:25 IST — repo `gitteromri-ux/vo2max-calculator-options` (GitHub Pages, review only, not linked from LLA): design 3 rebuilt (light page, navy result card with glowing scale), design 2 logo contrast fix, design 1 dial label sizes, favicon. SHA 055018e. Live checks passed: 13 screen sizes plus Safari engine on iPhone 13, iPhone SE, iPad Mini, desktop; 42.3 Fair and 26.7 Poor on all three. Calculation script identical in all three. LLA production untouched. Rollback: `git revert 055018e` or disable Pages.
