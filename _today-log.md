@@ -3674,3 +3674,11 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - SHA: c3f56e9 (main). Previous main: ea7e12c.
 - Rollback: `git push origin +backup/pre-date-tiles-20261216-2325:main` (tag points at ea7e12c), or revert c3f56e9..ea7e12c range.
 - Approved by Omri in chat 23:14 IL ("push it live after you complete and check").
+
+## 2026-12-21 18:40 IST — VO2max calculator design options (review site, not production)
+- Repo: `gitteromri-ux/vo2max-calculator-options` (new, public, GitHub Pages from main `/`)
+- Live: https://gitteromri-ux.github.io/vo2max-calculator-options/ (chooser) with `/1/` original colours upscaled, `/2/` LLA night, `/3/` LLA daylight
+- Change: three designs of the Session 2 VO2max calculator for Harel to choose from. Calculation script byte-identical to the original SharePoint file in all three. LLA production site untouched.
+- SHA: e3211cf (initial), follow-up favicon commit on main
+- Rollback: delete the repo or disable Pages (`gh api -X DELETE repos/gitteromri-ux/vo2max-calculator-options/pages`); nothing else depends on it.
+- Open: three table cut-offs differ by 0.1 from the Cooper table as reprinted by Garmin (Men 60–69 Excellent 39.6 vs 39.5; Women 20–29 Fair 36.0 vs 36.1; Women 50–59 Fair 30.2 vs 30.1). Left as in the original file. Publishing the chosen design on the LLA domain needs Omri's go.
