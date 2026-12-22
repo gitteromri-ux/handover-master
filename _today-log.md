@@ -3708,3 +3708,9 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - SHA: f1a088e (parent 9ef9412). Backup tag: backup/20261222-1700-pre-dates-dec30-31.
 - Rollback: `git revert f1a088e && git push origin main`.
 - Known: on Jan 1 ET the bar returns to zeros when the $79 price ends; bar wording still says "Black Friday".
+
+## 2026-12-22 17:25 IST — LLA enroll form: seat labels, Jan 10 badge, desktop fit
+- Repo: Longevity-Academy/Longevity-Academy.github.io (main), live https://www.longevitylifeacademy.com/
+- Change (index.html only, display only): seats text Dec 23 = 2, Dec 24 = 3 (Omri); no seats label on Dec 30 / Dec 31; on screens 900px and wider the Jan 10 badge is one clean pill reading "Limited seats" (as on phones) and the gaps under the date list are tighter so Continue and the refund/policy lines are fully visible; on short wide screens (under 890px tall) the Continue block stays pinned in view. Options, course/semester IDs, price, checkout.html, tracking untouched. Order body re-checked held (not sent): Dec 30 -> 170773 / 2397 / $79.
+- SHA: 620ef69 (on top of 92107de, an unrelated Bar-Ilan commit from another task; previous LLA commit f1a088e).
+- Rollback: `git revert 620ef69 && git push origin main`.
