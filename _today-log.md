@@ -3699,3 +3699,12 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
   - Ad set and both ads set ACTIVE 14:59 IST at $150/day (Omri approved above the December cap; month spend was $31,495.51). BF 52684098188828 and Hot 52673824399628 not touched (last update 13:55 IST, before this work).
   - Open: CRM id #108814 shared with BF and Hot; Hot's live ad 52683018696028 still carries November offer copy.
   - Rollback: pause 52689407273828 (`status=PAUSED`). Previous targeting saved in session file optc/adset_52689407273828.json.
+
+## 2026-12-22 17:10 IST — LLA site: Dec 30 / Dec 31 date tiles + promo clock
+- Repo: Longevity-Academy/Longevity-Academy.github.io (main), live https://www.longevitylifeacademy.com/
+- Change (index.html only, 6 lines): enroll form shows two more December tiles (Dec 30 -> existing Dec 9 option 170773/2397, Dec 31 -> existing Dec 10 option 170774/2397; display only). Running class stays selectable 21 days instead of 14. Top promo clock END moved from Dec 17 07:59:59 UTC to Jan 1 04:59:59 UTC (= Dec 31 11:59:59 PM ET, the DEADLINE in nov/lla-promo.js) so it no longer shows zeros. Partner add-on END (bf-duo-js), checkout.html, thank-you.html, nov/* untouched.
+- Seat texts for Dec 30 (6) and Dec 31 (4) copied from Dec 23/24 — ASSUMED, not given by Omri.
+- Checks (private copies, all outside requests held, nothing sent): order body, pixel calls, dataLayer and CAPI relay posts identical old vs new apart from random IDs; Dec 22/25/30/31/Jan 1 clocks; phone + desktop.
+- SHA: f1a088e (parent 9ef9412). Backup tag: backup/20261222-1700-pre-dates-dec30-31.
+- Rollback: `git revert f1a088e && git push origin main`.
+- Known: on Jan 1 ET the bar returns to zeros when the $79 price ends; bar wording still says "Black Friday".
