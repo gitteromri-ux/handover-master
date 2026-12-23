@@ -3725,3 +3725,11 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - On Jan 1 ET the guarantee ends by itself and the regular $169 applies: decide the January offer before then.
 - Open, not deployed: Continue stays locked on "Opening secure payment…" after Back from payment (real visitor El Paso 23 Dec 02:08 IST hit it). Fix tested on private copy (dates/fix), awaiting Omri's go.
 - Rollback: git revert 58aa59b && git push origin main
+
+## 2026-12-23 16:10 IST — LLA enroll form: two fixes live (approved by Omri 15:40 "I need it live")
+- Repo: Longevity-Academy/Longevity-Academy.github.io (main)
+- bdf1639 — Continue unlocks when a buyer returns from the payment page with Back (index.html, +3 lines). Backup tag backup/20261223-1545-pre-continue-unlock (58aa59b).
+- 60127e2 — Laptop-only freeze on the date screen fixed: layout guard re-set class `lla-fixfoot` on every run and re-triggered itself until the tab hung ~15 s after the date screen opened (index.html, 2 lines). Backup tag backup/20261223-1615-pre-desktop-freeze-fix (bdf1639).
+- Verified live: phone 390 px and laptop 1366 px, $79 shown, Continue press / return / second press OK, laptop responsive 39 s on date screen; Datadog synthetic fis-u7i-n8u passed on phone and laptop, US East and West.
+- Sandbox test purchases (staging CRM only, Airwallex test card): orders 8113175 (Android), 8113177 (iPhone engine) paid $79; decline case shows the only red message.
+- Rollback: `git revert 60127e2 bdf1639 && git push origin main`
