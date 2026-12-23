@@ -3733,3 +3733,11 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Verified live: phone 390 px and laptop 1366 px, $79 shown, Continue press / return / second press OK, laptop responsive 39 s on date screen; Datadog synthetic fis-u7i-n8u passed on phone and laptop, US East and West.
 - Sandbox test purchases (staging CRM only, Airwallex test card): orders 8113175 (Android), 8113177 (iPhone engine) paid $79; decline case shows the only red message.
 - Rollback: `git revert 60127e2 bdf1639 && git push origin main`
+
+## 2026-12-23 16:53–17:01 IL — LLA checkout thread: TEST Purchase sent to Meta on owner's order ("Capi 100% sign off ... like u showed me in longevity. Right now", 16:52)
+
+- SENT 16:53:59 IL: one server Purchase through the live relay (lla-ac-events /api/meta/capi), event id / order id QATEST23DEC1653, value 79 USD, test code TEST92187, fictional identity (qa.test23dec@longevitylifeacademy.com), made-up click ID TESTQA20261223, Android Chrome device string. Relay reply VERIFIED: meta_status 200, events_received 1, fbtrace AveLpnBMt-Fm1qQvEV2H7iF, release match-keys-20261213, click ID kept_exact.
+- NOT a paid order. EXCLUDE from every count: 1 Purchase / $79, Dec 23, 16:00 hour IL, server only. Meta events cannot be deleted. Meta may credit it to any ad set.
+- Read 17:00 IL: Meta dataset hourly record ends at the 15:00 hour (16:00 hour not posted yet); ads report shows 0 purchases today on BF 52684098188828, Hot 52673824399628, Option C 52689407273828.
+- Also this hour (no live change): Samsung-identity sandbox purchase 8113183 passed; iPhone-engine full flow 8113182 passed (video tags stripped in test engine); nine-browser Datadog batch 4b2026b6 9/9; diff c0f1949..60127e2 shows no tracking line and no checkout.html change.
+- No change to site, Meta settings, CRM or tracking code. Rollback: none possible for the Meta event.
