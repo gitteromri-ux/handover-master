@@ -3741,3 +3741,10 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Read 17:00 IL: Meta dataset hourly record ends at the 15:00 hour (16:00 hour not posted yet); ads report shows 0 purchases today on BF 52684098188828, Hot 52673824399628, Option C 52689407273828.
 - Also this hour (no live change): Samsung-identity sandbox purchase 8113183 passed; iPhone-engine full flow 8113182 passed (video tags stripped in test engine); nine-browser Datadog batch 4b2026b6 9/9; diff c0f1949..60127e2 shows no tracking line and no checkout.html change.
 - No change to site, Meta settings, CRM or tracking code. Rollback: none possible for the Meta event.
+
+## 2026-12-23 17:12 IL — LLA checkout thread: second TEST Purchase, with a REAL ad click ID, on owner's order ("Do it woth the adclick id like before", 17:11)
+
+- SENT 17:12:02 IL: one server Purchase through the live relay, event id / order id QATEST23DEC1712, value 79 USD, test code TEST92187, no email/phone. Click ID = the genuine fbclid of a real visitor's ad click today 14:29:17 IL (Chicago, iPhone Facebook app, Option C ad set 52689407273828, ad 52689433743428), read from PostHog; fbc built as fb.1.<click time ms>.<fbclid>, same device string as that visit. Relay reply VERIFIED: meta_status 200, events_received 1, fbtrace Av8Fqf8vIvk_KcHuyBI1cUS, click ID kept_exact (214 chars).
+- NOT a paid order. EXCLUDE from every count: 1 Purchase / $79, Dec 23, 17:00 hour IL, server only, expected on Option C by click. That Chicago visitor did not buy. Meta events cannot be deleted.
+- Read through 17:19 IL: ads report 0 purchases today on Option C, BF, Hot. Still reading.
+- No change to site, Meta settings, CRM or tracking code.
