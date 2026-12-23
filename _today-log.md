@@ -3772,3 +3772,10 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - UNREAD: four home-page lla_error_shown entries after the 17:39 fix (Burlington 17:46/17:48, Roanoke 19:11, Fresno 20:02, Singapore 20:05), box leadGenV2ThankYou; text not read. Two "Java object is gone" exceptions (Burlington, Fresno, Facebook Android in-app browser).
 - Since 17:39 fix: one US visitor opened the enroll form (Burlington, Android, 17:48) and left within seconds.
 - Owner said at 20:24 "Youre fired"; no site, Meta, CRM or tracking change made after 17:39.
+
+## 2026-12-23 23:50 IST — PostHog checkout alert (no site change)
+- Repo: none. PostHog project 819927 only. Live site, ads and tracking untouched (live HEAD 7b199c8).
+- Change: saved SQL insight 15910168 (short id 3EQhMNiN) "LLA checkout problems seen by real visitors (last hour)" and alert 01a2a4e1-cb7a-7f32-b2be-5c71d6231ee4, hourly, emails gitter.omri@gmail.com when count > 0. Events: lla_pay_form_not_ready, lla_pay_error, lla_pay_box_error, lla_pay_needs_review, lla_dead_end_shown, lla_red_message_shown; tests and robot runs excluded.
+- Not proven: a real firing email (no real-visitor problem has occurred since creation).
+- Evening reads: 3 lost checkouts (El Paso 02:11, Norfolk 05:11, Brooklyn 06:28 IST) were all before 58aa59b ($79 guarantee, live 08:16 IST). 6 of 7 staging purchases paid through 23:15-23:19; two slow "Reserving your seat" runs (40 s+, 60 s+) on staging CRM, cause not found, not repeated in 18 timed runs (3.3-7.1 s). Four purchase ads: link, tags, fbclid and pixel checked. Datadog fis-u7i-n8u 150/150 passed 20:37-23:42.
+- Rollback: delete the alert and insight in PostHog.
