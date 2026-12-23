@@ -3748,3 +3748,9 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - NOT a paid order. EXCLUDE from every count: 1 Purchase / $79, Dec 23, 17:00 hour IL, server only, expected on Option C by click. That Chicago visitor did not buy. Meta events cannot be deleted.
 - Read through 17:19 IL: ads report 0 purchases today on Option C, BF, Hot. Still reading.
 - No change to site, Meta settings, CRM or tracking code.
+
+## 2026-12-23 17:26 IL — LLA checkout thread: test Purchase QATEST23DEC1712 CREDITED on Option C ad (VERIFIED)
+
+- VERIFIED 17:26:22–17:26:48 IL (Meta ads report): ad "OptC | Blueprint v21 Particels 19 Sec | 4x5 Feed | Dec final seats | 22.12.26" (52689433743428), ad set Option C 52689407273828: 1 purchase, $79, credited by 1-day click. First seen 14 min 20 s after the send. BF 52684098188828 and Hot 52673824399628: 0 purchases today.
+- This is the TEST event QATEST23DEC1712, not a sale. EXCLUDE 1 purchase / $79 from Option C on Dec 23. The earlier test QATEST23DEC1653 (made-up click ID) has no ad credit as of 17:26.
+- Datadog fis-u7i-n8u since release 60127e2: 78 runs, 77 passed, 1 failed (17:12:32 IL, laptop, us-west-2: page took 21 s to load, enroll form not shown within 30 s; the three other runs that minute and all later runs passed; cause not established). PostHog since release: 14 page views / 13 visitors, 0 errors, 0 rage clicks.
