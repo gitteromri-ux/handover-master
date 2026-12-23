@@ -1,0 +1,49 @@
+--- /tmp/w/handover-master/projects/french-atelier-golden-relay/lib/fa-capi.js	2026-11-04 20:52:54.003043024 +0000
++++ proposed/fa-capi.js	2026-12-23 14:48:10.486867798 +0000
+@@ -12,11 +12,14 @@
+ const crypto = require('crypto');
+ const { resolveFbc } = require('./click-id');
+ 
+-const RELEASE = 'fa-strict-20261020-1';
++const RELEASE = 'fa-foundation-20261223-1';
+ const ORIGIN = 'https://www.frenchatelierlive.com';
+ const PATHS = ['/french-course-enroll.html', '/culture-capsules-enroll.html', '/enroll-checkout.html'];
+ const SOURCE = 'french-atelier';
+-const EVENTS = ['PageView', 'ViewContent', 'AddToCart', 'InitiateCheckout', 'Purchase'];
++const STORE_PATHS = ['/course-store','/course-store.html'];
++PATHS.push(...STORE_PATHS);
++const STORE_ACTIONS = ['Enroll_Click','Pay_Click'];
++const EVENTS = ['PageView', 'ViewContent', 'AddToCart', 'InitiateCheckout', 'Purchase', ...STORE_ACTIONS];
+ const COMMERCE = ['AddToCart', 'InitiateCheckout', 'Purchase'];
+ const GRAPH_BASE = 'https://graph.facebook.com/v21.0/';
+ const PRODUCT_LINE = 'french_atelier';
+@@ -85,13 +88,19 @@
+   if (body.test_event_code !== undefined && !TEST_RE.test(testCode)) return { status: 400, error: 'invalid_test_event_code' };
+ 
+   const warnings = [];
+-  const plan = classify(body);
++  const store = STORE_PATHS.includes(pageUrl(body)?.pathname);
++  if (!store && STORE_ACTIONS.includes(name)) return {status:400,error:'unknown_event'};
++  const plan = store ? {...PLANS['fa-course'],value:79} : classify(body);
++  if(store && ((body.plan && body.plan!=='fa-course') ||
++    (body.content_ids && (!Array.isArray(body.content_ids) || body.content_ids.length!==1 || body.content_ids[0]!=='fa-course'))))
++    return {status:400,error:'wrong_store_product'};
+   let value = Number(body.value);
+   const currency = String(body.currency || 'USD').trim().toUpperCase();
+   let orderId = '';
+   if (COMMERCE.includes(name)) {
+     if (!Number.isFinite(value) || value <= 0) return { status: 400, error: 'invalid_value' };
+     if (currency !== 'USD') return { status: 400, error: 'invalid_currency' };
++    if(store && value!==plan.value)return {status:400,error:'wrong_store_amount'};
+     if (name === 'Purchase') {
+       orderId = String(body.order_id || '').trim();
+       if (!ORDER_RE.test(orderId)) return { status: 400, error: 'missing_order_id' };
+@@ -146,6 +155,8 @@
+     } else if (body.content_name) cd.content_name = String(body.content_name).slice(0, 120);
+     if (name === 'Purchase') cd.order_id = orderId;
+     event.custom_data = cd;
++  } else if (store && (name === 'ViewContent' || STORE_ACTIONS.includes(name))) {
++    event.custom_data = {content_ids:[plan.content_id],content_type:'product',content_name:plan.content_name,product_line:PRODUCT_LINE};
+   } else if (name === 'ViewContent') {
+     event.custom_data = {
+       content_ids: Object.keys(PLANS),
