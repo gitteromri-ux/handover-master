@@ -3714,3 +3714,14 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Change (index.html only, display only): seats text Dec 23 = 2, Dec 24 = 3 (Omri); no seats label on Dec 30 / Dec 31; on screens 900px and wider the Jan 10 badge is one clean pill reading "Limited seats" (as on phones) and the gaps under the date list are tighter so Continue and the refund/policy lines are fully visible; on short wide screens (under 890px tall) the Continue block stays pinned in view. Options, course/semester IDs, price, checkout.html, tracking untouched. Order body re-checked held (not sent): Dec 30 -> 170773 / 2397 / $79.
 - SHA: 620ef69 (on top of 92107de, an unrelated Bar-Ilan commit from another task; previous LLA commit f1a088e).
 - Rollback: `git revert 620ef69 && git push origin main`.
+
+## 2026-12-23 08:31 IST — LLA checkout: $79 month 1 guarantee restored (approved by Omri 08:15 "I want this done")
+- Repo: Longevity-Academy/Longevity-Academy.github.io (main, live www.longevitylifeacademy.com)
+- Cause found: the 7 Dec guarantee in nov/eteacher-ecomm.js (bfSaleOn) ended Dec 16 11:59 PM PT while the $79 offer runs to Dec 31 ET. Since Dec 17 a failed promo check quoted $169. Real case: Norfolk VA, iPhone Instagram browser, 23 Dec 05:11 IST, payment created at $169.00 (int_nlpdj6ddxhpc3pt89nw), left without paying (PostHog session 01a2a0e0-4c34-7dae-8ffa-ff51b47e9ead).
+- Change (2 files, 3 lines): nov/eteacher-ecomm.js activePrice(): monthly order is $79 + 4 x $169 until 2026-12-31T23:59:59-05:00 regardless of promo file / storage / promo=off; 2-seat add-on keeps Dec 16 end. index.html Continue link: promo=on by default, promo=off only if the page address says so or after the deadline.
+- SHA: 58aa59b. Backup tag: backup/20261223-0825-pre-79-guarantee (at 620ef69).
+- Proof on live site (phone size, all outgoing posts blocked, no CRM lead, no Meta event): order body FirstPayment 79 / 4 / 676 in five cases: normal, saved code not returned, promo file blocked on home page, promo file blocked on payment page, address with promo=off.
+- Not verified: price text on payment page and card charge amount (need a real order). Watch the next real checkout's "Live Airwallex intent ... USD" line in PostHog.
+- On Jan 1 ET the guarantee ends by itself and the regular $169 applies: decide the January offer before then.
+- Open, not deployed: Continue stays locked on "Opening secure payment…" after Back from payment (real visitor El Paso 23 Dec 02:08 IST hit it). Fix tested on private copy (dates/fix), awaiting Omri's go.
+- Rollback: git revert 58aa59b && git push origin main
