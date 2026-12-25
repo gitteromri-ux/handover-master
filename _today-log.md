@@ -3812,3 +3812,12 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - SENT 21:37:07 IL, one POST to fa-leads-proxy /api/meta/capi only: Purchase, event id / order id QATEST25DEC2137, 79 USD, plan fa-course, no email, phone or test code. Relay reply VERIFIED: {"ok":true,"meta_status":200,"events_received":1,"fbtrace_id":"AKSqoBtTBDFSqgNne0UQpmF","fa":{"release":"fa-store-20261225-clicklog","event_name":"Purchase","event_id":"QATEST25DEC2137","plan":"fa-course","fbc_state":"kept_exact","test_event_code":null,"warnings":[]}}
 - NOT a paid order. Exclude 1 Purchase / $79 from every count on dataset 4075596186030950. That visitor did not buy. Meta events cannot be deleted.
 - No eTeacher API call. No change to site, relay, Meta settings or CRM in this step. Ad-set credit not read yet; next check 22:00 IL.
+
+## 2026-12-25 23:07 IL — French Atelier store: SECOND and final TEST Purchase with a real ad click ID sent (owner approval "go relay", 20:54)
+
+- VERIFIED 23:07 IL before sending: first test QATEST25DEC2137 (sent 21:37) counted by Meta on dataset 4075596186030950 (21:00 hour IL, 1 server Purchase) but NOT credited to ad set 120251212250640546 after 90 minutes: 0 purchases on the three active ads, today and yesterday.
+- FA-CLICK-TEST SENT QATEST25DEC2307 23:07 IL click=fb.1.1798231883322.PAZXh0bgNhZW0BMABwZG9mAmZkaWQWUUzuNmxlMz4L0zIYLdgu5UWPjfCSwGFkaWQBqzi2JAC44nNydGMGYXBwX2lkDzEyNDAyNDU3NDI4NzQxNAABp_fSTkzOWi0XrjtCcKrK25Ahy7owGenxCg0zvhuOvwK6R5HGEpIFByZhQhcu_aem_VarNfTekWoFWYTYguQx2Aw
+- Click ID source: relay runtime log, /course-store PageView of a real visitor at 22:51:23 IL, "qa":false, state kept_exact, 201 characters, newest of three new real clicks in the last hour. Not invented, not altered.
+- SENT 23:07:35 IL, one POST to fa-leads-proxy /api/meta/capi only: Purchase, event id / order id QATEST25DEC2307, 79 USD, plan fa-course, no email, phone or test code. Relay reply VERIFIED: {"ok":true,"meta_status":200,"events_received":1,"fbtrace_id":"AfPqB0OuyuOX7jXkLDo33nK","fa":{"release":"fa-store-20261225-clicklog","event_name":"Purchase","event_id":"QATEST25DEC2307","plan":"fa-course","fbc_state":"kept_exact","test_event_code":null,"warnings":[]}}
+- NOT a paid order. Exclude 1 Purchase / $79 from every count on dataset 4075596186030950. Running total of tests to exclude on Dec 25: 2 Purchases / $158 (QATEST25DEC2137, QATEST25DEC2307). Meta events cannot be deleted.
+- This is the last test allowed (two maximum). No eTeacher API call. No change to site, relay, Meta settings or CRM in this step.
