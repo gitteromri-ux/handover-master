@@ -1,0 +1,27 @@
+--- /tmp/relay_orig/lib/fa-capi.js	2026-12-25 18:20:06.409974179 +0000
++++ /tmp/relay_full/lib/fa-capi.js	2026-12-25 18:20:06.417974179 +0000
+@@ -12,7 +12,7 @@
+ const crypto = require('crypto');
+ const { resolveFbc } = require('./click-id');
+ 
+-const RELEASE = 'fa-store-20261224-1';
++const RELEASE = 'fa-store-20261225-clicklog';
+ const ORIGIN = 'https://www.frenchatelierlive.com';
+ const PATHS = ['/french-course-enroll.html', '/culture-capsules-enroll.html', '/enroll-checkout.html', '/culture-capsules.html', '/french-course-enroll', '/culture-capsules-enroll', '/enroll-checkout', '/culture-capsules'];
+ const SOURCE = 'french-atelier';
+@@ -188,6 +188,15 @@
+   body = parseBody(body === undefined ? req.body : body);
+   if (!isFaRequest(req, body)) return res.status(400).json({ error: 'not_fa_request' });
+   const u = pageUrl(body);
++  /* TEMPORARY, 2026-12-25, owner-ordered ad-credit test: write the Meta click id of a course-store
++   * page view to the runtime log (kept one hour by Vercel). Changes nothing sent to Meta and can
++   * never throw. Remove after the test. */
++  try {
++    if (body && body.event_name === 'PageView' && STORE_PATHS.indexOf(u.pathname) !== -1) {
++      const c = resolveFbc(body.fbc, body.url, now);
++      if (c.value) console.log('FA_CLICK ' + JSON.stringify({ fbc: c.value, state: c.state, qa: QA_RE.test(u.search), t: now }));
++    }
++  } catch (_) {}
+   if (QA_RE.test(u.search)) {
+     res.setHeader('x-fa-plan', 'qa_excluded');
+     return res.status(200).json({ ok: false, skipped: 'qa_excluded', release: RELEASE });

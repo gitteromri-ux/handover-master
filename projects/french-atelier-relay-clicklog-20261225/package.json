@@ -1,0 +1,9 @@
+{
+  "name": "fa-leads-proxy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "French Atelier eTeacher leads CORS proxy (ProductID 25). Separate from Longevity.",
+  "engines": {
+    "node": "24.x"
+  }
+}
