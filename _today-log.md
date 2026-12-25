@@ -3821,3 +3821,11 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - SENT 23:07:35 IL, one POST to fa-leads-proxy /api/meta/capi only: Purchase, event id / order id QATEST25DEC2307, 79 USD, plan fa-course, no email, phone or test code. Relay reply VERIFIED: {"ok":true,"meta_status":200,"events_received":1,"fbtrace_id":"AfPqB0OuyuOX7jXkLDo33nK","fa":{"release":"fa-store-20261225-clicklog","event_name":"Purchase","event_id":"QATEST25DEC2307","plan":"fa-course","fbc_state":"kept_exact","test_event_code":null,"warnings":[]}}
 - NOT a paid order. Exclude 1 Purchase / $79 from every count on dataset 4075596186030950. Running total of tests to exclude on Dec 25: 2 Purchases / $158 (QATEST25DEC2137, QATEST25DEC2307). Meta events cannot be deleted.
 - This is the last test allowed (two maximum). No eTeacher API call. No change to site, relay, Meta settings or CRM in this step.
+
+## 2026-12-25 23:37 IL — French Atelier: test Purchase CREDITED on ad set 120251212250640546 (VERIFIED)
+
+- FA-CLICK-TEST DONE credited
+- VERIFIED 23:36:56-23:37:11 IL (Meta ads report, Dec 25): ad "FA | Foundation | Xmas 55% | Philippe 68s" (120252169976330546), ad set 120251212250640546: 1 purchase, $79.00, credited by 1-day click (also 7-day click; 1-day view: none). Hour listed: 23:00-23:59 IL, which matches the second test QATEST25DEC2307 (sent 23:07:35, click 22:51:23). Not present at the 23:07:01 read. First seen 29 min 21 s after that send.
+- The first test QATEST25DEC2137 (sent 21:37, click 21:06) is counted on the dataset (21:00 hour, 1 server Purchase) and has NO ad credit as of 23:37, two hours after the send. Cause not established.
+- Both are TEST events, not sales. EXCLUDE from Dec 25: 2 Purchases / $158 on dataset 4075596186030950, and 1 purchase / $79 from ad Philippe 68s and ad set 120251212250640546 (reported cost per purchase $221.98 is not real). Meta events cannot be deleted.
+- Automation d2216010-e49a-48fa-a6b0-272f79b6560c paused after this read. Relay still carries the temporary click-ID log line (release fa-store-20261225-clicklog); removal waits for the owner's words "remove log".
