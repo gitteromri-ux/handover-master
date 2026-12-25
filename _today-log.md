@@ -3804,3 +3804,11 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - VERIFIED live 20:55-21:00 IL: deployment Ready and aliased to fa-leads-proxy.vercel.app; /api/meta/capi health 200 with the new release and configured true; preflight 204 with the site origin; QA control 200 qa_excluded (nothing sent to Meta); wrong origin 400; the QA control's click ID appeared in the runtime log; /api/ecomm/health 200, production configured, gateway mode; /api/leads 200. GET and OPTIONS on this relay answer locally (read in the source first), so NO eTeacher API call was made.
 - NOT observed yet: a real visitor's server event on the new deployment (0 ad clicks since 17:00 IL); a real checkout through the new deployment.
 - NEXT: on the first real ad click, send ONE test Purchase (79 USD, order id QATEST25DEC<HHMM>) with that click ID through /api/meta/capi only. It is NOT a paid order and must be excluded from every count. Then remove the temporary log line on the owner's word.
+
+## 2026-12-25 21:37 IL — French Atelier store: TEST Purchase with a REAL ad click ID sent (owner approval "go relay", 20:54)
+
+- FA-CLICK-TEST SENT QATEST25DEC2137 21:37 IL click=fb.1.1798225598430.IwZXh0bgNhZW0BMABwZG9mBWZkaWQWUUyaye6xqMAvBXV3LgKKw7MJjtk0TWFkaWQBqzi2JASJcnNydGMGYXBwX2lkCjY2Mjg1NjgzNzkAAR9AphYzFOBzVPbKSfjN5GdlEI8WI3_DxJqOdoSbx95oEmnISdtLFLO352cQLw_aem_UGTWEEQxrcW8ffiLbGMfPg
+- Click ID source: relay runtime log (release fa-store-20261225-clicklog), /course-store PageView of a real visitor at 21:06:38 IL, "qa":false, state kept_exact, 195 characters. Not invented, not altered.
+- SENT 21:37:07 IL, one POST to fa-leads-proxy /api/meta/capi only: Purchase, event id / order id QATEST25DEC2137, 79 USD, plan fa-course, no email, phone or test code. Relay reply VERIFIED: {"ok":true,"meta_status":200,"events_received":1,"fbtrace_id":"AKSqoBtTBDFSqgNne0UQpmF","fa":{"release":"fa-store-20261225-clicklog","event_name":"Purchase","event_id":"QATEST25DEC2137","plan":"fa-course","fbc_state":"kept_exact","test_event_code":null,"warnings":[]}}
+- NOT a paid order. Exclude 1 Purchase / $79 from every count on dataset 4075596186030950. That visitor did not buy. Meta events cannot be deleted.
+- No eTeacher API call. No change to site, relay, Meta settings or CRM in this step. Ad-set credit not read yet; next check 22:00 IL.
