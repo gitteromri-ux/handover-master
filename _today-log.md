@@ -3839,3 +3839,9 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - TEST EVENTS TO EXCLUDE on dataset 4075596186030950, Dec 27: 1 AddToCart fa_atc_QATEST27DEC1906 and 1 InitiateCheckout fa_ic_QATEST27DEC1906 ($79, server, 19:06:54 IL, Meta 200 / events_received 1), plus the 19:07 test visit: 1 PageView, 1 ViewContent, 1 Enroll_Now_Click, 1 Enroll_Click (browser + server). Not real visitors. Meta events cannot be deleted.
 - Ad credit of the test AddToCart on ad 120252169976330546: none at 19:18 IL (12 minutes after send).
 - Screenshots: projects/french-atelier-store-funnel-test-20261227/French-Atelier-store-funnel-test-27-Dec.pdf
+
+## 2026-12-27 21:25 IL — French Atelier: test AddToCart and InitiateCheckout CREDITED on the ad (VERIFIED)
+
+- VERIFIED 21:24 IL (Meta ads report, Dec 27): ad "FA | Foundation | Xmas 55% | Philippe 68s" (120252169976330546), ad set 120251212250640546: 1 add to cart, 1 checkout initiated, 0 purchases. These are the TEST events fa_atc_QATEST27DEC1906 / fa_ic_QATEST27DEC1906 sent 19:06:54 IL. Dataset 4075596186030950, 19:00 IL hour: AddToCart 1, InitiateCheckout 1.
+- EXCLUDE from Dec 27 on the ad and ad set: 1 add to cart, 1 checkout initiated. Real carts from the ad on Dec 27: 0. Ad set today at 21:24: $366.27, 43 link clicks, 30 landing page views.
+- Bank verification window fix: still NOT deployed, waits for the owner's word.
