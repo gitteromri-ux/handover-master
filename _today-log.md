@@ -3868,3 +3868,14 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Tracking from the page itself: AddToCart fa_atc_8120513 and InitiateCheckout fa_ic_8120513, each browser pixel 200 and server (Meta 200, events_received 1), $79 USD, click ID kept exact, same event ID on both sides. Live Airwallex card form loaded (checkout.airwallex.com).
 - TEST EVENTS TO EXCLUDE on dataset 4075596186030950 and on ad 120252169976330546 (Dec 27, 22:00 IL hour): 2 PageView, 2 ViewContent, 1 Enroll_Now_Click, 1 Enroll_Click, 1 AddToCart, 1 InitiateCheckout; on the ad: 1 landing page view, 1 add to cart, 1 checkout initiated. Running total of test carts on the ad for Dec 27: 2 add to cart, 2 checkouts initiated.
 - Sandbox rehearsal before the live run: staging order 8119912 (qa.fa.20261227.dry@example.com).
+
+## 2026-12-28 00:55 IL — French Atelier store: one-tap hero button and bank verification window fix PUBLISHED
+
+- Owner's word (00:33 IL): "You can do whatever is needed as long as it doesn't ruin anything." Owner's limits the same night: no learning reset, no new ad set. Nothing was changed in Meta.
+- Commit 7ecf261 on gitteromri-ux/french-atelier main, file course-store.html only. Backup tag before the change: backup/20261228-0050-pre-one-tap-3ds (commit 1437157). Rollback: git revert 7ecf261, or restore course-store.html from the tag.
+- Change 1 (payment box): style rule "#threeDs iframe{height:100%!important}" so the Airwallex bank verification window is full height on phones (it was cut to 150 px by css/mobile-fix.css line 1405).
+- Change 2 (landing box): the hero button "Enroll for $79 today" opens the checkout form directly, same action as the tuition button; it fires Enroll_Now_Click then Enroll_Click. Sticky bar and menu links still scroll to the price.
+- Build check: only the two encrypted boxes differ from the previous live file; the payment box is byte-identical to the candidate tested at 19:16.
+- Sandbox test before publishing (iPhone profile, staging CRM, Airwallex test card): one tap opened the form; bank window 659 px; paid; staging order 8119914; payment report 204. Regression: tuition button still opens the form on phone; hero button opens the form on desktop; 0 page errors.
+- Staging test records created tonight: orders 8119912, 8119914 and the others from these runs (qa.fa.20261227.*@example.com, qa.fa.20261228.*@example.com). One sandbox run at 00:40 hit the page's "enrollment system was slow to answer" fallback (staging CRM reply over the page's time limit); the next two runs answered in 3 s.
+- Live file verified equal to the built candidate at 00:45:12 (md5 f28339ae59d6717a6a846ef4ef2b1854).
