@@ -3845,3 +3845,11 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - VERIFIED 21:24 IL (Meta ads report, Dec 27): ad "FA | Foundation | Xmas 55% | Philippe 68s" (120252169976330546), ad set 120251212250640546: 1 add to cart, 1 checkout initiated, 0 purchases. These are the TEST events fa_atc_QATEST27DEC1906 / fa_ic_QATEST27DEC1906 sent 19:06:54 IL. Dataset 4075596186030950, 19:00 IL hour: AddToCart 1, InitiateCheckout 1.
 - EXCLUDE from Dec 27 on the ad and ad set: 1 add to cart, 1 checkout initiated. Real carts from the ad on Dec 27: 0. Ad set today at 21:24: $366.27, 43 link clicks, 30 landing page views.
 - Bank verification window fix: still NOT deployed, waits for the owner's word.
+
+## 2026-12-27 21:50 IL — French Atelier store: zero-cart check (read-only)
+
+- Correction to exclusions: the 19:07 IL test visit used a real Philippe click ID, so Meta counts it on the ad. EXCLUDE from Dec 27 on ad 120252169976330546: 1 landing page view, 1 content view (19:00 hour), in addition to 1 add to cart and 1 checkout initiated. Net Dec 27 at 21:26: 29 landing page views; net since launch: 98.
+- Dataset 4075596186030950, Dec 24-27, all French pages, tests included: Enroll_Now_Click 9 browser / 8 server; Enroll_Click 6 browser / 4 server; AddToCart 10, all server, 8 desktop and 2 iPhone (both iPhone ones are my tests of Dec 24 21:00 and Dec 27 19:06); InitiateCheckout same. No browser AddToCart exists in the dataset.
+- Relay log, last 60 minutes at 21:27: two real store visits (21:04:25, 21:23:34), both with exact click ID; the 21:23 visitor sent one more event six seconds later. No order call (/api/lead/ecomm) in that hour.
+- Link test with tracking excluded (qa=1): the ad link opens the store; a link whose #invite code is missing, URL-encoded or followed by "?" is sent to the homepage ("Talk to an Advisor"), with no price and no enrollment. Tags appended after the code with "&" still open the store.
+- Not exercised by me: a live order from a phone (form step 2 to the live CRM). Staging passes. Ehud's rule applies.
