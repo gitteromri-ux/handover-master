@@ -3889,3 +3889,4 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Learning: this is a targeting edit, so Meta restarts the learning phase. Before the edit the ad set was in learning with 1 conversion in the window, which is the Dec 25 test purchase; 0 real purchases.
 - ROLLBACK: previous targeting saved in projects/french-atelier-store-funnel-test-20261227/adset-120251212250640546-targeting-before-20261228.json; restoring it means removing the interest layer (flexible_spec).
 - Status right after publishing: ad set and ad "In process" (Meta applying the edit).
+- 00:50-00:55 IL: after the targeting edit the ad set is ACTIVE and the ad "Philippe 68s" (120252169976330546) is PENDING_REVIEW; it does not deliver until Meta approves it. Read-only watch created: automation c7af3315-7c5e-4e39-9cf5-cdc82ca4007b, every 15 minutes from 01:05 to 04:35 IL, reports here; notifies on ad status change or a first cart, checkout or purchase dated Dec 28.
