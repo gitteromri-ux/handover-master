@@ -3879,3 +3879,13 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Sandbox test before publishing (iPhone profile, staging CRM, Airwallex test card): one tap opened the form; bank window 659 px; paid; staging order 8119914; payment report 204. Regression: tuition button still opens the form on phone; hero button opens the form on desktop; 0 page errors.
 - Staging test records created tonight: orders 8119912, 8119914 and the others from these runs (qa.fa.20261227.*@example.com, qa.fa.20261228.*@example.com). One sandbox run at 00:40 hit the page's "enrollment system was slow to answer" fallback (staging CRM reply over the page's time limit); the next two runs answered in 3 s.
 - Live file verified equal to the built candidate at 00:45:12 (md5 f28339ae59d6717a6a846ef4ef2b1854).
+
+## 2026-12-28 00:49 IL — Meta: store ad set 120251212250640546 narrowed to the hottest ~200k (owner's order)
+
+- Owner's order (00:46 IL): "Go into Meta. Make sure it's the hottest 200,000 ... 250,000 people. You can't use prehistoric leads. That exists for French ateliers course. Not capsules. Do it now."
+- ONE EDIT, targeting only, published 00:49:03 IL: added a required interest layer to the existing audience. People must be in "LAL 1% US — FA Purchasers 232" (lookalike of course buyers) AND have at least one of: French language (6003486062469), Culture of France (6003068058715), Foreign language (6003647254116). No lead list and no lead lookalike is used.
+- Unchanged: US, ages 45-65, all genders, Facebook + Instagram feed/story/reels, exclusions (90-day lead submitters, 232 purchasers), Advantage+ audience off, budget $279/day, schedule, optimisation (Purchase), ads.
+- Meta estimate: before 1,700,000-2,000,000; after 194,800-229,200 (read 00:49 IL).
+- Learning: this is a targeting edit, so Meta restarts the learning phase. Before the edit the ad set was in learning with 1 conversion in the window, which is the Dec 25 test purchase; 0 real purchases.
+- ROLLBACK: previous targeting saved in projects/french-atelier-store-funnel-test-20261227/adset-120251212250640546-targeting-before-20261228.json; restoring it means removing the interest layer (flexible_spec).
+- Status right after publishing: ad set and ad "In process" (Meta applying the edit).
