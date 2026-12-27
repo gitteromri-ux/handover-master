@@ -3853,3 +3853,9 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Relay log, last 60 minutes at 21:27: two real store visits (21:04:25, 21:23:34), both with exact click ID; the 21:23 visitor sent one more event six seconds later. No order call (/api/lead/ecomm) in that hour.
 - Link test with tracking excluded (qa=1): the ad link opens the store; a link whose #invite code is missing, URL-encoded or followed by "?" is sent to the homepage ("Talk to an Advisor"), with no price and no enrollment. Tags appended after the code with "&" still open the store.
 - Not exercised by me: a live order from a phone (form step 2 to the live CRM). Staging passes. Ehud's rule applies.
+
+## 2026-12-27 22:31 IL — Production API gate: coordination record for ONE live test order (French Atelier store)
+
+- Request sent by the owner to Ehud (text drafted 22:29 IL): one run against production tonight; one test order on the French Atelier course store, from an iPhone profile, up to the payment page, no charge; calls through fa-leads-proxy: POST /api/lead/ecomm once, POST /api/checkout/details once; test identity Qa Testgita, qa.fa.20261227.live@example.com; purpose: confirm a live order is created and the AddToCart event reaches Meta; no loops, no retries.
+- Ehud's reply as relayed by the owner at 22:30 IL: "Thank you for the notice. It's approved." Owner's instruction: "Please do only 1."
+- AUTHORIZED SCOPE: exactly 1 order, 1 call to each of the two endpoints, tonight, no card entry, no payment, no retry. Any other protected relay route (/api/ac/event, /leads, /api/checkout/assign, /api/checkout/payments/crm) and any second call are blocked inside the test browser.
