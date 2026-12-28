@@ -3891,3 +3891,19 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Status right after publishing: ad set and ad "In process" (Meta applying the edit).
 - 00:50-00:55 IL: after the targeting edit the ad set is ACTIVE and the ad "Philippe 68s" (120252169976330546) is PENDING_REVIEW; it does not deliver until Meta approves it. Read-only watch created: automation c7af3315-7c5e-4e39-9cf5-cdc82ca4007b, every 15 minutes from 01:05 to 04:35 IL, reports here; notifies on ad status change or a first cart, checkout or purchase dated Dec 28.
 - 00:52:58 IL: ad "Philippe 68s" back to ACTIVE (Meta review cleared about 3 minutes after the edit). Ad set ACTIVE. Live estimate 194,800-229,200.
+
+## 2026-12-28 10:29–10:51 IST — LLA payment page: reserve step, missing script, long email (Longevity-Academy.github.io)
+
+- Trigger: real visit 28 Dec 03:37 IST (Atlanta, iPhone Safari, Black Friday ad): red "Could not reserve your seat" on the payment page, two unpaid CRM orders 8120562 / 8120561.
+- Repo: `Longevity-Academy/Longevity-Academy.github.io` (main). Only `checkout.html` changed.
+- Commits: `42592c7` (10:31 IST live), `2255b6e` (10:35 IST live), `3e4e365` (10:51 IST live, final).
+- Changes:
+  1. Order creation that fails on a dropped connection or a server error (status 0 / 408 / 429 / 5xx) retries by itself after 1.2 s and 3 s; "Reserving your seat..." stays on screen. After that: neutral message + Try again on the same page (also retries when the connection returns). CRM refusal (4xx): neutral message + Check my details.
+  2. Nothing is painted while the page is being left; a page restored from the back/forward cache without a card form reloads; the 45 s reservation marker is cleared on leaving (no "contact admissions" on return).
+  3. Order script missing (connection cut during page load): page reloads by itself up to twice, then Try again. Before: silent demo state, no order, no card form.
+  4. Email address longer than 50 characters: the enrollment system keeps 50 characters; from 52 characters no payment intent is created (staging, tested directly). The payment page now says so at once with a button back to the form. Production CRM behaviour not tested (no production test leads).
+  5. "Order still being confirmed" state has a Check again button (same order). "Payment form did not load" line no longer red.
+- Tests on the live final version (staging CRM, Meta / AC / PostHog / Datadog calls blocked): 18 paths x 2 engines (iPhone WebKit, Android Chromium), 36 of 36 as designed, no red line in any; staging purchases paid on both engines (orders 8120059 Android, 8120063 iPhone, $79.00); declined card shows the decline message and keeps the form. Datadog synthetic `fis-u7i-n8u` passed 08:52 UTC from both locations.
+- Not fixed: a buyer who leaves during the reservation and returns still leaves a duplicate unpaid order in the CRM (needs the leads worker, source not located). No real visitor has reached the payment page since the change (PostHog, checked 11:05 IST).
+- Test artefact to know: test emails over 50 characters make the staging CRM return no payment intent; keep test emails short.
+- Rollback: `git revert 3e4e365 2255b6e 42592c7` or reset `checkout.html` to tag `backup/20261228-1010-reserve-retry` (= `0d9a636`).
