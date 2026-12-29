@@ -3920,3 +3920,12 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Datadog synthetic `fis-u7i-n8u`: 149 of the last 150 runs passed, monitor 354744349 OK. The one miss (29 Dec 13:52 IST, us-west-2, laptop) was the home page loading in 18 s instead of about 6 s so the enroll form was not found within 30 s; the automatic retry 78 s later passed. Home page not changed by this commit.
 - Still open (unchanged): a buyer who leaves during the reservation and returns leaves a duplicate unpaid order in the CRM (needs the leads worker; buyer is not blocked).
 - Rollback: `git revert 9e12076`, or reset `checkout.html` to tag `backup/20261228-1715-stall-watch` (= `3e4e365`).
+
+## 2026-12-29 14:57–15:05 IST — Bar-Ilan Meta: new Nadav 90s video ad, campaign switched on (owner's order 14:57 IST)
+
+- Owner's order: upload the 1:30 Nadav video from WeTransfer (we.tl/t-KKFA6vrhGHmQj0PE) into paused "ecomm Adset 5" for Bar-Ilan with the same post copy as the existing Nadav ad, check tracking, go live with the new Nadav video and the Reel, pause the old Nadav video.
+- Account act_1459085242361281. Campaign `52689922387028` (LGV_EN_PPC_ecomm-01_2026-09-02_#118148): PAUSED -> ACTIVE. Ad set `52689922648628` (ecomm Adset 5_All_All_CPM_#108811): unchanged, ACTIVE, $169/day, US 28-60, optimises on custom conversion 1815780463057941 (Lead on /bar-ilan/, pixel 1440305917310328).
+- New video `2085025105535943` ("Nadav 01 Library 90s.mp4", 90.5 s, 1920x1080), thumbnail image hash 9681831d4debc71567a22ee3ed3f8362 (frame at 1 s). New creative `1821387832292435`: same page, Instagram account, primary text, headline, description, Learn More button, link https://www.longevitylifeacademy.com/bar-ilan/, same URL tags (cid=116641 ...), same Advantage+ opt-outs as the old Nadav creative 1208078068415735.
+- New ad `52691054498228` "Nadav 01 Library 90s film | 16x9 | Website lead | 29.12.26": ACTIVE, pixel 1440305917310328 set in tracking specs. Old ad `52689922723028` "Nadav 90s film | 9x16": ACTIVE -> PAUSED. Reel ad `52689922762428`: unchanged, ACTIVE.
+- Tracking check: landing page returns 200 with the ad's URL tags and keeps cid=116641; in a US-time-zone phone browser the page fired PageView and ViewContent to pixel 1440305917310328 with event ids (browser requests intercepted). Pixel received 2 Lead events in the previous 24 h; the custom conversion last fired 28 Dec 17:36 IST. No test lead was submitted.
+- Rollback: pause campaign 52689922387028; set ad 52691054498228 PAUSED and ad 52689922723028 ACTIVE.
