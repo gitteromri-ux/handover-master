@@ -3935,3 +3935,11 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Ad set 120251212250640546: daily budget $279.00 -> $332.01. Read back from Meta at 15:13: daily_budget 33201, ACTIVE, learning status unchanged (last significant edit still 2026-12-28 00:49).
 - Rollback: set daily budget back to 27900.
 - PostHog (French Atelier project 842684, read-only): the one real cart is visitor 92d4dd3f — store page view 2026-12-28 08:29:39 IL from Philippe ad 120252169976330546, checkout view 08:33:44, fa_cart + fa_payment_step 08:33:48, no fa_purchase. The store sends only page view, cart, payment step and purchase; session replay and error tracking are off, so the reason for abandonment is not recorded.
+
+## 2026-12-29 17:10 IST — LLA site: focus handler error fixed (guest-mobile.js)
+- Repo: Longevity-Academy/Longevity-Academy.github.io
+- Change: `assets/mf/pd/guest-mobile.js` and root `guest-mobile.js`, line 61 only. The focus handler no longer throws `e.target.closest is not a function` when the focus event comes from the page itself (seen 14:52–14:54 IST from five sessions in Meta data-center towns, one minute after Hot ad 52691050948028 was created). Behaviour for real fields unchanged.
+- SHA: 38fcf46 (on top of 6f53845)
+- Proof: live files match the commit; old file reproduces the error, live file gives 0; full path home → enroll form → payment card form passed on Chromium (15.5 s) and WebKit (18.6 s), no red message.
+- Rollback: `git revert 38fcf46` (backup tag `backup/20261229-1700-focusin-guard`).
+- Not site faults, nothing changed: "Script error." on /bar-ilan/ (3 of 346 iPhone sessions in 6 days, third-party script, no file/line); "Java object is gone" (Facebook Android in-app browser bridge).
