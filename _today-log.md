@@ -3929,3 +3929,9 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - New ad `52691054498228` "Nadav 01 Library 90s film | 16x9 | Website lead | 29.12.26": ACTIVE, pixel 1440305917310328 set in tracking specs. Old ad `52689922723028` "Nadav 90s film | 9x16": ACTIVE -> PAUSED. Reel ad `52689922762428`: unchanged, ACTIVE.
 - Tracking check: landing page returns 200 with the ad's URL tags and keeps cid=116641; in a US-time-zone phone browser the page fired PageView and ViewContent to pixel 1440305917310328 with event ids (browser requests intercepted). Pixel received 2 Lead events in the previous 24 h; the custom conversion last fired 28 Dec 17:36 IST. No test lead was submitted.
 - Rollback: pause campaign 52689922387028; set ad 52691054498228 PAUSED and ad 52689922723028 ACTIVE.
+
+## 2026-12-29 15:12 IL — French Atelier store ad set budget +19% (owner order)
+- Owner instruction 15:11: "raise this adsets beudget by 19%".
+- Ad set 120251212250640546: daily budget $279.00 -> $332.01. Read back from Meta at 15:13: daily_budget 33201, ACTIVE, learning status unchanged (last significant edit still 2026-12-28 00:49).
+- Rollback: set daily budget back to 27900.
+- PostHog (French Atelier project 842684, read-only): the one real cart is visitor 92d4dd3f — store page view 2026-12-28 08:29:39 IL from Philippe ad 120252169976330546, checkout view 08:33:44, fa_cart + fa_payment_step 08:33:48, no fa_purchase. The store sends only page view, cart, payment step and purchase; session replay and error tracking are off, so the reason for abandonment is not recorded.
