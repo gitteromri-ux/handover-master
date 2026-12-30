@@ -3943,3 +3943,9 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Proof: live files match the commit; old file reproduces the error, live file gives 0; full path home → enroll form → payment card form passed on Chromium (15.5 s) and WebKit (18.6 s), no red message.
 - Rollback: `git revert 38fcf46` (backup tag `backup/20261229-1700-focusin-guard`).
 - Not site faults, nothing changed: "Script error." on /bar-ilan/ (3 of 346 iPhone sessions in 6 days, third-party script, no file/line); "Java object is gone" (Facebook Android in-app browser bridge).
+
+## Dec 30 13:00 IL - Konsyg onboarding form (eTeacher Group Longevity)
+- Filled Company Details in Konsyg onboarding tab (campaign 3KLjtTZr9clAux1kX_xBDW1T), NOT submitted ("Next Page" not pressed).
+- Values: eTeacher Ltd. / 8 Ahliav Street, Ramat Gan 5252261, Israel / reg. no. 512944745 / Israel / signatory Harel Tayeb, CEO, Harel@eteachergroup.com (ASSUMED as signatory).
+- Sources: Gita tax invoice 50018 (Drive, Mar 2026) + Israeli companies registrar listing + LLA support page.
+- Finance contact email left empty: no eTeacher finance address in invoices, Drive or memory.
