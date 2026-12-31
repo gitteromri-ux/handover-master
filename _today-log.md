@@ -3999,3 +3999,14 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Store opens the card form only when the CRM replies carry the chosen class (CLASS_UNCONFIRMED otherwise), the same order and student numbers, and the 79 + 4 x 179 = 795 plan. The 31 Dec buyer's card form opened and charged.
 - Payment report: store line is identical to Capsules checkout enroll-checkout.html line 528 (8 fields, sent once). Longevity (ecomm.js 634-649, change dated 2026-09-24) adds PreferredCourseId, PrefferdCourseID, ActivitySessionLevel1ID, SemesterID and retries.
 - Production replies for the 31 Dec order (Cloudflare record): 200 / 200 / 204.
+
+## 2026-12-31 14:55 IL — BI cube read: why the 31 Dec French Atelier sale is not in the BI (reads only, owner's browser, at his order)
+- Source: Sisense cube "Sales" behind "French Atelier Daily Report", queried through the dashboard's own query endpoint in the owner's session. Last successful build: started 2026-12-31 09:00:02 IL, finished 09:10:13 IL.
+- BI clock = Israel time: the store cart of 30 Dec 05:04 IL appears as order 8122650, student 11741289, 30/12 05:00-05:15, employee "eCommerce .", campaign FRE_FR_FB_…_#116939, product French, status "No Answer". Another #116939 order: 8122519, student 11700329, 29/12 23:00-23:15, "No Answer".
+- Lead records in the cube, ALL eTeacher products, by hour: 29 Dec every hour 7-185 (02:00-08:59 = 326); 30 Dec every hour 16-193 (02:00-08:59 = 342); 31 Dec: 00:00 hour 24, 01:00 hour 5, nothing after 01:45 (02:00-08:59 = 0). Totals: 27 Dec 1,139; 28 Dec 1,496; 29 Dec 1,531; 30 Dec 1,542; 31 Dec 29.
+- Acquisitions / registrations all products: 27 Dec 13/42; 28 Dec 22/114; 29 Dec 17/95; 30 Dec 18/93; 31 Dec 2/2 (both Biblical, sales reps).
+- Employee "eCommerce .", all products: records every few hours on 29 and 30 Dec (last 30 Dec 23:00 hour); none on 31 Dec.
+- Campaign #116939 on 31 Dec: no record of any kind (no lead, no contact, no order, no acquisition), with the product filter off.
+- Conclusion: the 09:00 build holds company data only up to about 01:45 IL on 31 Dec; the 06:25-06:26 order and payment are after that point. Earlier lead-count argument (2 vs 50 Meta leads) withdrawn; this one does not depend on manual lead pushes.
+- Method error logged: my first direct query lacked the session token, got 401 and logged the owner's BI session out; signed back in with the login saved in his browser. Nothing in the BI was changed (filters untouched).
+- OPEN: when a build holds data past 06:26 IL 31 Dec, query campaign #116939 for the buyer's student and order numbers and order status. Nothing is watching automatically.
