@@ -4010,3 +4010,9 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Conclusion: the 09:00 build holds company data only up to about 01:45 IL on 31 Dec; the 06:25-06:26 order and payment are after that point. Earlier lead-count argument (2 vs 50 Meta leads) withdrawn; this one does not depend on manual lead pushes.
 - Method error logged: my first direct query lacked the session token, got 401 and logged the owner's BI session out; signed back in with the login saved in his browser. Nothing in the BI was changed (filters untouched).
 - OPEN: when a build holds data past 06:26 IL 31 Dec, query campaign #116939 for the buyer's student and order numbers and order status. Nothing is watching automatically.
+
+## 2026-12-31 22:45 IST — LLA payment page, price wording (NOT LIVE, awaiting approval)
+- Repo: Longevity-Academy/Longevity-Academy.github.io, branch `price-once-20261231`, commit `d12d92d` (main untouched at `38fcf46`).
+- Change (display only, checkout.html): top "Your plan" box reads "$79.00 today · 14-day full refund" (monthly terms and $755 total stay in the Tuition band and order summary); new line above the card fields "You pay $79.00 today. 14-day full refund."; phone auto-scroll lands on that line. Card processor button text "Proceed" not changed.
+- Why: 31 Dec, 4 real visitors reached the card form, 0 touched a card field; since 28 Dec repair 8 saw the form, 2 paid.
+- Tested: iPhone, Facebook-app view, test mode, no lead/order. Rollback: do not merge; delete branch.
