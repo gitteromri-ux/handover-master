@@ -4039,3 +4039,18 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Change: the first-date auto-pick in popup() now skips the early tiles (class `lla-ec`: Jan 3, Jan 13), so the class's own first date (Sun Jan 10, course 171182) is the marked tile on opening. Jan 3 and Jan 13 tiles still shown and selectable. Same `#emDate` option as before, so the order sent is unchanged. No price, counter, tracking or checkout change.
 - SHA: 6a0b25b (was 0d3b27e). Backup tag: backup/20270102-0025-pre-preselect-jan10. Rollback: `git revert 6a0b25b`.
 - Verified on production: HTTP 200, live file identical to main; iPhone 390px, Android and desktop all open with Jan 10 marked; tapping Jan 3 / Jan 10 / Jan 13 / Jan 20 / Jan 26 marks the tapped tile. Simulated clocks Jan 5, Jan 12, Jan 22: same behaviour as before the change.
+
+## 2027-01-02 00:45 IL — French course store: December flight giveaway fold and Christmas wording removed
+- Repo: gitteromri-ux/french-atelier (main), file course-store.html (sealed landing box rebuilt; payment box byte-identical).
+- Change: removed the hidden `#flight` fold ("Win a flight to Paris"), its two script lines and observer, the prize-draw note under the promo code field (and the `small` lookup in refresh that depended on it); wording "Xmas offer: 55% off your first month" -> "55% off your first month", "Christmas sale · 55% off month one" -> "Sale · 55% off month one", "Christmas offer · $100 off your first month" -> "$100 off your first month", "The Christmas sale has ended." -> "The sale has ended.". Promo code XmasParis, $79 / 4 x $179 / $795, countdown, class list untouched.
+- SHA: 79f466e (was e5c213f). Backup tag: backup/20270102-0045-pre-xmas-removal. Rollback: `git revert 79f466e`. Live SHA-256 ccecb84874b5cec53a41f580f5536ceb832966946e8c987f7b784b2131b7cc5d.
+- Verified on production: HTTP 200, live file identical to main; phone + desktop: no flight/Christmas text, code auto-applied, eight classes Jan 10-14 listed, none preselected; test-system run reached the card form (First lesson Sun Jan 10, Group 113).
+- Build: /home/user/workspace/fa-build/build2.cjs.
+
+## 2027-01-02 00:58 IL — LLA enroll form: Jan 3 tile SOLD OUT and not selectable
+- Repo: Longevity-Academy/Longevity-Academy.github.io (main), file index.html (early-tile code + 2 CSS rules).
+- Change: `ESOLD={'2027-01-03':1}`; that tile is drawn disabled with a SOLD OUT label, dimmed, no click handler, never marked. Other tiles and all `#emDate` options unchanged.
+- SHA: bc6b227 (was 6a0b25b). Backup tag: backup/20270102-0055-pre-jan3-soldout. Rollback: `git revert bc6b227`.
+- Verified on production: HTTP 200, live identical to main; iPhone: Jan 3 disabled, Jan 10 marked by default; Jan 10, Jan 13, Jan 20, Jan 26 each taken to the payment page in the test system: $79 today, card form loaded. Desktop tested before release (Jan 3 disabled, Jan 20 to card form).
+- Known, unchanged: the Jan 13 tile belongs to the Jan 20 class, so the payment page says "Starts: Wed Jan 20".
+- Note: two test-system order calls failed at about 00:29-00:32 IL (request to /staging/api/lead/ecomm failed, payment page stayed on "Reserving your seat"); ten later runs passed. Cause not established.
