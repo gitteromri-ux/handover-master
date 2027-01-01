@@ -4033,3 +4033,9 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - AFTER THE OLD DEC 31 END (15:47 IL, real clock): Longevity live shows $79 and 30d 15h on both counters; a test-system run to the payment page quoted "$79.00 today then 4 x $169.00 monthly, $755.00 total" (one more unpaid test-system order, not paid). French store live opens, bar "$79 first month · 30d 15:13". PostHog since 07:00 IL: no real visitor has reached the Longevity payment page yet.
 - NOT done: no production-CRM order, no event sent to Meta (so Meta's receipt of the events was not tested), receipt emails not checked (test addresses), BI not read.
 - Raw capture files: workspace paytest/ord_lla.json and fa-build/ord_fa.json (not in this repo).
+
+## 2027-01-02 00:30 IL — LLA enroll form: preselected date is Jan 10, not the Jan 3 tile
+- Repo: Longevity-Academy/Longevity-Academy.github.io (main), file index.html, 1 line.
+- Change: the first-date auto-pick in popup() now skips the early tiles (class `lla-ec`: Jan 3, Jan 13), so the class's own first date (Sun Jan 10, course 171182) is the marked tile on opening. Jan 3 and Jan 13 tiles still shown and selectable. Same `#emDate` option as before, so the order sent is unchanged. No price, counter, tracking or checkout change.
+- SHA: 6a0b25b (was 0d3b27e). Backup tag: backup/20270102-0025-pre-preselect-jan10. Rollback: `git revert 6a0b25b`.
+- Verified on production: HTTP 200, live file identical to main; iPhone 390px, Android and desktop all open with Jan 10 marked; tapping Jan 3 / Jan 10 / Jan 13 / Jan 20 / Jan 26 marks the tapped tile. Simulated clocks Jan 5, Jan 12, Jan 22: same behaviour as before the change.
