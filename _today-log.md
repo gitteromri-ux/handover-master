@@ -4054,3 +4054,13 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Verified on production: HTTP 200, live identical to main; iPhone: Jan 3 disabled, Jan 10 marked by default; Jan 10, Jan 13, Jan 20, Jan 26 each taken to the payment page in the test system: $79 today, card form loaded. Desktop tested before release (Jan 3 disabled, Jan 20 to card form).
 - Known, unchanged: the Jan 13 tile belongs to the Jan 20 class, so the payment page says "Starts: Wed Jan 20".
 - Note: two test-system order calls failed at about 00:29-00:32 IL (request to /staging/api/lead/ecomm failed, payment page stayed on "Reserving your seat"); ten later runs passed. Cause not established.
+
+## 2027-01-02 02:40 IL — French Atelier: ad set #108757 launched (Omri's order, "option 1")
+- Account act_1358975119724184, sales campaign 120251205794320546, ad set #108757 = 120251212251670546.
+- Before: ad set PAUSED, $4.99/day, every ad paused. After: ad set ACTIVE, $150/day (15000), exactly 3 ads ON.
+- Omri's correction 02:21: no duplication of the US45 ads, because their link carries adGroupID=108759 and the sale would not be credited to this ad set in the CRM. Built 3 new ads inside #108757 with the same videos, copy and URL parameters as US45; only the link's adGroupID changed to 108757 (cid=116939).
+- New ads: Philippe 68s 120252258017670546 (creative 41031646346481005), Charline 120252258018060546 (creative 1214394907772791), Particles 120252258018710546 (creative 1492048689715697).
+- Left OFF: the 3 Jan-1 copies flagged 1885183 (120252249510790546, 120252249511590546, 120252249511660546), Xmas 55% Philippe 120252249511950546, all Capsules ads incl. 120251286503860546 and 120251245184440546.
+- Finding: the 1885183 flag sits on ads made on Jan 1 by app 2022915758418198 (development mode). Ads made through the Perplexity Computer app (904042792647813), incl. the three live in US45, carry no flag.
+- Not touched: US45 (ACTIVE, $372.90/day), Longevity, lead gen ad sets, any other budget.
+- Rollback: pause ad set 120251212251670546 and set daily_budget back to 499; pause the 3 new ads.
