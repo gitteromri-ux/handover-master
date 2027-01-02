@@ -4055,7 +4055,7 @@ Draft held only these 3 edits; published and read back live. Lead-gen total dail
 - Known, unchanged: the Jan 13 tile belongs to the Jan 20 class, so the payment page says "Starts: Wed Jan 20".
 - Note: two test-system order calls failed at about 00:29-00:32 IL (request to /staging/api/lead/ecomm failed, payment page stayed on "Reserving your seat"); ten later runs passed. Cause not established.
 
-## 2027-01-02 02:40 IL — French Atelier: ad set #108757 launched (Omri's order, "option 1")
+## 2027-01-02 02:24 IL — French Atelier: ad set #108757 launched (Omri's order, "option 1")
 - Account act_1358975119724184, sales campaign 120251205794320546, ad set #108757 = 120251212251670546.
 - Before: ad set PAUSED, $4.99/day, every ad paused. After: ad set ACTIVE, $150/day (15000), exactly 3 ads ON.
 - Omri's correction 02:21: no duplication of the US45 ads, because their link carries adGroupID=108759 and the sale would not be credited to this ad set in the CRM. Built 3 new ads inside #108757 with the same videos, copy and URL parameters as US45; only the link's adGroupID changed to 108757 (cid=116939).
